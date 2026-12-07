@@ -66,6 +66,38 @@ WHERE NOT EXISTS (
     WHERE C.UserID = U.UserID
 );
 
+INSERT INTO dbo.Freelancers
+    (UserID, ProfessionalTitle, Biography, ExperienceYears, HourlyRate)
+SELECT
+    U.UserID,
+    V.ProfessionalTitle,
+    V.Biography,
+    V.ExperienceYears,
+    V.HourlyRate
+FROM (VALUES
+    ('nimal.freelancer@example.com',
+     'Machine Learning Engineer',
+     'Develops predictive models and NLP solutions, including AI chatbots.',
+     4, 32.00),
+
+    ('kavindi.freelancer@example.com',
+     'Computer Vision Specialist',
+     'Builds image recognition and computer vision solutions for businesses.',
+     3, 28.00),
+
+    ('tharindu.freelancer@example.com',
+     'Python and Web Developer',
+     'Creates Python applications, data pipelines, and AI-enabled web features.',
+     2, 22.50)
+) AS V(Email, ProfessionalTitle, Biography, ExperienceYears, HourlyRate)
+JOIN dbo.Users AS U
+    ON U.Email = V.Email
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM dbo.Freelancers AS Existing
+    WHERE Existing.UserID = U.UserID
+);
+
 INSERT INTO dbo.FreelancerSkills (FreelancerID, SkillID)
 SELECT F.FreelancerID, S.SkillID
 FROM (VALUES
