@@ -31,3 +31,13 @@ BEGIN
     WHERE ClientID = @ClientID;
 END;
 GO
+
+
+CREATE OR ALTER PROCEDURE dbo.sp_GetReviewsByAssignment
+    @AssignmentID INT
+AS
+BEGIN
+    SELECT * FROM dbo.Reviews
+    WHERE AssignmentID = @AssignmentID;
+END;
+GO
