@@ -1,4 +1,6 @@
 -- Simple Open Projects Marketplace View
+USE NeuralHire;
+GO
 CREATE  VIEW dbo.vw_OpenProjects
 AS
 SELECT
