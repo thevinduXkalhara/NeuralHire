@@ -18,6 +18,20 @@ BEGIN
         RETURN @AvgRating;
 END;
 GO
+--Second function (Project Proposal count)
+CREATE FUNCTION fn_Proposalcount 
+(@ProjectID INT)
+RETURNS INT
+AS
+BEGIN
+DECLARE @Count INT;
+ SELECT @Count = COUNT(*)
+ FROM dbo.Proposals
+ WHERE ProjectID= @ProjectID;
+ RETURN ISNULL(@Count,0);
+END;
+GO
+
 
 
 
