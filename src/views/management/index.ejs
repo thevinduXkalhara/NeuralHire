@@ -1,0 +1,431 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Project Management | NeuralHire</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/management.js" defer></script>
+</head>
+
+<body class="nh-projects-page nh-management-page">
+
+    <%- include('../partials/navbar') %>
+
+    <main class="projects-page">
+
+        <div class="projects-heading">
+
+            <div>
+                <p class="section-tag">PROJECT WORKSPACE</p>
+
+                <h1>Project Management</h1>
+
+                <p>
+                    Manage assignments, track payments
+                    and share project feedback.
+                </p>
+            </div>
+
+            <a href="/projects" class="primary-btn">
+                Browse Projects
+            </a>
+
+        </div>
+
+        <p class="dashboard-notice">
+            Development preview — all records are fictional.
+            Changes are not saved to the database.
+        </p>
+
+        <!-- Statistics Cards -->
+
+        <div class="dashboard-stats">
+
+            <div class="stat-card">
+                <div class="stat-icon purple">📋</div>
+                <p>Active Assignments</p>
+                <h2>2</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon blue">✅</div>
+                <p>Completed Assignments</p>
+                <h2>1</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">💳</div>
+                <p>Completed Payments</p>
+                <h2>$1,200</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">⭐</div>
+                <p>Example Average Rating</p>
+                <h2>4.8 / 5</h2>
+            </div>
+
+        </div>
+
+        <!-- Project Assignments -->
+
+        <section class="dashboard-panel" id="assignments">
+
+            <div class="panel-heading">
+                <h2>Project Assignments</h2>
+            </div>
+
+            <% const assignments = [
+                {
+                    id: 1,
+                    title: 'AI Customer Support Chatbot',
+                    freelancer: 'Alex Morgan',
+                    progress: 65
+                },
+                {
+                    id: 2,
+                    title: 'Sales Forecasting Model',
+                    freelancer: 'Emily Brown',
+                    progress: 30
+                },
+                {
+                    id: 3,
+                    title: 'Image Recognition System',
+                    freelancer: 'Daniel Wilson',
+                    progress: 100
+                }
+            ]; %>
+
+            <% assignments.forEach(assignment => { %>
+
+                <div class="assignment-card">
+
+                    <div class="assignment-heading">
+
+                        <div>
+                            <h3><%= assignment.title %></h3>
+
+                            <p>
+                                Freelancer:
+                                <%= assignment.freelancer %>
+                            </p>
+                        </div>
+
+                        <span class="status <%= assignment.progress === 100 ? 'completed' : 'in-progress' %>"
+                              id="assignmentStatus-<%= assignment.id %>">
+
+                            <%= assignment.progress === 100
+                                ? 'Completed'
+                                : 'In Progress' %>
+
+                        </span>
+
+                    </div>
+
+                    <div class="progress-label">
+                        <span>Project Progress</span>
+
+                        <span id="progressValue-<%= assignment.id %>">
+                            <%= assignment.progress %>%
+                        </span>
+                    </div>
+
+                    <progress class="assignment-progress"
+                              id="progressBar-<%= assignment.id %>"
+                              value="<%= assignment.progress %>"
+                              max="100">
+                    </progress>
+
+                </div>
+
+            <% }); %>
+
+        </section>
+
+        <!-- Assignment Progress Form -->
+
+        <section class="project-form-panel"
+                 id="update-assignment">
+
+            <div class="section-heading">
+
+                <p class="section-tag">PROJECT TRACKING</p>
+
+                <h2>Update Project Progress</h2>
+
+                <p>
+                    Preview the progress of an active assignment.
+                </p>
+
+            </div>
+
+            <form id="assignmentForm"
+                  class="auth-form"
+                  method="POST">
+
+                <div class="form-group">
+
+                    <label for="assignmentId">
+                        Select Assignment
+                    </label>
+
+                    <select id="assignmentId"
+                            name="assignmentId"
+                            required>
+
+                        <option value="" disabled selected>
+                            Choose an assignment
+                        </option>
+
+                        <option value="1">
+                            AI Customer Support Chatbot
+                        </option>
+
+                        <option value="2">
+                            Sales Forecasting Model
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="progress">
+                        Project Progress (%)
+                    </label>
+
+                    <input type="number"
+                           id="progress"
+                           name="progress"
+                           min="0"
+                           max="100"
+                           step="1"
+                           required>
+
+                </div>
+
+                <button type="submit"
+                        class="auth-btn"
+                        disabled>
+
+                    Preview Progress Update
+
+                </button>
+
+                <p id="assignmentMessage"
+                   class="form-message"
+                   role="status"></p>
+
+            </form>
+
+        </section>
+
+        <!-- Payment Records -->
+
+        <section class="dashboard-panel" id="payments">
+
+            <div class="panel-heading">
+                <h2>Payment Records</h2>
+            </div>
+
+            <div class="table-container">
+
+                <table class="dashboard-table">
+
+                    <thead>
+
+                        <tr>
+                            <th>Payment ID</th>
+                            <th>Project</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>PAY001</td>
+                            <td>AI Customer Support Chatbot</td>
+                            <td>$500</td>
+                            <td>
+                                <span class="status pending">
+                                    Pending
+                                </span>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>PAY002</td>
+                            <td>Sales Forecasting Model</td>
+                            <td>$850</td>
+                            <td>
+                                <span class="status pending">
+                                    Pending
+                                </span>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>PAY003</td>
+                            <td>Image Recognition System</td>
+                            <td>$1,200</td>
+                            <td>
+                                <span class="status completed">
+                                    Completed
+                                </span>
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- Reviews -->
+
+        <section class="dashboard-panel" id="reviews">
+
+            <h2>Recent Reviews</h2>
+
+            <div class="activity-item">
+
+                <h3>Image Recognition System</h3>
+
+                <p class="review-stars">★★★★★</p>
+
+                <p>
+                    Excellent work and communication.
+                    The project was completed successfully.
+                </p>
+
+            </div>
+
+            <div class="activity-item">
+
+                <h3>AI Data Classification</h3>
+
+                <p class="review-stars">★★★★☆</p>
+
+                <p>
+                    Professional service and good technical
+                    knowledge throughout the project.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Review Submission Form -->
+
+        <section class="project-form-panel" id="submit-review">
+
+            <div class="section-heading">
+
+                <p class="section-tag">PROJECT FEEDBACK</p>
+
+                <h2>Submit a Review</h2>
+
+                <p>
+                    Share feedback about a completed project.
+                </p>
+
+            </div>
+
+            <form id="reviewForm"
+                  class="auth-form"
+                  method="POST">
+
+                <div class="form-group">
+
+                    <label for="reviewProject">
+                        Completed Project
+                    </label>
+
+                    <select id="reviewProject"
+                            name="projectId"
+                            required>
+
+                        <option value="" disabled selected>
+                            Select a project
+                        </option>
+
+                        <option value="3">
+                            Image Recognition System
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="rating">Rating</label>
+
+                    <select id="rating"
+                            name="rating"
+                            required>
+
+                        <option value="" disabled selected>
+                            Select your rating
+                        </option>
+
+                        <option value="5">★★★★★ - Excellent</option>
+                        <option value="4">★★★★☆ - Good</option>
+                        <option value="3">★★★☆☆ - Average</option>
+                        <option value="2">★★☆☆☆ - Fair</option>
+                        <option value="1">★☆☆☆☆ - Poor</option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="reviewComment">
+                        Your Feedback
+                    </label>
+
+                    <textarea id="reviewComment"
+                              name="reviewComment"
+                              rows="5"
+                              maxlength="1000"
+                              placeholder="Write your feedback"
+                              required></textarea>
+
+                </div>
+
+                <button type="submit"
+                        class="auth-btn"
+                        disabled>
+
+                    Preview Review
+
+                </button>
+
+                <p id="reviewMessage"
+                   class="form-message"
+                   role="status"></p>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <%- include('../partials/footer') %>
+
+</body>
+
+</html>
