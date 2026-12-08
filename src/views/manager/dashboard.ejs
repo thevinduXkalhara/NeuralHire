@@ -1,0 +1,535 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Manager Dashboard | NeuralHire</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body class="nh-manager-dashboard">
+
+    <!-- Dashboard Header -->
+
+    <header class="dashboard-header">
+
+
+        <a href="/" class="site-logo dashboard-brand">
+
+            <svg viewBox="0 0 32 32"
+                width="28"
+                height="28"
+                aria-hidden="true">
+
+                <path d="M5 5H11L27 21V27H21L5 11Z
+                        M19 5H27V13Z
+                        M5 19L13 27H5Z"
+                    fill="currentColor"/>
+
+            </svg>
+
+            <span>NeuralHire</span>
+
+        </a>
+
+        <div class="dashboard-user">
+
+            <span class="dashboard-role">
+                Manager Portal
+            </span>
+
+            <div class="user-avatar">M</div>
+
+        </div>
+
+    </header>
+
+    <div class="dashboard-layout">
+
+        <!-- Sidebar -->
+
+        <aside class="dashboard-sidebar">
+
+            <p class="sidebar-heading">MANAGEMENT</p>
+
+            <nav class="sidebar-menu">
+
+                <a href="#dashboard" class="active">
+                    📊 Dashboard
+                </a>
+
+                <a href="#projects">
+                    📁 Project Reports
+                </a>
+
+                <a href="#freelancers">
+                    👥 Freelancer Reports
+                </a>
+
+                <a href="#clients">
+                    💼 Client Reports
+                </a>
+
+                <a href="#services">
+                    🧠 Service Reports
+                </a>
+
+                <a href="#payments">
+                    💳 Payment Reports
+                </a>
+
+                <a href="#revenue">
+                    📈 Revenue Trends
+                </a>
+
+                <a href="#activity">
+                    📋 Platform Activity
+                </a>
+
+            </nav>
+
+            <p class="sidebar-heading">ACCOUNT</p>
+
+            <nav class="sidebar-menu">
+
+                <a href="/">
+                    🏠 Back to Home
+                </a>
+
+            </nav>
+
+        </aside>
+
+        <!-- Main Dashboard -->
+
+        <main class="dashboard-main" id="dashboard">
+
+            <div class="dashboard-welcome">
+
+                <div>
+
+                    <h1>Welcome, Manager!</h1>
+
+                    <p>
+                        Monitor platform performance,
+                        analyse business trends and
+                        support informed decision-making.
+                    </p>
+
+                </div>
+
+                <a href="#projects" class="primary-btn">
+                    View Reports
+                </a>
+
+            </div>
+
+            <p class="dashboard-notice">
+                Development preview — demonstration data only.
+            </p>
+
+            <!-- Statistics Cards -->
+
+            <div class="dashboard-stats">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon purple">📁</div>
+
+                    <p>Total Projects</p>
+
+                    <h2>36</h2>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="stat-icon blue">👥</div>
+
+                    <p>Total Freelancers</p>
+
+                    <h2>75</h2>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="stat-icon green">💼</div>
+
+                    <p>Total Clients</p>
+
+                    <h2>42</h2>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="stat-icon orange">💰</div>
+
+                    <p>Total Completed Payments</p>
+
+                    <h2>$18,500</h2>
+
+                </div>
+
+            </div>
+
+            <!-- Analytics Charts -->
+
+            <div class="dashboard-bottom-grid">
+
+                <!-- Monthly Payment Trends -->
+
+                <section class="dashboard-panel" id="revenue">
+
+                    <h2>Monthly Payment Trends</h2>
+
+                    <p class="chart-description">
+                        Completed project payments by month.
+                    </p>
+
+                    <div class="analytics-chart">
+
+                        <div class="chart-column">
+                            <span>$2,500</span>
+                            <div class="chart-bar"
+                                 style="height: 100px;">
+                            </div>
+                            <p>Jul</p>
+                        </div>
+
+                        <div class="chart-column">
+                            <span>$3,200</span>
+                            <div class="chart-bar"
+                                 style="height: 128px;">
+                            </div>
+                            <p>Aug</p>
+                        </div>
+
+                        <div class="chart-column">
+                            <span>$3,800</span>
+                            <div class="chart-bar"
+                                 style="height: 152px;">
+                            </div>
+                            <p>Sep</p>
+                        </div>
+
+                        <div class="chart-column">
+                            <span>$4,100</span>
+                            <div class="chart-bar"
+                                 style="height: 164px;">
+                            </div>
+                            <p>Oct</p>
+                        </div>
+
+                        <div class="chart-column">
+                            <span>$4,900</span>
+                            <div class="chart-bar"
+                                 style="height: 196px;">
+                            </div>
+                            <p>Nov</p>
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- Service Reports -->
+
+                <section class="dashboard-panel" id="services">
+
+                    <h2>Popular AI Services</h2>
+
+                    <p class="chart-description">
+                        Project distribution by AI category.
+                    </p>
+
+                    <div class="service-report">
+
+                        <div class="report-label">
+                            <span>Machine Learning</span>
+                            <span>12 Projects</span>
+                        </div>
+
+                        <div class="report-track">
+                            <div class="report-fill"
+                                 style="width: 100%;">
+                            </div>
+                        </div>
+
+                        <div class="report-label">
+                            <span>Generative AI</span>
+                            <span>10 Projects</span>
+                        </div>
+
+                        <div class="report-track">
+                            <div class="report-fill"
+                                 style="width: 83.33%;">
+                            </div>
+                        </div>
+
+                        <div class="report-label">
+                            <span>Computer Vision</span>
+                            <span>8 Projects</span>
+                        </div>
+
+                        <div class="report-track">
+                            <div class="report-fill"
+                                 style="width: 66.67%;">
+                            </div>
+                        </div>
+
+                        <div class="report-label">
+                            <span>Data Analytics</span>
+                            <span>6 Projects</span>
+                        </div>
+
+                        <div class="report-track">
+                            <div class="report-fill"
+                                 style="width: 50%;">
+                            </div>
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+            <!-- Project Reports -->
+
+            <section class="dashboard-panel" id="projects">
+
+                <div class="panel-heading">
+
+                    <h2>Project Performance Report</h2>
+
+                </div>
+
+                <div class="table-container">
+
+                    <table class="dashboard-table">
+
+                        <thead>
+
+                            <tr>
+                                <th>AI Category</th>
+                                <th>Total Projects</th>
+                                <th>Open</th>
+                                <th>In Progress</th>
+                                <th>Completed</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <td>Machine Learning</td>
+                                <td>12</td>
+                                <td>4</td>
+                                <td>3</td>
+                                <td>5</td>
+                            </tr>
+
+                            <tr>
+                                <td>Generative AI</td>
+                                <td>10</td>
+                                <td>3</td>
+                                <td>3</td>
+                                <td>4</td>
+                            </tr>
+
+                            <tr>
+                                <td>Computer Vision</td>
+                                <td>8</td>
+                                <td>3</td>
+                                <td>2</td>
+                                <td>3</td>
+                            </tr>
+
+                            <tr>
+                                <td>Data Analytics</td>
+                                <td>6</td>
+                                <td>2</td>
+                                <td>2</td>
+                                <td>2</td>
+                            </tr>
+
+                            <tr>
+                                <td><strong>Total</strong></td>
+                                <td>36</td>
+                                <td>12</td>
+                                <td>10</td>
+                                <td>14</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- Additional Reports -->
+
+            <div class="dashboard-bottom-grid">
+
+                <!-- Freelancer Reports -->
+
+                <section class="dashboard-panel" id="freelancers">
+
+                    <h2>Freelancer Report</h2>
+
+                    <div class="activity-item">
+                        <h3>75 Registered Freelancers</h3>
+                        <p>Total freelancer accounts.</p>
+                    </div>
+
+                    <div class="activity-item">
+                        <h3>58 Active Freelancers</h3>
+                        <p>Accounts currently active.</p>
+                    </div>
+
+                    <div class="activity-item">
+                        <h3>17 Inactive Freelancers</h3>
+                        <p>Accounts currently inactive.</p>
+                    </div>
+
+                </section>
+
+                <!-- Client Reports -->
+
+                <section class="dashboard-panel" id="clients">
+
+                    <h2>Client Report</h2>
+
+                    <div class="activity-item">
+                        <h3>42 Registered Clients</h3>
+                        <p>Total client accounts.</p>
+                    </div>
+
+                    <div class="activity-item">
+                        <h3>35 Active Clients</h3>
+                        <p>Accounts currently active.</p>
+                    </div>
+
+                    <div class="activity-item">
+                        <h3>7 Inactive Clients</h3>
+                        <p>Accounts currently inactive.</p>
+                    </div>
+
+                </section>
+
+                <!-- Payment Reports -->
+
+                <section class="dashboard-panel" id="payments">
+
+                    <h2>Payment Report</h2>
+
+                    <div class="activity-item">
+                        <h3>$18,500</h3>
+                        <p>Completed project payments.</p>
+                    </div>
+
+                    <div class="activity-item">
+                        <h3>$5,200</h3>
+                        <p>Pending project payments.</p>
+                    </div>
+
+                    <div class="activity-item">
+                        <h3>$23,700</h3>
+                        <p>Total recorded payment value.</p>
+                    </div>
+
+                </section>
+
+                <!-- Performance Summary -->
+
+                <section class="dashboard-panel">
+
+                    <h2>Performance Summary</h2>
+
+                    <div class="activity-item">
+                        <h3>38.9%</h3>
+                        <p>Project completion rate.</p>
+                    </div>
+
+                    <div class="activity-item">
+                        <h3>Machine Learning</h3>
+                        <p>Most popular AI service category.</p>
+                    </div>
+
+                    <div class="activity-item">
+                        <h3>19.5%</h3>
+                        <p>
+                            Increase in completed payments
+                            from October to November.
+                        </p>
+                    </div>
+
+                </section>
+
+            </div>
+
+            <!-- Platform Activity -->
+
+            <section class="dashboard-panel" id="activity">
+
+                <h2>Recent Platform Activity</h2>
+
+                <div class="activity-item">
+
+                    <h3>New Projects Published</h3>
+
+                    <p>
+                        Clients published new AI-related projects.
+                    </p>
+
+                </div>
+
+                <div class="activity-item">
+
+                    <h3>Project Assignments Updated</h3>
+
+                    <p>
+                        Freelancers received new project assignments.
+                    </p>
+
+                </div>
+
+                <div class="activity-item">
+
+                    <h3>Project Payments Recorded</h3>
+
+                    <p>
+                        Completed payments were recorded
+                        for finished projects.
+                    </p>
+
+                </div>
+
+            </section>
+
+            <!-- Copyright -->
+
+            <div class="dashboard-copyright">
+
+                &copy; <%= new Date().getFullYear() %>
+                NeuralHire. All rights reserved.
+
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>
