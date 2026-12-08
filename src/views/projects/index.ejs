@@ -1,0 +1,369 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AI Projects | NeuralHire</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/projects.js" defer></script>
+</head>
+
+<body class="nh-projects-page">
+
+    <%- include('../partials/navbar') %>
+
+    <main class="projects-page">
+
+        <div class="projects-heading">
+
+            <div>
+                <p class="section-tag">EXPLORE OPPORTUNITIES</p>
+
+                <h1>Explore AI projects.</h1>
+
+                <p>Find your next opportunity and bring extraordinary ideas to life.</p>
+                            </div>
+
+            <a href="#post-project" class="primary-btn">
+                + Post New Project
+            </a>
+
+        </div>
+
+        <p class="dashboard-notice">
+            Development preview — example projects only.
+            Form submissions are not saved.
+        </p>
+
+        <!-- Available Projects -->
+
+        <div class="project-list">
+
+            <% const projects = [
+                {
+                    id: 1,
+                    title: 'AI Customer Support Chatbot',
+                    category: 'Generative AI',
+                    description: 'Develop an intelligent chatbot for customer support and automated responses.',
+                    skills: 'Python, NLP, Generative AI',
+                    budget: 500,
+                    duration: 14
+                },
+                {
+                    id: 2,
+                    title: 'Sales Forecasting Model',
+                    category: 'Machine Learning',
+                    description: 'Build a predictive model using historical sales data.',
+                    skills: 'Python, Pandas, Machine Learning',
+                    budget: 850,
+                    duration: 21
+                },
+                {
+                    id: 3,
+                    title: 'Object Detection System',
+                    category: 'Computer Vision',
+                    description: 'Develop an AI-powered object detection and image recognition solution.',
+                    skills: 'Python, OpenCV, Deep Learning',
+                    budget: 1200,
+                    duration: 30
+                }
+            ]; %>
+
+            <% projects.forEach(project => { %>
+
+                <article class="project-card">
+
+                    <div class="project-card-top">
+
+                        <span class="project-category">
+                            <%= project.category %>
+                        </span>
+
+                        <span class="status open">
+                            Open
+                        </span>
+
+                    </div>
+
+                    <h2><%= project.title %></h2>
+
+                    <p><%= project.description %></p>
+
+                    <div class="project-skills">
+                        <strong>Required Skills:</strong>
+                        <%= project.skills %>
+                    </div>
+
+                    <div class="project-card-bottom">
+
+                        <div>
+                            <span>Budget</span>
+                            <h3>$<%= project.budget %></h3>
+                        </div>
+
+                        <div>
+                            <span>Duration</span>
+                            <h3><%= project.duration %> days</h3>
+                        </div>
+
+                        <a href="#submit-proposal"
+                           class="primary-btn apply-btn"
+                           data-project-id="<%= project.id %>">
+                            Submit Proposal
+                        </a>
+
+                    </div>
+
+                </article>
+
+            <% }); %>
+
+        </div>
+
+        <!-- Project Posting Form -->
+
+        <section class="project-form-panel" id="post-project">
+
+            <div class="section-heading">
+
+                <p class="section-tag">FOR CLIENTS</p>
+
+                <h2>Post a New Project</h2>
+
+                <p>Describe your project and its requirements.</p>
+
+            </div>
+
+            <form id="projectForm" class="auth-form" method="POST">
+
+                <div class="form-group">
+                    <label for="projectTitle">Project Title</label>
+
+                    <input type="text"
+                           id="projectTitle"
+                           name="projectTitle"
+                           placeholder="Enter project title"
+                           maxlength="150"
+                           required>
+                </div>
+
+                <div class="form-group">
+
+                    <label for="category">AI Service Category</label>
+
+                    <select id="category" name="category" required>
+
+                        <option value="" disabled selected>
+                            Select a category
+                        </option>
+
+                        <option>Machine Learning</option>
+                        <option>Generative AI</option>
+                        <option>Computer Vision</option>
+                        <option>Natural Language Processing</option>
+                        <option>Data Analytics</option>
+                        <option>AI Automation</option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="projectDescription">
+                        Project Description
+                    </label>
+
+                    <textarea id="projectDescription"
+                              name="projectDescription"
+                              rows="5"
+                              placeholder="Describe your project"
+                              maxlength="2000"
+                              required></textarea>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="requiredSkills">
+                        Required AI Skills
+                    </label>
+
+                    <input type="text"
+                           id="requiredSkills"
+                           name="requiredSkills"
+                           placeholder="Example: Python, TensorFlow"
+                           maxlength="300"
+                           required>
+
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="budget">Budget (USD)</label>
+
+                        <input type="number"
+                               id="budget"
+                               name="budget"
+                               min="1"
+                               step="0.01"
+                               placeholder="500"
+                               required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="duration">Duration (Days)</label>
+
+                        <input type="number"
+                               id="duration"
+                               name="duration"
+                               min="1"
+                               step="1"
+                               placeholder="14"
+                               required>
+
+                    </div>
+
+                </div>
+
+                <button type="submit"
+                        class="auth-btn"
+                        disabled>
+                    Preview Project Submission
+                </button>
+
+                <p class="form-message"
+                   id="projectMessage"
+                   role="status"
+                   aria-live="polite"></p>
+
+            </form>
+
+        </section>
+
+        <!-- Proposal Submission Form -->
+
+        <section class="project-form-panel" id="submit-proposal">
+
+            <div class="section-heading">
+
+                <p class="section-tag">FOR FREELANCERS</p>
+
+                <h2>Submit a Proposal</h2>
+
+                <p>
+                    Explain how you can complete the project.
+                </p>
+
+            </div>
+
+            <form id="proposalForm" class="auth-form" method="POST">
+
+                <div class="form-group">
+
+                    <label for="selectedProject">
+                        Select Project
+                    </label>
+
+                    <select id="selectedProject"
+                            name="projectId"
+                            required>
+
+                        <option value="" disabled selected>
+                            Choose a project
+                        </option>
+
+                        <% projects.forEach(project => { %>
+
+                            <option value="<%= project.id %>">
+                                <%= project.title %>
+                            </option>
+
+                        <% }); %>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="proposalDescription">
+                        Proposal Description
+                    </label>
+
+                    <textarea id="proposalDescription"
+                              name="proposalDescription"
+                              rows="6"
+                              placeholder="Explain your experience and proposed solution"
+                              maxlength="2000"
+                              required></textarea>
+
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="proposedBudget">
+                            Proposed Amount (USD)
+                        </label>
+
+                        <input type="number"
+                               id="proposedBudget"
+                               name="proposedBudget"
+                               min="1"
+                               step="0.01"
+                               placeholder="450"
+                               required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="deliveryDays">
+                            Delivery Time (Days)
+                        </label>
+
+                        <input type="number"
+                               id="deliveryDays"
+                               name="deliveryDays"
+                               min="1"
+                               step="1"
+                               placeholder="10"
+                               required>
+
+                    </div>
+
+                </div>
+
+                <button type="submit"
+                        class="auth-btn"
+                        disabled>
+                    Preview Proposal Submission
+                </button>
+
+                <p class="form-message"
+                   id="proposalMessage"
+                   role="status"
+                   aria-live="polite"></p>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <%- include('../partials/footer') %>
+
+</body>
+
+</html>

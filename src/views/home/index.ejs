@@ -3,14 +3,429 @@
 <head>
     <meta charset="UTF-8">
     <title>Neural Hire</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/style.css">
 </head>
-<body>
+<body class="nh-home">
+    <%- include('../partials/navbar') %>
 
-    <h1>Welcome to <%= projectName %></h1>
 
-    <p>AI Projects and Services Freelancing Platform</p>
+    <!-- New Cinematic Hero Section -->
 
-    <p>Our Express and EJS application is working!</p>
+    <section class="nh-hero">
+
+        <h1 class="nh-sr-only">
+            NeuralHire - AI Projects and Services
+            Freelancing Platform
+        </h1>
+
+        
+        <div class="hero-video-frame">
+
+            
+            <video
+                id="heroVideo"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="auto"
+                disablepictureinpicture
+                disableremoteplayback
+                aria-label="NeuralHire introduction video">
+
+                <source
+                    src="/videos/hero-video.mp4"
+                    type="video/mp4">
+
+                Your browser does not support video playback.
+
+            </video>
+
+        </div>
+
+        <!-- Functional Hero Buttons -->
+
+        <div class="nh-hero-actions">
+
+            <a href="/register" class="nh-primary-btn">
+                Get started
+            </a>
+
+            <a href="/projects" class="nh-secondary-btn">
+                Explore projects
+                <span aria-hidden="true">&#8599;</span>
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- Redesigned AI Services Section -->
+
+    <section class="nh-services" id="services">
+
+        <div class="nh-section-heading">
+
+            <p class="nh-section-tag">
+                BUILT FOR AI INNOVATION
+            </p>
+
+            <h2>Discover AI services.</h2>
+
+            <p class="nh-section-description">
+                Find the right AI expertise to bring
+                your next project to life.
+            </p>
+
+        </div>
+
+        <div class="nh-services-grid">
+
+            <!-- Machine Learning -->
+
+            <a href="/services" class="nh-service-card">
+
+                <div class="nh-card-top">
+
+                    <svg viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        aria-hidden="true">
+
+                        <circle cx="12" cy="5" r="3"/>
+                        <circle cx="5" cy="18" r="3"/>
+                        <circle cx="19" cy="18" r="3"/>
+
+                        <path d="M10.5 7.5L6.5 15
+                                M13.5 7.5L17.5 15
+                                M8 18H16"/>
+
+                    </svg>
+
+                    <span class="nh-card-arrow">&#8599;</span>
+
+                </div>
+
+                <h3>Machine Learning</h3>
+
+                <p>Build intelligent predictive solutions.</p>
+
+            </a>
+
+            <!-- Generative AI -->
+
+            <a href="/services" class="nh-service-card">
+
+                <div class="nh-card-top">
+
+                    <svg viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        aria-hidden="true">
+
+                        <path d="M12 2L14.8 9.2L22 12
+                                L14.8 14.8L12 22
+                                L9.2 14.8L2 12
+                                L9.2 9.2Z"/>
+
+                        <path d="M20 2V8M17 5H23"/>
+
+                    </svg>
+
+                    <span class="nh-card-arrow">&#8599;</span>
+
+                </div>
+
+                <h3>Generative AI</h3>
+
+                <p>Turn creative ideas into reality.</p>
+
+            </a>
+
+            <!-- Computer Vision -->
+
+            <a href="/services" class="nh-service-card">
+
+                <div class="nh-card-top">
+
+                    <svg viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        aria-hidden="true">
+
+                        <path d="M2 12S6 5 12 5
+                                S22 12 22 12
+                                S18 19 12 19
+                                S2 12 2 12Z"/>
+
+                        <circle cx="12" cy="12" r="3"/>
+
+                    </svg>
+
+                    <span class="nh-card-arrow">&#8599;</span>
+
+                </div>
+
+                <h3>Computer Vision</h3>
+
+                <p>Unlock insights from visual data.</p>
+
+            </a>
+
+            <!-- Natural Language Processing -->
+
+            <a href="/services" class="nh-service-card">
+
+                <div class="nh-card-top">
+
+                    <svg viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        aria-hidden="true">
+
+                        <path d="M21 11A9 9 0 0 1 12 20
+                                H4L6 16A9 9 0 1 1 21 11Z"/>
+
+                        <path d="M8 9H16M8 13H14"/>
+
+                    </svg>
+
+                    <span class="nh-card-arrow">&#8599;</span>
+
+                </div>
+
+                <h3>Natural Language Processing</h3>
+
+                <p>Make technology understand language.</p>
+
+            </a>
+
+            <!-- Data Analytics -->
+
+            <a href="/services" class="nh-service-card">
+
+                <div class="nh-card-top">
+
+                    <svg viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        aria-hidden="true">
+
+                        <rect x="3" y="14"
+                            width="4" height="7" rx="1"/>
+
+                        <rect x="10" y="9"
+                            width="4" height="12" rx="1"/>
+
+                        <rect x="17" y="3"
+                            width="4" height="18" rx="1"/>
+
+                    </svg>
+
+                    <span class="nh-card-arrow">&#8599;</span>
+
+                </div>
+
+                <h3>Data Analytics</h3>
+
+                <p>Make smarter business decisions.</p>
+
+            </a>
+
+            <!-- AI Automation -->
+
+            <a href="/services" class="nh-service-card">
+
+                <div class="nh-card-top">
+
+                    <svg viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        aria-hidden="true">
+
+                        <rect x="3" y="3"
+                            width="7" height="7" rx="2"/>
+
+                        <rect x="14" y="14"
+                            width="7" height="7" rx="2"/>
+
+                        <path d="M10 6.5H17.5V14
+                                M6.5 10V17.5H14"/>
+
+                    </svg>
+
+                    <span class="nh-card-arrow">&#8599;</span>
+
+                </div>
+
+                <h3>AI Automation</h3>
+
+                <p>Simplify complex business processes.</p>
+
+            </a>
+
+        </div>
+
+    </section>
+    
+    <!-- Redesigned How It Works Section -->
+
+    <section class="nh-how-it-works" id="how-it-works">
+
+        <div class="nh-section-heading">
+
+            <p class="nh-section-tag">HOW IT WORKS</p>
+
+            <h2>From an idea to reality.</h2>
+
+            <p class="nh-section-description">
+                Everything you need to bring your next
+                AI project to life.
+            </p>
+
+        </div>
+
+        <div class="nh-steps-grid">
+
+            <!-- Step 01 -->
+
+            <article class="nh-step-card">
+
+                <div class="nh-step-top">
+
+                    <span class="nh-step-number">01</span>
+
+                    <svg viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        aria-hidden="true">
+
+                        <path d="M14 2H6A2 2 0 0 0 4 4V20
+                                A2 2 0 0 0 6 22H18
+                                A2 2 0 0 0 20 20V8Z"/>
+
+                        <path d="M14 2V8H20M12 11V17M9 14H15"/>
+
+                    </svg>
+
+                </div>
+
+                <div class="nh-step-content">
+
+                    <h3>Post a project</h3>
+
+                    <p>
+                        Share your idea, define your
+                        requirements and set your budget.
+                    </p>
+
+                </div>
+
+            </article>
+
+            <!-- Step 02 -->
+
+            <article class="nh-step-card">
+
+                <div class="nh-step-top">
+
+                    <span class="nh-step-number">02</span>
+
+                    <svg viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        aria-hidden="true">
+
+                        <circle cx="9" cy="7" r="4"/>
+
+                        <path d="M2 21V18A6 6 0 0 1 8 12H10
+                                A6 6 0 0 1 16 18V21"/>
+
+                        <path d="M17 3A4 4 0 0 1 17 11
+                                M22 21V18A6 6 0 0 0 18 12"/>
+
+                    </svg>
+
+                </div>
+
+                <div class="nh-step-content">
+
+                    <h3>Find the right talent</h3>
+
+                    <p>
+                        Connect with skilled AI freelancers
+                        and review their proposals.
+                    </p>
+
+                </div>
+
+            </article>
+
+            <!-- Step 03 -->
+
+            <article class="nh-step-card">
+
+                <div class="nh-step-top">
+
+                    <span class="nh-step-number">03</span>
+
+                    <svg viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        aria-hidden="true">
+
+                        <path d="M12 2L2 7L12 12L22 7Z"/>
+
+                        <path d="M2 12L12 17L22 12
+                                M2 17L12 22L22 17"/>
+
+                    </svg>
+
+                </div>
+
+                <div class="nh-step-content">
+
+                    <h3>Build something great</h3>
+
+                    <p>
+                        Collaborate, track progress and
+                        bring your project to life.
+                    </p>
+
+                </div>
+
+            </article>
+
+        </div>
+
+        <div class="nh-steps-action">
+
+            <a href="/register" class="nh-primary-btn">
+
+                Get started
+
+                <span aria-hidden="true">&#8599;</span>
+
+            </a>
+
+            <p>Your next big idea starts here.</p>
+
+        </div>
+
+    </section>
+
+
+    <%- include('../partials/footer') %>
 
 </body>
 </html>
