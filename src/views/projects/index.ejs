@@ -1,16 +1,11 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI Projects | NeuralHire</title>
-
     <link rel="stylesheet" href="/css/style.css">
-    <script src="/js/projects.js" defer></script>
 </head>
 
 <body class="nh-projects-page">
@@ -20,130 +15,33 @@
     <main class="projects-page">
 
         <div class="projects-heading">
-
             <div>
                 <p class="section-tag">EXPLORE OPPORTUNITIES</p>
-
                 <h1>Explore AI projects.</h1>
-
                 <p>Find your next opportunity and bring extraordinary ideas to life.</p>
-                            </div>
+            </div>
 
             <a href="#post-project" class="primary-btn">
                 + Post New Project
             </a>
-
         </div>
 
-        <p class="dashboard-notice">
-            Development preview — example projects only.
-            Form submissions are not saved.
-        </p>
-
-        <!-- Available Projects -->
-
-        <div class="project-list">
-
-            <% const projects = [
-                {
-                    id: 1,
-                    title: 'AI Customer Support Chatbot',
-                    category: 'Generative AI',
-                    description: 'Develop an intelligent chatbot for customer support and automated responses.',
-                    skills: 'Python, NLP, Generative AI',
-                    budget: 500,
-                    duration: 14
-                },
-                {
-                    id: 2,
-                    title: 'Sales Forecasting Model',
-                    category: 'Machine Learning',
-                    description: 'Build a predictive model using historical sales data.',
-                    skills: 'Python, Pandas, Machine Learning',
-                    budget: 850,
-                    duration: 21
-                },
-                {
-                    id: 3,
-                    title: 'Object Detection System',
-                    category: 'Computer Vision',
-                    description: 'Develop an AI-powered object detection and image recognition solution.',
-                    skills: 'Python, OpenCV, Deep Learning',
-                    budget: 1200,
-                    duration: 30
-                }
-            ]; %>
-
-            <% projects.forEach(project => { %>
-
-                <article class="project-card">
-
-                    <div class="project-card-top">
-
-                        <span class="project-category">
-                            <%= project.category %>
-                        </span>
-
-                        <span class="status open">
-                            Open
-                        </span>
-
-                    </div>
-
-                    <h2><%= project.title %></h2>
-
-                    <p><%= project.description %></p>
-
-                    <div class="project-skills">
-                        <strong>Required Skills:</strong>
-                        <%= project.skills %>
-                    </div>
-
-                    <div class="project-card-bottom">
-
-                        <div>
-                            <span>Budget</span>
-                            <h3>$<%= project.budget %></h3>
-                        </div>
-
-                        <div>
-                            <span>Duration</span>
-                            <h3><%= project.duration %> days</h3>
-                        </div>
-
-                        <a href="#submit-proposal"
-                           class="primary-btn apply-btn"
-                           data-project-id="<%= project.id %>">
-                            Submit Proposal
-                        </a>
-
-                    </div>
-
-                </article>
-
-            <% }); %>
-
+        <!-- Available Projects (Loaded from SQL Server) -->
+        <div class="project-list" id="projectList">
+            <p class="dashboard-notice">Loading projects from database...</p>
         </div>
 
         <!-- Project Posting Form -->
-
         <section class="project-form-panel" id="post-project">
-
             <div class="section-heading">
-
                 <p class="section-tag">FOR CLIENTS</p>
-
                 <h2>Post a New Project</h2>
-
                 <p>Describe your project and its requirements.</p>
-
             </div>
 
-            <form id="projectForm" class="auth-form" method="POST">
-
+            <form id="projectForm" class="auth-form">
                 <div class="form-group">
                     <label for="projectTitle">Project Title</label>
-
                     <input type="text"
                            id="projectTitle"
                            name="projectTitle"
@@ -153,62 +51,25 @@
                 </div>
 
                 <div class="form-group">
-
                     <label for="category">AI Service Category</label>
-
                     <select id="category" name="category" required>
-
-                        <option value="" disabled selected>
-                            Select a category
-                        </option>
-
-                        <option>Machine Learning</option>
-                        <option>Generative AI</option>
-                        <option>Computer Vision</option>
-                        <option>Natural Language Processing</option>
-                        <option>Data Analytics</option>
-                        <option>AI Automation</option>
-
+                        <option value="" disabled selected>Loading categories...</option>
                     </select>
-
                 </div>
 
                 <div class="form-group">
-
-                    <label for="projectDescription">
-                        Project Description
-                    </label>
-
+                    <label for="projectDescription">Project Description</label>
                     <textarea id="projectDescription"
                               name="projectDescription"
                               rows="5"
                               placeholder="Describe your project"
                               maxlength="2000"
                               required></textarea>
-
-                </div>
-
-                <div class="form-group">
-
-                    <label for="requiredSkills">
-                        Required AI Skills
-                    </label>
-
-                    <input type="text"
-                           id="requiredSkills"
-                           name="requiredSkills"
-                           placeholder="Example: Python, TensorFlow"
-                           maxlength="300"
-                           required>
-
                 </div>
 
                 <div class="form-row">
-
                     <div class="form-group">
-
                         <label for="budget">Budget (USD)</label>
-
                         <input type="number"
                                id="budget"
                                name="budget"
@@ -216,13 +77,10 @@
                                step="0.01"
                                placeholder="500"
                                required>
-
                     </div>
 
                     <div class="form-group">
-
                         <label for="duration">Duration (Days)</label>
-
                         <input type="number"
                                id="duration"
                                name="duration"
@@ -230,93 +88,49 @@
                                step="1"
                                placeholder="14"
                                required>
-
                     </div>
-
                 </div>
 
-                <button type="submit"
-                        class="auth-btn"
-                        disabled>
-                    Preview Project Submission
+                <button type="submit" id="postProjectBtn" class="auth-btn">
+                    Post Project
                 </button>
 
                 <p class="form-message"
                    id="projectMessage"
                    role="status"
                    aria-live="polite"></p>
-
             </form>
-
         </section>
 
         <!-- Proposal Submission Form -->
-
         <section class="project-form-panel" id="submit-proposal">
-
             <div class="section-heading">
-
                 <p class="section-tag">FOR FREELANCERS</p>
-
                 <h2>Submit a Proposal</h2>
-
-                <p>
-                    Explain how you can complete the project.
-                </p>
-
+                <p>Explain how you can complete the project.</p>
             </div>
 
-            <form id="proposalForm" class="auth-form" method="POST">
-
+            <form id="proposalForm" class="auth-form">
                 <div class="form-group">
-
-                    <label for="selectedProject">
-                        Select Project
-                    </label>
-
-                    <select id="selectedProject"
-                            name="projectId"
-                            required>
-
-                        <option value="" disabled selected>
-                            Choose a project
-                        </option>
-
-                        <% projects.forEach(project => { %>
-
-                            <option value="<%= project.id %>">
-                                <%= project.title %>
-                            </option>
-
-                        <% }); %>
-
+                    <label for="selectedProject">Select Project</label>
+                    <select id="selectedProject" name="projectId" required>
+                        <option value="" disabled selected>Loading projects...</option>
                     </select>
-
                 </div>
 
                 <div class="form-group">
-
-                    <label for="proposalDescription">
-                        Proposal Description
-                    </label>
-
+                    <label for="proposalDescription">Proposal Description</label>
                     <textarea id="proposalDescription"
                               name="proposalDescription"
                               rows="6"
                               placeholder="Explain your experience and proposed solution"
                               maxlength="2000"
                               required></textarea>
-
                 </div>
 
                 <div class="form-row">
-
                     <div class="form-group">
-
-                        <label for="proposedBudget">
-                            Proposed Amount (USD)
-                        </label>
-
+                        <label for="proposedBudget">Proposed Amount (USD)</label>
                         <input type="number"
                                id="proposedBudget"
                                name="proposedBudget"
@@ -324,15 +138,10 @@
                                step="0.01"
                                placeholder="450"
                                required>
-
                     </div>
 
                     <div class="form-group">
-
-                        <label for="deliveryDays">
-                            Delivery Time (Days)
-                        </label>
-
+                        <label for="deliveryDays">Delivery Time (Days)</label>
                         <input type="number"
                                id="deliveryDays"
                                name="deliveryDays"
@@ -340,30 +149,227 @@
                                step="1"
                                placeholder="10"
                                required>
-
                     </div>
-
                 </div>
 
-                <button type="submit"
-                        class="auth-btn"
-                        disabled>
-                    Preview Proposal Submission
+                <button type="submit" id="submitProposalBtn" class="auth-btn">
+                    Submit Proposal
                 </button>
 
                 <p class="form-message"
                    id="proposalMessage"
                    role="status"
                    aria-live="polite"></p>
-
             </form>
-
         </section>
 
     </main>
 
+    <script>
+        const projectList = document.getElementById('projectList');
+        const selectedProject = document.getElementById('selectedProject');
+        const categorySelect = document.getElementById('category');
+        const projectForm = document.getElementById('projectForm');
+        const postProjectBtn = document.getElementById('postProjectBtn');
+        const projectMessage = document.getElementById('projectMessage');
+        const proposalForm = document.getElementById('proposalForm');
+        const submitProposalBtn = document.getElementById('submitProposalBtn');
+        const proposalMessage = document.getElementById('proposalMessage');
+
+        async function loadServices() {
+            try {
+                const res = await fetch('/api/services');
+                const result = await res.json();
+                const services = result.data || result;
+
+                categorySelect.innerHTML = '<option value="" disabled selected>Select a category</option>';
+                services.forEach(service => {
+                    const opt = document.createElement('option');
+                    opt.value = service.ServiceID;
+                    opt.textContent = service.ServiceName;
+                    categorySelect.appendChild(opt);
+                });
+            } catch (err) {
+                categorySelect.innerHTML = '<option value="" disabled selected>Failed to load categories</option>';
+            }
+        }
+
+        async function loadProjects() {
+            try {
+                const res = await fetch('/api/projects');
+                const result = await res.json();
+                const projects = result.data || result;
+
+                if (!projects || projects.length === 0) {
+                    projectList.innerHTML = '<p class="dashboard-notice">No projects available yet.</p>';
+                    selectedProject.innerHTML = '<option value="" disabled selected>No projects available</option>';
+                    return;
+                }
+
+                projectList.innerHTML = '';
+                selectedProject.innerHTML = '<option value="" disabled selected>Choose a project</option>';
+
+                projects.forEach(project => {
+                    const id = project.ProjectID || project.id;
+                    const statusText = project.Status || 'Open';
+                    const statusClass = statusText.toLowerCase();
+                    const deadlineDate = project.Deadline
+                        ? new Date(project.Deadline).toLocaleDateString()
+                        : 'Flexible';
+
+                    const card = document.createElement('article');
+                    card.className = 'project-card';
+                    card.innerHTML = `
+                        <div class="project-card-top">
+                            <span class="project-category">${project.ServiceName || 'AI Project'}</span>
+                            <span class="status ${statusClass}">${statusText}</span>
+                        </div>
+                        <h2>${project.Title}</h2>
+                        <p>${project.Description || ''}</p>
+                        <div class="project-skills">
+                            <strong>Client:</strong> ${project.ClientName || 'NeuralHire Client'}
+                        </div>
+                        <div class="project-card-bottom">
+                            <div>
+                                <span>Budget</span>
+                                <h3>$${Number(project.Budget || 0).toLocaleString()}</h3>
+                            </div>
+                            <div>
+                                <span>Deadline</span>
+                                <h3>${deadlineDate}</h3>
+                            </div>
+                            <a href="#submit-proposal"
+                               class="primary-btn apply-btn"
+                               data-project-id="${id}">
+                                Submit Proposal
+                            </a>
+                        </div>
+                    `;
+                    projectList.appendChild(card);
+
+                    const opt = document.createElement('option');
+                    opt.value = id;
+                    opt.textContent = project.Title;
+                    selectedProject.appendChild(opt);
+                });
+
+                document.querySelectorAll('.apply-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        selectedProject.value = btn.getAttribute('data-project-id');
+                    });
+                });
+            } catch (err) {
+                projectList.innerHTML = '<p class="dashboard-notice">Failed to load projects. Check server connection.</p>';
+            }
+        }
+
+        projectForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            projectMessage.textContent = '';
+
+            const storedUser = localStorage.getItem('neuralhire_user');
+            if (!storedUser) {
+                projectMessage.textContent = 'Please log in as a Client to post a project.';
+                projectMessage.style.color = '#f87171';
+                return;
+            }
+
+            const user = JSON.parse(storedUser);
+            const title = document.getElementById('projectTitle').value.trim();
+            const serviceId = parseInt(categorySelect.value, 10);
+            const description = document.getElementById('projectDescription').value.trim();
+            const budget = parseFloat(document.getElementById('budget').value);
+            const durationDays = parseInt(document.getElementById('duration').value, 10);
+
+            const deadline = new Date();
+            deadline.setDate(deadline.getDate() + durationDays);
+
+            postProjectBtn.disabled = true;
+            postProjectBtn.textContent = 'Posting...';
+
+            try {
+                const res = await fetch('/api/projects', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        title,
+                        description,
+                        budget,
+                        deadline: deadline.toISOString().split('T')[0],
+                        serviceId,
+                        userId: user.UserID
+                    })
+                });
+
+                const result = await res.json();
+                if (!res.ok) throw new Error(result.error || 'Could not post project.');
+
+                projectMessage.textContent = 'Project posted successfully!';
+                projectMessage.style.color = '#4ade80';
+                projectForm.reset();
+                loadProjects();
+            } catch (err) {
+                projectMessage.textContent = err.message;
+                projectMessage.style.color = '#f87171';
+            } finally {
+                postProjectBtn.disabled = false;
+                postProjectBtn.textContent = 'Post Project';
+            }
+        });
+
+        proposalForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            proposalMessage.textContent = '';
+
+            const storedUser = localStorage.getItem('neuralhire_user');
+            if (!storedUser) {
+                proposalMessage.textContent = 'Please log in as a Freelancer to submit a proposal.';
+                proposalMessage.style.color = '#f87171';
+                return;
+            }
+
+            const user = JSON.parse(storedUser);
+            const projectId = parseInt(selectedProject.value, 10);
+            const coverLetter = document.getElementById('proposalDescription').value.trim();
+            const proposedBudget = parseFloat(document.getElementById('proposedBudget').value);
+            const deliveryDays = parseInt(document.getElementById('deliveryDays').value, 10);
+
+            submitProposalBtn.disabled = true;
+            submitProposalBtn.textContent = 'Submitting...';
+
+            try {
+                const res = await fetch('/api/proposals', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        projectId,
+                        userId: user.UserID,
+                        coverLetter,
+                        proposedBudget,
+                        deliveryDays
+                    })
+                });
+
+                const result = await res.json();
+                if (!res.ok) throw new Error(result.error || 'Could not submit proposal.');
+
+                proposalMessage.textContent = 'Proposal submitted successfully!';
+                proposalMessage.style.color = '#4ade80';
+                proposalForm.reset();
+            } catch (err) {
+                proposalMessage.textContent = err.message;
+                proposalMessage.style.color = '#f87171';
+            } finally {
+                submitProposalBtn.disabled = false;
+                submitProposalBtn.textContent = 'Submit Proposal';
+            }
+        });
+
+        loadServices();
+        loadProjects();
+    </script>
+
     <%- include('../partials/footer') %>
 
 </body>
-
 </html>

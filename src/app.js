@@ -90,7 +90,7 @@ if (
         res.render('about/index');
     });   
 }
-//Updated
+//Updated 
 // Incoming JSON body parser (MUST come BEFORE routes)
 app.use(express.json());
 
@@ -106,7 +106,28 @@ app.use('/api/auth', authRoutes);
 // Projects API routes
 const projectsRoutes = require('./modules/projects/projects.routes');
 app.use('/api/projects', projectsRoutes);
+//projects navs par (API nav bar)
+app.get('/projects', (req, res) => {
+    res.render('projects/index');
+});
+//services bar
+app.get('/services', (req, res) => {
+    res.render('services/index');
+});
+//Dashboard management Client and Freelancers
 
+app.get('/dashboard/client', (req, res) => {
+    res.render('client/dashboard');
+});
+
+app.get('/dashboard/freelancer', (req, res) => {
+    res.render('freelancer/dashboard');
+});
+
+
+// Proposals API routes
+const proposalsRoutes = require('./modules/proposals/proposals.routes');
+app.use('/api/proposals', proposalsRoutes);
 
 
 
