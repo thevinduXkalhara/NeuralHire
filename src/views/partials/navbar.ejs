@@ -30,58 +30,62 @@
 
         </div>
 
-        <!-- Account Buttons -->
-        <div class="site-nav-right" id="navAuthArea">
+        <!-- Account Buttons & Theme Toggle -->
+        <div class="site-nav-right">
 
-            <% if (typeof user !== 'undefined' && user) { %>
+            <%- include('./theme-toggle') %>
 
-                <%
-                    const dashboards = new Map([
-                        ['client', '/dashboard/client'],
-                        ['freelancer', '/dashboard/freelancer'],
-                        ['admin', '/management'],
-                        ['administrator', '/management'],
-                        ['manager', '/management']
-                    ]);
+            <div id="navAuthArea" style="display: contents;">
+                <% if (typeof user !== 'undefined' && user) { %>
 
-                    const role = String(user.RoleName || '')
-                        .trim()
-                        .toLowerCase();
+                    <%
+                        const dashboards = new Map([
+                            ['client', '/dashboard/client'],
+                            ['freelancer', '/dashboard/freelancer'],
+                            ['admin', '/management'],
+                            ['administrator', '/management'],
+                            ['manager', '/management']
+                        ]);
 
-                    const dashboard = dashboards.get(role);
-                %>
+                        const role = String(user.RoleName || '')
+                            .trim()
+                            .toLowerCase();
 
-                <!-- User Name -->
-                <span class="nav-user-name">
-                    <%= user.FullName %>
-                </span>
+                        const dashboard = dashboards.get(role);
+                    %>
 
-                <!-- Dashboard Link -->
-                <% if (dashboard) { %>
-                    <a href="<%= dashboard %>" class="site-login">
-                        Dashboard
+                    <!-- User Name -->
+                    <span class="nav-user-name">
+                        <%= user.FullName %>
+                    </span>
+
+                    <!-- Dashboard Link -->
+                    <% if (dashboard) { %>
+                        <a href="<%= dashboard %>" class="site-login">
+                            Dashboard
+                        </a>
+                    <% } %>
+
+                    <!-- Logout Button -->
+                    <form action="/api/auth/logout" method="POST" class="nav-logout-form" id="navLogoutForm">
+                        <button type="submit" class="site-signup">
+                            Logout
+                        </button>
+                    </form>
+
+                <% } else { %>
+
+                    <!-- Guest Account Buttons -->
+                    <a href="/login" class="site-login">
+                        Log in
                     </a>
+
+                    <a href="/register" class="site-signup">
+                        Sign up
+                    </a>
+
                 <% } %>
-
-                <!-- Logout Button -->
-                <form action="/api/auth/logout" method="POST" class="nav-logout-form" id="navLogoutForm">
-                    <button type="submit" class="site-signup">
-                        Logout
-                    </button>
-                </form>
-
-            <% } else { %>
-
-                <!-- Guest Account Buttons -->
-                <a href="/login" class="site-login">
-                    Log in
-                </a>
-
-                <a href="/register" class="site-signup">
-                    Sign up
-                </a>
-
-            <% } %>
+            </div>
 
         </div>
 

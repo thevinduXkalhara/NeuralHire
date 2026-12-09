@@ -5,7 +5,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Client Dashboard | NeuralHire</title>
+
+    <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+    <script src="/js/theme.js"></script>
     <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/theme.css">
+    <link rel="stylesheet" href="/css/profile.css">
+    <script src="/js/profile.js" defer></script>
 </head>
 
 <body class="nh-client-dashboard">
@@ -26,18 +32,11 @@
         </a>
 
         <div class="dashboard-user">
-            <span id="clientPortalLabel">
-                Welcome <%= typeof user !== 'undefined' && user ? user.FullName : 'Guest' %>!
-            </span>
-
-            <div class="avatar-container">
-                <div class="user-avatar" id="clientAvatar">
-                    <%= typeof user !== 'undefined' && user && user.FullName
-                        ? user.FullName.charAt(0).toUpperCase()
-                        : 'G' %>
-                </div>
-                <span class="online-indicator"></span>
-            </div>
+            <%- include('../partials/theme-toggle') %>
+            <span class="dashboard-role" id="clientPortalLabel">Client Portal</span>
+            <%- include('../partials/profile-menu', {
+                profileRole: 'client'
+            }) %>
         </div>
     </header>
 
@@ -47,18 +46,44 @@
         <aside class="dashboard-sidebar">
             <p class="sidebar-heading">WORKSPACE</p>
             <nav class="sidebar-menu">
-                <a href="#dashboard" class="active">📊 Dashboard</a>
-                <a href="#projects">📁 My Projects</a>
-                <a href="#proposals">📄 Proposals</a>
-                <a href="/management#assignments">📋 Assignments</a>
-                <a href="/management#payments">💳 Payments</a>
-                <a href="/management#reviews">⭐ Reviews</a>
+                <a href="#dashboard" class="active">
+                    <%- include('../partials/icon', { name: 'layout-dashboard' }) %> Dashboard
+                </a>
+
+                <a href="#projects">
+                    <%- include('../partials/icon', { name: 'folder-open' }) %> My Projects
+                </a>
+
+                <a href="#proposals">
+                    <%- include('../partials/icon', { name: 'file-text' }) %> Proposals
+                </a>
+
+                <a href="/management?role=client#assignments">
+                    <%- include('../partials/icon', { name: 'clipboard-list' }) %> Assignments
+                </a>
+
+                <a href="/management?role=client#record-payment">
+                    <%- include('../partials/icon', { name: 'credit-card' }) %> Payments
+                </a>
+
+                <a href="/management?role=client#reviewForm">
+                    <%- include('../partials/icon', { name: 'star' }) %> Reviews
+                </a>
             </nav>
 
             <p class="sidebar-heading">ACCOUNT</p>
             <nav class="sidebar-menu">
-                <a href="/">🏠 Back to Home</a>
-                <a href="#" id="logoutLink">🚪 Log out</a>
+                <a href="/">
+                    <%- include('../partials/icon', { name: 'house' }) %> Back to Home
+                </a>
+
+                <a href="/management?role=client" class="sidebar-link">
+                    <%- include('../partials/icon', { name: 'clipboard-list' }) %> Project Management
+                </a>
+
+                <a href="#" id="logoutLink">
+                    <%- include('../partials/icon', { name: 'log-out' }) %> Log out
+                </a>
             </nav>
         </aside>
 
@@ -84,25 +109,33 @@
             <!-- Statistics Cards -->
             <div class="dashboard-stats">
                 <div class="stat-card">
-                    <div class="stat-icon purple">📁</div>
+                    <div class="stat-icon purple">
+                        <%- include('../partials/icon', { name: 'folder-open' }) %>
+                    </div>
                     <p>Total Projects</p>
                     <h2 id="statTotalProjects">0</h2>
                 </div>
 
                 <div class="stat-card">
-                    <div class="stat-icon blue">🚀</div>
+                    <div class="stat-icon blue">
+                        <%- include('../partials/icon', { name: 'rocket' }) %>
+                    </div>
                     <p>Active Projects</p>
                     <h2 id="statActiveProjects">0</h2>
                 </div>
 
                 <div class="stat-card">
-                    <div class="stat-icon orange">📄</div>
+                    <div class="stat-icon orange">
+                        <%- include('../partials/icon', { name: 'file-text' }) %>
+                    </div>
                     <p>Pending Proposals</p>
                     <h2 id="statPendingProposals">0</h2>
                 </div>
 
                 <div class="stat-card">
-                    <div class="stat-icon green">✅</div>
+                    <div class="stat-icon green">
+                        <%- include('../partials/icon', { name: 'circle-check' }) %>
+                    </div>
                     <p>Completed Projects</p>
                     <h2 id="statCompletedProjects">0</h2>
                 </div>
@@ -217,15 +250,23 @@
         const fullName = user?.FullName || user?.fullName || 'Client';
         const userId = user?.UserID || user?.userId || user?.id;
 
-        document.getElementById('welcomeHeading').textContent = `Welcome, ${fullName}!`;
-        document.getElementById('clientPortalLabel').textContent = `Welcome ${fullName}!`;
-        document.getElementById('clientAvatar').textContent = fullName.charAt(0).toUpperCase();
+        const welcomeEl = document.getElementById('welcomeHeading');
+        if (welcomeEl) welcomeEl.textContent = `Welcome, ${fullName}!`;
 
-        document.getElementById('logoutLink').addEventListener('click', (e) => {
-            e.preventDefault();
-            clearAllAuthKeys();
-            window.location.replace('/login');
-        });
+        const portalLabelEl = document.getElementById('clientPortalLabel');
+        if (portalLabelEl) portalLabelEl.textContent = `Welcome ${fullName}!`;
+
+        const logoutLink = document.getElementById('logoutLink');
+        if (logoutLink) {
+            logoutLink.addEventListener('click', async (e) => {
+                e.preventDefault();
+                clearAllAuthKeys();
+                try {
+                    await fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin' });
+                } catch (err) {}
+                window.location.replace('/login');
+            });
+        }
 
         async function loadClientDashboard() {
             try {

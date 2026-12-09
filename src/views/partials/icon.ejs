@@ -1,0 +1,40 @@
+
+<%
+    const allowedIcons = [
+        'layout-dashboard',
+        'folder-open',
+        'users',
+        'briefcase-business',
+        'file-text',
+        'clipboard-list',
+        'brain-circuit',
+        'layers',
+        'credit-card',
+        'star',
+        'wallet',
+        'shield-check',
+        'rocket',
+        'circle-check',
+        'trending-up',
+        'activity',
+        'house',
+        'sparkles',
+        'eye',
+        'message-circle',
+        'chart-column',
+        'settings',
+        'target',
+        'globe',
+        'handshake'
+    ];
+%>
+
+<% if (allowedIcons.includes(name)) { %>
+
+    <span class="nh-dashboard-icon" aria-hidden="true">
+
+        <%- include('./icons/' + name + '.svg') %>
+
+    </span>
+
+<% } %>

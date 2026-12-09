@@ -1,0 +1,464 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Post New Project | NeuralHire</title>
+
+    <link rel="icon"
+          type="image/svg+xml"
+          href="/images/favicon.svg">
+
+    <script src="/js/theme.js"></script>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+    <link rel="stylesheet" href="/css/theme.css">
+
+    <link rel="stylesheet" href="/css/profile.css">
+
+    <link rel="stylesheet" href="/css/post-project.css">
+
+    <script src="/js/post-project.js" defer></script>
+
+</head>
+
+<body class="nh-profile-page nh-post-project-page">
+
+    <%- include('../partials/navbar') %>
+
+    <main class="nh-profile-main">
+
+        <a href="/client/dashboard"
+           class="nh-profile-back">
+
+            &larr; Back to Dashboard
+
+        </a>
+
+        <div class="nh-profile-page-heading">
+
+            <p class="nh-profile-tag">
+                PROJECT CREATION
+            </p>
+
+            <h1>Post New Project</h1>
+
+            <p>
+                Describe your AI project and connect
+                with skilled freelancers.
+            </p>
+
+        </div>
+
+        <p class="nh-profile-notice">
+
+            Development preview — project details
+            are not saved to the database.
+
+        </p>
+
+
+        <!-- Project Creation Form -->
+
+        <section class="nh-profile-panel"
+                id="projectCreationPanel">
+
+            <!-- Form Heading -->
+
+            <div class="nh-create-project-heading">
+
+                <div class="nh-create-project-icon">
+
+                    <%- include('../partials/icon', {
+                        name: 'folder-open'
+                    }) %>
+
+                </div>
+
+                <p class="nh-profile-tag">
+                    PROJECT DETAILS
+                </p>
+
+                <h2>Create Your Project</h2>
+
+                <p>
+                    Provide the details freelancers need
+                    to understand your project.
+                </p>
+
+            </div>
+
+
+            <!-- Project Submission Form -->
+
+            <form id="postProjectForm">
+
+                <div class="nh-profile-grid">
+
+                    <!-- Project Title -->
+
+                    <div class="nh-profile-field
+                                nh-profile-full-width">
+
+                        <label for="projectTitle">
+                            Project Title *
+                        </label>
+
+                        <input type="text"
+                            id="projectTitle"
+                            name="title"
+                            placeholder="e.g. AI Customer Support Chatbot"
+                            minlength="5"
+                            maxlength="150"
+                            required>
+
+                    </div>
+
+
+                    <!-- AI Service Category -->
+
+                    <div class="nh-profile-field
+                                nh-profile-full-width">
+
+                        <label for="projectCategory">
+                            AI Service Category *
+                        </label>
+
+                        <select id="projectCategory"
+                                name="category"
+                                required>
+
+                            <option value="">
+                                Select an AI service category
+                            </option>
+
+                            <option value="Machine Learning">
+                                Machine Learning
+                            </option>
+
+                            <option value="Generative AI">
+                                Generative AI
+                            </option>
+
+                            <option value="Computer Vision">
+                                Computer Vision
+                            </option>
+
+                            <option value="Natural Language Processing">
+                                Natural Language Processing
+                            </option>
+
+                            <option value="Data Analytics">
+                                Data Analytics
+                            </option>
+
+                            <option value="AI Automation">
+                                AI Automation
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Project Description -->
+
+                    <div class="nh-profile-field
+                                nh-profile-full-width">
+
+                        <label for="projectDescription">
+                            Project Description *
+                        </label>
+
+                        <textarea id="projectDescription"
+                                name="description"
+                                rows="5"
+                                minlength="20"
+                                maxlength="3000"
+                                placeholder="Describe your project, objectives and expected outcomes..."
+                                required></textarea>
+
+                    </div>
+
+
+                    <!-- Project Requirements -->
+
+                    <div class="nh-profile-field
+                                nh-profile-full-width">
+
+                        <label for="projectRequirements">
+                            Project Requirements *
+                        </label>
+
+                        <textarea id="projectRequirements"
+                                name="requirements"
+                                rows="5"
+                                minlength="10"
+                                maxlength="3000"
+                                placeholder="Specify the required features and deliverables..."
+                                required></textarea>
+
+                    </div>
+
+
+                    <!-- Required AI Skills -->
+
+                    <div class="nh-profile-field
+                                nh-profile-full-width">
+
+                        <label for="requiredSkills">
+                            Required AI Skills *
+                        </label>
+
+                        <input type="text"
+                            id="requiredSkills"
+                            name="skills"
+                            placeholder="e.g. Python, TensorFlow, NLP"
+                            maxlength="500"
+                            required>
+
+                        <small class="nh-project-field-help">
+                            Separate each skill with a comma.
+                        </small>
+
+                    </div>
+
+
+                    <!-- Project Budget -->
+
+                    <div class="nh-profile-field">
+
+                        <label for="projectBudget">
+                            Project Budget (USD) *
+                        </label>
+
+                        <input type="number"
+                            id="projectBudget"
+                            name="budget"
+                            min="0.01"
+                            step="0.01"
+                            placeholder="500.00"
+                            required>
+
+                    </div>
+
+
+                    <!-- Project Deadline -->
+
+                    <div class="nh-profile-field">
+
+                        <label for="projectDeadline">
+                            Project Deadline *
+                        </label>
+
+                        <input type="date"
+                            id="projectDeadline"
+                            name="deadline"
+                            required>
+
+                    </div>
+
+
+                    <!-- Optional Supporting Documents -->
+
+                    <div class="nh-profile-field
+                                nh-profile-full-width">
+
+                        <label for="projectDocumentLink">
+                            Supporting Document Link (Optional)
+                        </label>
+
+                        <input type="url"
+                            id="projectDocumentLink"
+                            name="documentLink"
+                            placeholder="https://drive.google.com/..."
+                            maxlength="1000">
+
+                        <small class="nh-project-field-help">
+
+                            Provide a shareable link to your
+                            supporting project documents.
+
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Required Fields Notice -->
+
+                <div class="nh-project-form-notice">
+
+                    Fields marked with * are required.
+                    This is a development preview.
+
+                </div>
+
+
+                <!-- Form Actions -->
+
+                <div class="nh-project-form-actions">
+
+                    <a href="/client/dashboard"
+                    class="nh-profile-btn secondary">
+
+                        Cancel
+
+                    </a>
+
+                    <button type="submit"
+                            class="nh-profile-btn"
+                            id="publishProjectBtn">
+
+                        + Publish Project (Preview)
+
+                    </button>
+
+                </div>
+
+
+                <!-- Submission Feedback -->
+
+                <div id="postProjectMessage"
+                    class="nh-profile-message"
+                    role="status"
+                    aria-live="polite"
+                    hidden>
+                </div>
+
+            </form>
+
+
+            <!-- Project Creation Success Panel -->
+
+            <div id="projectCreationSuccess"
+                class="nh-project-success-panel"
+                hidden>
+
+                <div class="nh-project-success-icon">
+
+                    <%- include('../partials/icon', {
+                        name: 'circle-check'
+                    }) %>
+
+                </div>
+
+                <h2>Project Created Successfully</h2>
+
+                <p class="nh-project-success-description">
+
+                    Your project has been created in this
+                    development preview.
+
+                </p>
+
+
+                <!-- Created Project Summary -->
+
+                <div class="nh-project-created-summary">
+
+                    <div class="nh-created-project-row">
+
+                        <span>Project ID</span>
+
+                        <strong id="createdProjectId"></strong>
+
+                    </div>
+
+                    <div class="nh-created-project-row">
+
+                        <span>Project Title</span>
+
+                        <strong id="createdProjectTitle"></strong>
+
+                    </div>
+
+                    <div class="nh-created-project-row">
+
+                        <span>Category</span>
+
+                        <strong id="createdProjectCategory"></strong>
+
+                    </div>
+
+                    <div class="nh-created-project-row">
+
+                        <span>Budget</span>
+
+                        <strong id="createdProjectBudget"></strong>
+
+                    </div>
+
+                    <div class="nh-created-project-row">
+
+                        <span>Deadline</span>
+
+                        <strong id="createdProjectDeadline"></strong>
+
+                    </div>
+
+                    <div class="nh-created-project-row">
+
+                        <span>Project Status</span>
+
+                        <strong class="nh-created-project-status">
+                            Open
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Preview Storage Notice -->
+
+                <div class="nh-project-form-notice">
+
+                    This project is temporarily stored in
+                    your current browser tab. No database
+                    record has been created.
+
+                </div>
+
+
+                <!-- Success Actions -->
+
+                <div class="nh-project-form-actions">
+
+                    <a href="/client/dashboard"
+                    class="nh-profile-btn secondary">
+
+                        Back to Dashboard
+
+                    </a>
+
+                    <button type="button"
+                            class="nh-profile-btn"
+                            id="createAnotherProjectBtn">
+
+                        + Create Another Project
+
+                    </button>
+
+                </div>
+
+            </div>
+            
+
+        </section>
+
+    </main>
+
+    <%- include('../partials/footer') %>
+
+</body>
+
+</html>

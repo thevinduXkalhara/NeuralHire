@@ -5,7 +5,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI Services | NeuralHire</title>
+
+    <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+    <script src="/js/theme.js"></script>
     <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/theme.css">
 </head>
 
 <body class="nh-services-page">
@@ -102,7 +106,7 @@
                     const card = document.createElement('article');
                     card.className = 'service-card nh-service-tile';
                     card.innerHTML = `
-                        <div class="service-icon">${getServiceIcon(name)}</div>
+                        <div class="service-icon nh-content-icon">${getServiceIcon(name)}</div>
                         <h3>${name}</h3>
                         <p>${description}</p>
                         <a href="/projects">

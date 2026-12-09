@@ -5,7 +5,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI Projects | NeuralHire</title>
+
+    <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+    <script src="/js/theme.js"></script>
     <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/theme.css">
 </head>
 
 <body class="nh-projects-page">
@@ -152,6 +156,34 @@
                     </div>
                 </div>
 
+                <!-- Optional Google Drive Proposal Attachment -->
+                <div class="form-group nh-drive-group">
+                    <label for="proposalDriveLink" class="nh-drive-label">
+                        <svg class="nh-drive-icon"
+                             xmlns="http://www.w3.org/2000/svg"
+                             viewBox="0 0 87.3 78"
+                             aria-hidden="true">
+                            <path d="M30 0H57.3L87.3 52H60Z" fill="#4285f4"/>
+                            <path d="M30 0L0 52L13.7 78L43.7 26Z" fill="#34a853"/>
+                            <path d="M0 52H87.3L73.6 78H13.7Z" fill="#fbbc04"/>
+                        </svg>
+                        <span>Google Drive Link</span>
+                        <span class="nh-drive-optional">(Optional)</span>
+                    </label>
+
+                    <input type="url"
+                           id="proposalDriveLink"
+                           name="proposalDriveLink"
+                           placeholder="Paste your Google Drive PDF link here"
+                           pattern="https://drive\.google\.com/.+"
+                           title="Enter a valid HTTPS Google Drive link"
+                           aria-describedby="proposalDriveHelp">
+
+                    <small id="proposalDriveHelp" class="nh-drive-help">
+                        Attach a detailed proposal PDF using a Google Drive link. Make sure the client has permission to view the document.
+                    </small>
+                </div>
+
                 <button type="submit" id="submitProposalBtn" class="auth-btn">
                     Submit Proposal
                 </button>
@@ -256,7 +288,11 @@
                             <span class="project-category">${project.ServiceName || 'AI Project'}</span>
                             <span class="status ${statusClass}">${statusText}</span>
                         </div>
-                        <h2>${project.Title}</h2>
+                        <h2>
+                            <a href="/projects/${id}" class="nh-project-details-link">
+                                ${project.Title}
+                            </a>
+                        </h2>
                         <p>${project.Description || ''}</p>
                         <div class="project-skills">
                             <strong>Client:</strong> ${project.ClientName || 'NeuralHire Client'}
@@ -284,6 +320,12 @@
                     opt.textContent = project.Title;
                     selectedProject.appendChild(opt);
                 });
+
+                // Pre-select project if navigated from /projects/:id overview page
+                const urlProjectId = new URLSearchParams(window.location.search).get('project');
+                if (urlProjectId) {
+                    selectedProject.value = urlProjectId;
+                }
 
                 document.querySelectorAll('.apply-btn').forEach(btn => {
                     btn.addEventListener('click', () => {
@@ -362,7 +404,11 @@
             }
 
             const projectId = parseInt(selectedProject.value, 10);
-            const coverLetter = document.getElementById('proposalDescription').value.trim();
+            const rawCoverLetter = document.getElementById('proposalDescription').value.trim();
+            const driveLink = document.getElementById('proposalDriveLink').value.trim();
+            const coverLetter = driveLink
+                ? `${rawCoverLetter}\n\nProposal PDF: ${driveLink}`
+                : rawCoverLetter;
             const proposedBudget = parseFloat(document.getElementById('proposedBudget').value);
             const deliveryDays = parseInt(document.getElementById('deliveryDays').value, 10);
 

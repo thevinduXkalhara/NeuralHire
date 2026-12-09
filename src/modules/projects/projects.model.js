@@ -25,30 +25,55 @@ async function getAllProjects() {
     return result.recordset;
 }
 
+async function getProjectById(projectId) {
+    const pool = await poolPromise;
+    const result = await pool.request()
+        .input('ProjectID', sql.Int, projectId)
+        .query(`
+            SELECT 
+                p.ProjectID,
+                p.Title,
+                p.Description,
+                p.Budget,
+                p.Deadline,
+                p.Status,
+                p.CreatedAt,
+                s.ServiceID,
+                s.ServiceName,
+                c.ClientID,
+                c.UserID AS ClientUserID,
+                u.FullName AS ClientName
+            FROM dbo.Projects p
+            JOIN dbo.Services s ON p.ServiceID = s.ServiceID
+            JOIN dbo.Clients c ON p.ClientID = c.ClientID
+            JOIN dbo.Users u ON c.UserID = u.UserID
+            WHERE p.ProjectID = @ProjectID
+        `);
+    return result.recordset[0] || null;
+}
+
 async function createProject({ clientId, serviceId, title, description, budget, deadline }) {
     const pool = await poolPromise;
 
-    // Resolve UserID -> ClientID from dbo.Clients (or fall back if ClientID was passed directly)
-    const clientRes = await pool.request()
+    const clientCheck = await pool.request()
         .input('Id', sql.Int, clientId)
         .query(`
-            SELECT ClientID
-            FROM dbo.Clients
-            WHERE UserID = @Id OR ClientID = @Id
+            SELECT ClientID FROM dbo.Clients
+            WHERE ClientID = @Id OR UserID = @Id
         `);
 
     let actualClientId;
-    if (clientRes.recordset.length > 0) {
-        actualClientId = clientRes.recordset[0].ClientID;
+    if (clientCheck.recordset.length > 0) {
+        actualClientId = clientCheck.recordset[0].ClientID;
     } else {
-        const insertClient = await pool.request()
+        const newClient = await pool.request()
             .input('UserID', sql.Int, clientId)
             .query(`
                 INSERT INTO dbo.Clients (UserID)
                 OUTPUT INSERTED.ClientID
                 VALUES (@UserID)
             `);
-        actualClientId = insertClient.recordset[0].ClientID;
+        actualClientId = newClient.recordset[0].ClientID;
     }
 
     const result = await pool.request()
@@ -63,7 +88,8 @@ async function createProject({ clientId, serviceId, title, description, budget, 
             OUTPUT INSERTED.*
             VALUES (@ClientID, @ServiceID, @Title, @Description, @Budget, @Deadline)
         `);
+
     return result.recordset[0];
 }
 
-module.exports = { getAllProjects, createProject };
+module.exports = { getAllProjects, getProjectById, createProject };

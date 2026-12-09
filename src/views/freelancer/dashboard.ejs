@@ -5,7 +5,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Freelancer Dashboard | NeuralHire</title>
+
+    <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+    <script src="/js/theme.js"></script>
     <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/theme.css">
+    <link rel="stylesheet" href="/css/profile.css">
+    <script src="/js/profile.js" defer></script>
 </head>
 
 <body class="nh-freelancer-dashboard">
@@ -26,18 +32,11 @@
         </a>
 
         <div class="dashboard-user">
-            <span class="dashboard-role" id="freelancerPortalLabel">
-                Welcome <%= typeof user !== 'undefined' && user ? user.FullName : 'Freelancer' %>!
-            </span>
-
-            <div class="avatar-container">
-                <div class="user-avatar" id="freelancerAvatar">
-                    <%= typeof user !== 'undefined' && user && user.FullName
-                        ? user.FullName.charAt(0).toUpperCase()
-                        : 'F' %>
-                </div>
-                <span class="online-indicator"></span>
-            </div>
+            <%- include('../partials/theme-toggle') %>
+            <span class="dashboard-role" id="freelancerPortalLabel">Freelancer Portal</span>
+            <%- include('../partials/profile-menu', {
+                profileRole: 'freelancer'
+            }) %>
         </div>
     </header>
 
@@ -47,20 +46,52 @@
         <aside class="dashboard-sidebar">
             <p class="sidebar-heading">WORKSPACE</p>
             <nav class="sidebar-menu">
-                <a href="#dashboard" class="active">📊 Dashboard</a>
-                <a href="/projects" class="primary-btn">📁 Browse Projects</a>
-                <a href="#proposals">📄 My Proposals</a>
-                <a href="/management#assignments">📋 Assignments</a>
-                <a href="#skills">🧠 My Skills</a>
-                <a href="#services">💼 My Services</a>
-                <a href="/management#payments">💳 Earnings</a>
-                <a href="/management#reviews">⭐ Reviews</a>
+                <a href="#dashboard" class="active">
+                    <%- include('../partials/icon', { name: 'layout-dashboard' }) %> Dashboard
+                </a>
+
+                <a href="/projects" class="primary-btn">
+                    <%- include('../partials/icon', { name: 'folder-open' }) %> Browse Projects
+                </a>
+
+                <a href="#proposals">
+                    <%- include('../partials/icon', { name: 'file-text' }) %> My Proposals
+                </a>
+
+                <a href="/management?role=freelancer#assignments">
+                    <%- include('../partials/icon', { name: 'clipboard-list' }) %> Assignments
+                </a>
+
+                <a href="#skills">
+                    <%- include('../partials/icon', { name: 'brain-circuit' }) %> My Skills
+                </a>
+
+                <a href="#services">
+                    <%- include('../partials/icon', { name: 'layers' }) %> My Services
+                </a>
+
+                <a href="/management?role=freelancer#payments">
+                    <%- include('../partials/icon', { name: 'wallet' }) %> Earnings
+                </a>
+
+                <a href="/management?role=freelancer#received-reviews">
+                    <%- include('../partials/icon', { name: 'star' }) %> Reviews
+                </a>
             </nav>
 
             <p class="sidebar-heading">ACCOUNT</p>
             <nav class="sidebar-menu">
-                <a href="/">🏠 Back to Home</a>
-                <a href="#" id="logoutLink">🚪 Log out</a>
+                <a href="/">
+                    <%- include('../partials/icon', { name: 'house' }) %> Back to Home
+                </a>
+
+                <a href="/management?role=freelancer" class="sidebar-link">
+                    <%- include('../partials/icon', { name: 'clipboard-list' }) %> Project Management
+                </a>
+
+                <a href="#" id="logoutLink">
+                    <%- include('../partials/icon', { name: 'log-out' }) %> Log out
+                </a>
             </nav>
         </aside>
 
@@ -87,26 +118,34 @@
             <!-- Statistics Cards -->
             <div class="dashboard-stats">
                 <div class="stat-card">
-                    <div class="stat-icon purple">📄</div>
+                    <div class="stat-icon purple">
+                        <%- include('../partials/icon', { name: 'file-text' }) %>
+                    </div>
                     <p>Submitted Proposals</p>
                     <h2 id="statSubmittedProposals">0</h2>
                 </div>
 
                 <div class="stat-card">
-                    <div class="stat-icon blue">🚀</div>
+                    <div class="stat-icon blue">
+                        <%- include('../partials/icon', { name: 'rocket' }) %>
+                    </div>
                     <p>Active Assignments</p>
                     <h2 id="statActiveAssignments">0</h2>
                 </div>
 
                 <div class="stat-card">
-                    <div class="stat-icon green">✅</div>
+                    <div class="stat-icon green">
+                        <%- include('../partials/icon', { name: 'circle-check' }) %>
+                    </div>
                     <p>Completed Projects</p>
                     <h2 id="statCompletedProjects">0</h2>
                 </div>
 
                 <div class="stat-card">
-                    <div class="stat-icon orange">💰</div>
-                    <p>Accepted Value</p>
+                    <div class="stat-icon orange">
+                        <%- include('../partials/icon', { name: 'wallet' }) %>
+                    </div>
+                    <p>Total Earnings</p>
                     <h2 id="statTotalEarnings">$0</h2>
                 </div>
             </div>
@@ -251,15 +290,23 @@
 
         const fullName = user?.FullName || user?.fullName || 'Freelancer';
 
-        document.getElementById('welcomeHeading').textContent = `Welcome, ${fullName}!`;
-        document.getElementById('freelancerPortalLabel').textContent = `Welcome ${fullName}!`;
-        document.getElementById('freelancerAvatar').textContent = fullName.charAt(0).toUpperCase();
+        const welcomeEl = document.getElementById('welcomeHeading');
+        if (welcomeEl) welcomeEl.textContent = `Welcome, ${fullName}!`;
 
-        document.getElementById('logoutLink').addEventListener('click', (e) => {
-            e.preventDefault();
-            clearAllAuthKeys();
-            window.location.replace('/login');
-        });
+        const portalLabelEl = document.getElementById('freelancerPortalLabel');
+        if (portalLabelEl) portalLabelEl.textContent = `Welcome ${fullName}!`;
+
+        const logoutLink = document.getElementById('logoutLink');
+        if (logoutLink) {
+            logoutLink.addEventListener('click', async (e) => {
+                e.preventDefault();
+                clearAllAuthKeys();
+                try {
+                    await fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin' });
+                } catch (err) {}
+                window.location.replace('/login');
+            });
+        }
 
         async function loadFreelancerDashboard() {
             try {
