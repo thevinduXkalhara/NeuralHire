@@ -9,8 +9,13 @@
 
     <title>Project Management | NeuralHire</title>
 
-    <link rel="stylesheet" href="/css/style.css">
-    <script src="/js/management.js" defer></script>
+    <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+<script src="/js/theme.js"></script>
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/theme.css">
+<link rel="stylesheet" href="/css/preview-assignments.css">
+<script src="/js/preview-assignments.js" defer></script>
+<script src="/js/management.js" defer></script>
 </head>
 
 <body class="nh-projects-page nh-management-page">
@@ -48,30 +53,118 @@
         <div class="dashboard-stats">
 
             <div class="stat-card">
-                <div class="stat-icon purple">📋</div>
+                <div class="stat-icon blue">
+                    <%- include('../partials/icon', {
+                        name: 'clipboard-list'
+                    }) %>
+                </div>
                 <p>Active Assignments</p>
-                <h2>2</h2>
+                <h2 id="activeAssignmentsCount">2</h2>
             </div>
 
             <div class="stat-card">
-                <div class="stat-icon blue">✅</div>
+                <div class="stat-icon purple">
+                    <%- include('../partials/icon', {
+                        name: 'circle-check'
+                    }) %>
+                </div>
                 <p>Completed Assignments</p>
-                <h2>1</h2>
+                <h2 id="completedAssignmentsCount">1</h2>
             </div>
 
             <div class="stat-card">
-                <div class="stat-icon green">💳</div>
+                <div class="stat-icon cyan">
+                    <%- include('../partials/icon', {
+                        name: 'credit-card'
+                    }) %>
+                </div>
                 <p>Completed Payments</p>
-                <h2>$1,200</h2>
+                <h2 id="completedPaymentsTotal">$1,200</h2>
+                <p id="recordedPaymentsTotal"
+                class="nh-recorded-payment-total">
+                    Recorded - Unverified: $0
+                </p>
             </div>
 
             <div class="stat-card">
-                <div class="stat-icon orange">⭐</div>
-                <p>Example Average Rating</p>
-                <h2>4.8 / 5</h2>
+                <div class="stat-icon green">
+                    <%- include('../partials/icon', {
+                        name: 'star'
+                    }) %>
+                </div>
+                <p>Average Rating (Preview)</p>
+                <h2 id="averageReviewRating">4.8 / 5</h2>
             </div>
 
         </div>
+
+        <!-- Project Management Role Preview -->
+
+        <section class="nh-role-preview"
+                id="management-role-preview">
+
+            <div class="nh-role-heading">
+
+                <p class="nh-role-tag">
+                    DEVELOPMENT PREVIEW
+                </p>
+
+                <h2>Project Management Workspace</h2>
+
+                <p>
+                    Select a user role to preview its
+                    project management functions.
+                </p>
+
+            </div>
+
+            <!-- Role Selection -->
+
+            <div class="nh-role-switch"
+                role="group"
+                aria-label="Select preview role">
+
+                <button type="button"
+                        class="nh-role-option"
+                        data-preview-role="client"
+                        aria-pressed="false">
+
+                    <%- include('../partials/icon', {
+                        name: 'briefcase-business'
+                    }) %>
+
+                    Client View
+
+                </button>
+
+                <button type="button"
+                        class="nh-role-option"
+                        data-preview-role="freelancer"
+                        aria-pressed="false">
+
+                    <%- include('../partials/icon', {
+                        name: 'users'
+                    }) %>
+
+                    Freelancer View
+
+                </button>
+
+            </div>
+
+            <!-- Current Role Information -->
+
+            <div class="nh-role-information">
+
+                <h3 id="managementRoleTitle"></h3>
+
+                <p id="managementRoleDescription"
+                aria-live="polite"></p>
+
+            </div>
+
+        </section>
+
 
         <!-- Project Assignments -->
 
@@ -148,6 +241,51 @@
 
         </section>
 
+
+        <!-- Newly Awarded Project Assignments -->
+
+        <section class="dashboard-panel"
+                id="newProjectAssignments"
+                hidden>
+
+            <div class="nh-preview-assignments-heading">
+
+                <div class="nh-preview-assignment-icon">
+
+                    <%- include('../partials/icon', {
+                        name: 'clipboard-list'
+                    }) %>
+
+                </div>
+
+                <div>
+
+                    <h2>New Project Assignments</h2>
+
+                    <p>
+                        Assignments created from accepted
+                        freelancer proposals.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div id="previewAssignmentMessage"
+                class="nh-assignment-feedback"
+                role="status"
+                aria-live="polite"
+                hidden>
+            </div>
+
+            <div id="previewAssignmentsList"
+                class="nh-preview-assignments-list"
+                aria-live="polite">
+            </div>
+
+        </section>
+
+
         <!-- Assignment Progress Form -->
 
         <section class="project-form-panel"
@@ -167,7 +305,8 @@
 
             <form id="assignmentForm"
                   class="auth-form"
-                  method="POST">
+                  method="POST"
+                  data-nh-progress-form>
 
                 <div class="form-group">
 
@@ -219,6 +358,13 @@
 
                 </button>
 
+                <div id="nhProgressMessage"
+                    class="nh-delivery-message"
+                    role="status"
+                    aria-live="polite"
+                    hidden>
+                </div>
+
                 <p id="assignmentMessage"
                    class="form-message"
                    role="status"></p>
@@ -226,6 +372,551 @@
             </form>
 
         </section>
+
+
+        <!-- Submit Completed Work -->
+
+        <section class="project-form-panel nh-delivery-panel"
+                id="submit-work">
+
+            <div class="nh-delivery-heading">
+
+                <div class="nh-delivery-icon">
+                    <%- include('../partials/icon', {
+                        name: 'clipboard-list'
+                    }) %>
+                </div>
+
+                <p class="nh-delivery-tag">
+                    PROJECT DELIVERY
+                </p>
+
+                <h2>Submit Completed Work</h2>
+
+                <p class="nh-delivery-description">
+                    Deliver your completed project to the
+                    client for approval.
+                </p>
+
+            </div>
+
+            <!-- Freelancer Revision Feedback -->
+
+            <div id="revisionFeedbackContainer"
+                class="nh-revision-feedback-container"
+                aria-live="polite"
+                hidden>
+            </div>
+
+            <form id="workSubmissionForm"
+                class="nh-delivery-form">
+
+                <!-- Assignment Selection -->
+
+                <div class="form-group">
+
+                    <label for="deliveryAssignment">
+                        Select Assignment
+                    </label>
+
+                    <select id="deliveryAssignment"
+                            name="deliveryAssignment"
+                            required>
+
+                        <option value="">
+                            Select a project assignment
+                        </option>
+
+                        <option value="1">
+                            AI Customer Support Chatbot
+                        </option>
+
+                        <option value="2">
+                            Sales Forecasting Model
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Project Delivery Link -->
+
+                <div class="form-group">
+
+                    <label for="deliveryLink">
+                        Project Delivery Link
+                    </label>
+
+                    <input type="url"
+                        id="deliveryLink"
+                        name="deliveryLink"
+                        placeholder="Paste your Google Drive or GitHub link"
+                        required>
+
+                    <small class="nh-delivery-help">
+                        Ensure the client has permission to
+                        access your completed work.
+                    </small>
+
+                </div>
+
+
+                <!-- Completion Notes -->
+
+                <div class="form-group">
+
+                    <label for="completionNotes">
+                        Completion Notes
+                    </label>
+
+                    <textarea id="completionNotes"
+                            name="completionNotes"
+                            rows="5"
+                            placeholder="Describe the completed work and deliverables..."
+                            required></textarea>
+
+                </div>
+
+
+                <!-- Submission Notice -->
+
+                <div class="nh-delivery-notice">
+
+                    Your project must reach 100% progress
+                    before submitting completed work for
+                    client approval.
+
+                </div>
+
+
+                <!-- Submission Button -->
+
+                <button type="submit"
+                        class="primary-btn nh-delivery-btn">
+
+                    Preview Work Submission
+
+                </button>
+
+
+                <!-- Submission Result -->
+
+                <div id="workSubmissionMessage"
+                    class="nh-delivery-message"
+                    role="status"
+                    aria-live="polite"
+                    hidden>
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- Client Project Approval -->
+
+        <section class="project-form-panel nh-delivery-panel"
+                id="review-work">
+
+            <div class="nh-delivery-heading">
+
+                <div class="nh-delivery-icon">
+
+                    <%- include('../partials/icon', {
+                        name: 'clipboard-list'
+                    }) %>
+
+                </div>
+
+                <p class="nh-delivery-tag">
+                    PROJECT APPROVAL
+                </p>
+
+                <h2>Review Completed Work</h2>
+
+                <p class="nh-delivery-description">
+                    Review the freelancer's delivery and
+                    confirm project completion.
+                </p>
+
+            </div>
+
+            <div class="nh-delivery-form">
+
+                <!-- Select Submitted Project -->
+
+                <div class="form-group">
+
+                    <label for="approvalAssignment">
+                        Select Submitted Project
+                    </label>
+
+                    <select id="approvalAssignment">
+
+                        <option value="">
+                            Select a submitted project
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Submitted Project Details -->
+
+                <div id="approvalDetails"
+                    class="nh-approval-details"
+                    hidden>
+
+                    <h3 id="approvalProjectName"></h3>
+
+                    <div class="nh-approval-row">
+
+                        <span>Project Progress</span>
+
+                        <strong class="nh-approval-progress">
+                            100%
+                        </strong>
+
+                    </div>
+
+                    <div class="nh-approval-progress-bar"></div>
+
+                    <div class="nh-approval-row">
+
+                        <span>Approval Status</span>
+
+                        <strong id="approvalStatus"
+                                class="nh-approval-status"
+                                data-state="pending">
+                            Awaiting Approval
+                        </strong>
+
+                    </div>
+
+                    <div class="nh-approval-divider"></div>
+
+
+                    <!-- View Submitted Work -->
+
+                    <a id="approvalDeliveryLink"
+                    class="nh-approval-attachment"
+                    target="_blank"
+                    rel="noopener noreferrer">
+
+                        <%- include('../partials/icon', {
+                            name: 'file-text'
+                        }) %>
+
+                        <span>View Project Deliverables</span>
+
+                        <span class="nh-approval-arrow">
+                            &#8599;
+                        </span>
+
+                    </a>
+
+
+                    <!-- Freelancer Completion Notes -->
+
+                    <h4>Freelancer's Completion Notes</h4>
+
+                    <p id="approvalCompletionNotes"></p>
+
+                </div>
+
+
+                <!-- Client Feedback -->
+
+                <div class="form-group">
+
+                    <label for="approvalFeedback">
+                        Client Feedback
+                    </label>
+
+                    <textarea id="approvalFeedback"
+                            rows="4"
+                            placeholder="Enter your approval or revision notes..."
+                            disabled></textarea>
+
+                    <small class="nh-delivery-help">
+                        Feedback is required when requesting
+                        revisions.
+                    </small>
+
+                </div>
+
+
+                <!-- Client Actions -->
+
+                <div class="nh-approval-actions">
+
+                    <button type="button"
+                            id="requestRevisionBtn"
+                            class="nh-revision-btn"
+                            disabled>
+
+                        Request Revisions
+
+                    </button>
+
+                    <button type="button"
+                            id="approveProjectBtn"
+                            class="nh-approve-btn"
+                            disabled>
+
+                        <%- include('../partials/icon', {
+                            name: 'circle-check'
+                        }) %>
+
+                        Approve Project
+
+                    </button>
+
+                </div>
+
+
+                <!-- Approval Feedback Message -->
+
+                <div id="approvalMessage"
+                    class="nh-delivery-message"
+                    role="status"
+                    aria-live="polite"
+                    hidden>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Record Project Payment -->
+
+        <section class="project-form-panel nh-delivery-panel"
+                id="record-payment">
+
+            <div class="nh-delivery-heading">
+
+                <div class="nh-delivery-icon">
+
+                    <%- include('../partials/icon', {
+                        name: 'credit-card'
+                    }) %>
+
+                </div>
+
+                <p class="nh-delivery-tag">
+                    PROJECT PAYMENT
+                </p>
+
+                <h2>Record Project Payment</h2>
+
+                <p class="nh-delivery-description">
+                    Record payment for an approved project.
+                </p>
+
+            </div>
+
+            <form id="paymentRecordForm"
+                class="nh-delivery-form">
+
+                <!-- Approved Project Selection -->
+
+                <div class="form-group">
+
+                    <label for="paymentAssignment">
+                        Select Approved Project
+                    </label>
+
+                    <select id="paymentAssignment" required>
+
+                        <option value="">
+                            Select an approved project
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Payment Summary -->
+
+                <div id="paymentSummary"
+                    class="nh-payment-summary"
+                    hidden>
+
+                    <p class="nh-payment-label">
+                        AGREED PROJECT AMOUNT
+                    </p>
+
+                    <h3 id="agreedPaymentAmount">$0.00</h3>
+
+                    <div class="nh-payment-divider"></div>
+
+                    <div class="nh-payment-row">
+
+                        <span>Project Status</span>
+
+                        <strong class="nh-payment-completed">
+                            Completed
+                        </strong>
+
+                    </div>
+
+                    <div class="nh-payment-row">
+
+                        <span>Payment Status</span>
+
+                        <strong id="currentPaymentStatus"
+                                data-state="pending">
+                            Pending
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Payment Amount and Method -->
+
+                <div class="nh-payment-fields">
+
+                    <div class="form-group">
+
+                        <label for="paymentAmount">
+                            Payment Amount (USD)
+                        </label>
+
+                        <input type="number"
+                            id="paymentAmount"
+                            min="0.01"
+                            step="0.01"
+                            placeholder="0.00"
+                            readonly
+                            disabled>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="paymentMethod">
+                            Payment Method
+                        </label>
+
+                        <select id="paymentMethod"
+                                required disabled>
+
+                            <option value="">
+                                Select payment method
+                            </option>
+
+                            <option value="Bank Transfer">
+                                Bank Transfer
+                            </option>
+
+                            <option value="Other Offline Method">
+                                Other Offline Method
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Payment Date -->
+
+                <div class="form-group">
+
+                    <label for="paymentDate">
+                        Payment Date
+                    </label>
+
+                    <input type="date"
+                        id="paymentDate"
+                        required disabled>
+
+                </div>
+
+
+                <!-- Transaction Reference -->
+
+                <div class="form-group">
+
+                    <label for="paymentReference">
+                        Transaction Reference
+                    </label>
+
+                    <input type="text"
+                        id="paymentReference"
+                        placeholder="Enter payment reference number"
+                        maxlength="100"
+                        required disabled>
+
+                </div>
+
+
+                <!-- Optional Receipt -->
+
+                <div class="form-group">
+
+                    <label for="paymentReceiptLink">
+                        Payment Receipt Link (Optional)
+                    </label>
+
+                    <input type="url"
+                        id="paymentReceiptLink"
+                        placeholder="Paste your Google Drive receipt link"
+                        disabled>
+
+                    <small class="nh-delivery-help">
+
+                        Attach a receipt using a Google Drive
+                        link. Use demonstration data only
+                        during preview testing.
+
+                    </small>
+
+                </div>
+
+
+                <!-- Payment Notice -->
+
+                <div class="nh-delivery-notice">
+
+                    Only approved projects are eligible for
+                    payment recording. This is a development
+                    preview. No real payment is processed.
+
+                </div>
+
+
+                <!-- Record Payment Button -->
+
+                <button type="submit"
+                        id="recordPaymentBtn"
+                        class="primary-btn nh-delivery-btn"
+                        disabled>
+
+                    Preview Payment Record
+
+                </button>
+
+
+                <!-- Payment Feedback -->
+
+                <div id="paymentRecordMessage"
+                    class="nh-delivery-message"
+                    role="status"
+                    aria-live="polite"
+                    hidden>
+                </div>
+
+            </form>
+
+        </section>
+
 
         <!-- Payment Records -->
 
@@ -237,7 +928,8 @@
 
             <div class="table-container">
 
-                <table class="dashboard-table">
+                <table class="dashboard-table"
+                    data-nh-payment-table>
 
                     <thead>
 
@@ -295,9 +987,14 @@
 
         <!-- Reviews -->
 
-        <section class="dashboard-panel" id="reviews">
+        <section class="dashboard-panel"
+         id="received-reviews"
+         data-nh-management-role="freelancer">
 
-            <h2>Recent Reviews</h2>
+            <h2>Received Reviews</h2>
+
+            <div id="dynamicReceivedReviews"
+            aria-live="polite"></div>
 
             <div class="activity-item">
 
@@ -419,6 +1116,47 @@
                    role="status"></p>
 
             </form>
+
+
+            <!-- Freelancer Received Reviews -->
+
+            <section class="project-form-panel nh-delivery-panel"
+                    id="received-reviews"
+                    data-nh-management-role="freelancer"
+                    hidden>
+
+                <div class="nh-delivery-heading">
+
+                    <div class="nh-delivery-icon">
+
+                        <%- include('../partials/icon', {
+                            name: 'star'
+                        }) %>
+
+                    </div>
+
+                    <p class="nh-delivery-tag">
+                        CLIENT FEEDBACK
+                    </p>
+
+                    <h2>Received Reviews</h2>
+
+                    <p class="nh-delivery-description">
+                        View ratings and feedback received
+                        from your clients.
+                    </p>
+
+                </div>
+
+                <div class="nh-delivery-notice">
+
+                    Received reviews will be displayed here
+                    after the review records are connected.
+
+                </div>
+
+            </section>
+
 
         </section>
 

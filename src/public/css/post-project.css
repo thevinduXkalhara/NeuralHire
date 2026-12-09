@@ -1,0 +1,716 @@
+
+/* ========================================
+   NEURALHIRE - POST NEW PROJECT
+======================================== */
+
+.nh-post-project-page #projectCreationPanel {
+
+    padding: 36px;
+
+    background: linear-gradient(
+        145deg,
+        #1b1b1b,
+        #111111 60%,
+        #151515
+    );
+
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 22px;
+
+    box-shadow:
+        inset 0 1px 2px rgba(255,255,255,0.08),
+        0 10px 30px rgba(0,0,0,0.15);
+
+}
+
+
+/* Form Heading */
+
+.nh-create-project-heading {
+
+    text-align: center;
+
+    padding-bottom: 30px;
+    margin-bottom: 32px;
+
+    border-bottom: 1px solid
+        var(--nh-profile-border);
+
+}
+
+.nh-create-project-icon {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 56px;
+    height: 56px;
+
+    margin: 0 auto 22px;
+
+    background: rgba(96,165,250,0.08);
+
+    border: 1px solid rgba(96,165,250,0.25);
+    border-radius: 15px;
+
+    color: #93c5fd;
+
+}
+
+.nh-create-project-icon .nh-dashboard-icon {
+
+    width: 28px;
+    height: 28px;
+
+    color: inherit;
+
+}
+
+.nh-create-project-icon svg {
+
+    width: 100%;
+    height: 100%;
+
+    stroke: currentColor;
+
+}
+
+.nh-create-project-heading h2 {
+
+    color: var(--nh-profile-text);
+
+    font-size: 26px;
+    font-weight: 500;
+
+    letter-spacing: -0.6px;
+
+    margin: 16px 0 12px;
+
+}
+
+.nh-create-project-heading p {
+
+    color: var(--nh-profile-muted);
+
+    font-size: 14px;
+    line-height: 1.7;
+
+}
+
+
+/* Form Layout */
+
+#postProjectForm .nh-profile-grid {
+
+    gap: 25px;
+
+}
+
+#postProjectForm .nh-profile-field label {
+
+    color: var(--nh-profile-text);
+
+    font-size: 14px;
+    font-weight: 500;
+
+}
+
+#postProjectForm input,
+#postProjectForm select,
+#postProjectForm textarea {
+
+    box-sizing: border-box;
+
+    width: 100%;
+    min-height: 48px;
+
+    padding: 14px 16px;
+
+    background: var(--nh-profile-input);
+
+    color: var(--nh-profile-text);
+
+    border: 1px solid
+        var(--nh-profile-border);
+
+    border-radius: 10px;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    color-scheme: dark;
+
+    transition: border-color 0.2s ease;
+
+}
+
+#postProjectForm textarea {
+
+    min-height: 140px;
+
+    line-height: 1.7;
+
+    resize: vertical;
+
+}
+
+#postProjectForm input::placeholder,
+#postProjectForm textarea::placeholder {
+
+    color: #858585;
+
+}
+
+#postProjectForm input:focus,
+#postProjectForm select:focus,
+#postProjectForm textarea:focus {
+
+    border-color: var(--nh-profile-accent);
+
+    outline: 2px solid
+        var(--nh-profile-accent);
+
+    outline-offset: 2px;
+
+}
+
+#postProjectForm select {
+
+    cursor: pointer;
+
+}
+
+
+/* Field Help Text */
+
+.nh-project-field-help {
+
+    color: var(--nh-profile-muted);
+
+    font-size: 12px;
+    line-height: 1.6;
+
+}
+
+
+/* Form Notice */
+
+.nh-project-form-notice {
+
+    padding: 16px;
+    margin-top: 28px;
+
+    background: rgba(96,165,250,0.06);
+
+    border: 1px solid rgba(96,165,250,0.20);
+    border-radius: 10px;
+
+    color: #bfdbfe;
+
+    font-size: 13px;
+    line-height: 1.6;
+
+}
+
+
+/* Form Action Buttons */
+
+.nh-project-form-actions {
+
+    display: grid;
+
+    grid-template-columns: 1fr 2fr;
+
+    gap: 16px;
+    margin-top: 28px;
+
+}
+
+.nh-project-form-actions .nh-profile-btn {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    box-sizing: border-box;
+
+    min-height: 48px;
+
+    text-align: center;
+    text-decoration: none;
+
+}
+
+#publishProjectBtn {
+
+    background: linear-gradient(
+        155deg,
+        #ffffff,
+        #ededed 50%,
+        #d5d5d5
+    );
+
+    color: #080808 !important;
+
+    border-color: #ffffff;
+
+    box-shadow:
+        inset 0 1px 4px #ffffff,
+        0 4px 12px rgba(0,0,0,0.25);
+
+}
+
+#publishProjectBtn:active {
+
+    transform: scale(0.98);
+
+}
+
+
+/* Preview Feedback */
+
+#postProjectMessage {
+
+    background: rgba(96,165,250,0.08);
+
+    border-color: rgba(96,165,250,0.30);
+
+    color: #bfdbfe;
+
+}
+
+
+/* ========================================
+   LIGHT MODE
+======================================== */
+
+html[data-theme="light"]
+.nh-post-project-page #projectCreationPanel {
+
+    background: linear-gradient(
+        145deg,
+        #ffffff,
+        #f3f4f6 55%,
+        #ffffff
+    );
+
+    border-color: #d4d4d8;
+
+    box-shadow:
+        inset 0 1px 2px #ffffff,
+        0 8px 25px rgba(15,23,42,0.07);
+
+}
+
+html[data-theme="light"]
+.nh-create-project-icon {
+
+    background: #dbeafe;
+    border-color: #bfdbfe;
+
+    color: #1e3a8a;
+
+}
+
+html[data-theme="light"]
+#postProjectForm input,
+
+html[data-theme="light"]
+#postProjectForm select,
+
+html[data-theme="light"]
+#postProjectForm textarea {
+
+    background: #ffffff;
+
+    border-color: #d4d4d8;
+
+    color: #171717;
+
+    color-scheme: light;
+
+}
+
+html[data-theme="light"]
+#postProjectForm input::placeholder,
+
+html[data-theme="light"]
+#postProjectForm textarea::placeholder {
+
+    color: #71717a;
+
+}
+
+html[data-theme="light"]
+.nh-project-form-notice,
+
+html[data-theme="light"]
+#postProjectMessage {
+
+    background: #eff6ff;
+
+    border-color: #bfdbfe;
+
+    color: #1e40af;
+
+}
+
+html[data-theme="light"]
+#publishProjectBtn {
+
+    background: #111111 !important;
+
+    color: #ffffff !important;
+
+    border-color: #111111;
+
+    box-shadow: none !important;
+
+}
+
+html[data-theme="light"]
+#publishProjectBtn:hover {
+
+    background: #292929 !important;
+
+}
+
+
+/* ========================================
+   MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 600px) {
+
+    .nh-post-project-page
+    #projectCreationPanel {
+
+        padding: 22px;
+
+    }
+
+    .nh-project-form-actions {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    #postProjectForm input,
+    #postProjectForm select,
+    #postProjectForm textarea {
+
+        font-size: 16px;
+
+    }
+
+    .nh-create-project-heading h2 {
+
+        font-size: 23px;
+
+    }
+
+}
+
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #postProjectForm input,
+    #postProjectForm select,
+    #postProjectForm textarea,
+    #publishProjectBtn {
+
+        transition: none;
+
+    }
+
+    #publishProjectBtn:active {
+
+        transform: none;
+
+    }
+
+}
+
+
+/* ========================================
+   NEURALHIRE - PROJECT CREATION SUCCESS
+======================================== */
+
+#projectCreationSuccess[hidden],
+#postProjectForm[hidden] {
+
+    display: none !important;
+
+}
+
+
+/* Success Panel */
+
+.nh-project-success-panel {
+
+    text-align: center;
+
+    scroll-margin-top: 110px;
+
+    padding-top: 10px;
+
+}
+
+
+/* Success Icon */
+
+.nh-project-success-icon {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 72px;
+    height: 72px;
+
+    margin: 0 auto 24px;
+
+    background: rgba(16,185,129,0.10);
+
+    border: 1px solid rgba(16,185,129,0.30);
+
+    border-radius: 50%;
+
+    color: #86efac;
+
+}
+
+.nh-project-success-icon .nh-dashboard-icon {
+
+    width: 36px;
+    height: 36px;
+
+    color: inherit;
+
+}
+
+.nh-project-success-icon svg {
+
+    width: 100%;
+    height: 100%;
+
+    stroke: currentColor;
+
+}
+
+
+/* Success Heading */
+
+.nh-project-success-panel h2 {
+
+    color: var(--nh-profile-text);
+
+    font-size: 26px;
+    font-weight: 500;
+
+    letter-spacing: -0.6px;
+
+    margin-bottom: 12px;
+
+}
+
+.nh-project-success-description {
+
+    color: var(--nh-profile-muted);
+
+    font-size: 14px;
+    line-height: 1.7;
+
+    margin-bottom: 30px;
+
+}
+
+
+/* Created Project Summary */
+
+.nh-project-created-summary {
+
+    padding: 22px;
+
+    background: var(--nh-profile-input);
+
+    border: 1px solid
+        var(--nh-profile-border);
+
+    border-radius: 14px;
+
+    text-align: left;
+
+}
+
+.nh-created-project-row {
+
+    display: grid;
+
+    grid-template-columns: 1fr 2fr;
+
+    align-items: center;
+
+    gap: 20px;
+
+    padding: 16px 0;
+
+    border-bottom: 1px solid
+        var(--nh-profile-border);
+
+}
+
+.nh-created-project-row:last-child {
+
+    border-bottom: none;
+
+}
+
+.nh-created-project-row span {
+
+    color: var(--nh-profile-muted);
+
+    font-size: 13px;
+
+}
+
+.nh-created-project-row strong {
+
+    color: var(--nh-profile-text);
+
+    font-size: 14px;
+    font-weight: 500;
+
+    text-align: right;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* Project Status */
+
+.nh-created-project-row
+.nh-created-project-status {
+
+    justify-self: end;
+
+    background: rgba(16,185,129,0.10);
+
+    color: #86efac;
+
+    padding: 7px 16px;
+
+    border-radius: 999px;
+
+    font-size: 12px;
+    font-weight: 600;
+
+}
+
+
+/* Validation Error Message */
+
+#postProjectMessage.is-error {
+
+    background: rgba(239,68,68,0.08);
+
+    border-color: rgba(239,68,68,0.30);
+
+    color: #fca5a5 !important;
+
+}
+
+
+/* Disabled Publish Button */
+
+#publishProjectBtn:disabled {
+
+    opacity: 0.50;
+
+    cursor: not-allowed;
+
+    transform: none;
+
+}
+
+
+/* ========================================
+   LIGHT MODE
+======================================== */
+
+html[data-theme="light"]
+.nh-project-success-icon {
+
+    background: #dcfce7;
+
+    border-color: #bbf7d0;
+
+    color: #166534;
+
+}
+
+html[data-theme="light"]
+.nh-created-project-row
+.nh-created-project-status {
+
+    background: #dcfce7;
+
+    color: #166534;
+
+}
+
+html[data-theme="light"]
+#postProjectMessage.is-error {
+
+    background: #fef2f2;
+
+    border-color: #fecaca;
+
+    color: #b91c1c !important;
+
+}
+
+
+/* Mobile Responsiveness */
+
+@media (max-width: 600px) {
+
+    .nh-project-created-summary {
+
+        padding: 16px;
+
+    }
+
+    .nh-created-project-row {
+
+        grid-template-columns: 1fr;
+
+        gap: 10px;
+
+    }
+
+    .nh-created-project-row strong {
+
+        text-align: left;
+
+    }
+
+    .nh-created-project-row
+    .nh-created-project-status {
+
+        justify-self: start;
+
+    }
+
+    .nh-project-success-panel h2 {
+
+        font-size: 22px;
+
+    }
+
+}

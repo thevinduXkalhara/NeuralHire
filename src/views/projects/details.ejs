@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title><%= project.title %> | NeuralHire</title>
+
+    <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+<script src="/js/theme.js"></script>
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/theme.css">
+
+</head>
+
+<body class="nh-projects-page nh-project-detail-page">
+
+    <%- include('../partials/navbar') %>
+
+    <main class="projects-page nh-detail-shell">
+
+        <!-- Back Navigation -->
+
+        <a href="/projects" class="nh-detail-back">
+            &#8592; Back to Projects
+        </a>
+
+
+        <!-- Project Heading -->
+
+        <section class="nh-detail-header">
+
+            <div class="nh-detail-tags">
+
+                <span class="nh-detail-category">
+                    <%= project.category %>
+                </span>
+
+                <span class="nh-detail-status">
+                    Open for proposals
+                </span>
+
+            </div>
+
+            <h1><%= project.title %></h1>
+
+            <p><%= project.description %></p>
+
+        </section>
+
+
+        <!-- Preview Notice -->
+
+        <div class="nh-detail-notice">
+            Development preview — example project only.
+            Proposal submissions are not saved.
+        </div>
+
+
+        <!-- Main Project Details Layout -->
+
+        <div class="nh-detail-layout">
+
+
+            <!-- LEFT COLUMN -->
+
+            <div class="nh-detail-content">
+
+
+                <!-- Project Overview -->
+
+                <section class="nh-detail-panel">
+
+                    <h2>Project overview</h2>
+
+                    <p>
+                        <%= project.overview %>
+                    </p>
+
+                </section>
+
+
+                <!-- Requirements -->
+
+                <section class="nh-detail-panel">
+
+                    <h2>Project requirements</h2>
+
+                    <ul class="nh-detail-list">
+
+                        <% project.requirements.forEach(requirement => { %>
+
+                            <li>
+                                <%= requirement %>
+                            </li>
+
+                        <% }); %>
+
+                    </ul>
+
+                </section>
+
+
+                <!-- Required Skills -->
+
+                <section class="nh-detail-panel">
+
+                    <h2>Required skills</h2>
+
+                    <div class="nh-detail-skills">
+
+                        <% const skillList = Array.isArray(project.skills)
+                            ? project.skills
+                            : String(project.skills || '').split(','); %>
+
+                        <% skillList.forEach(skill => { %>
+
+                            <span class="nh-detail-skill">
+                                <%= skill.trim() %>
+                            </span>
+
+                        <% }); %>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Expected Deliverables -->
+
+                <section class="nh-detail-panel">
+
+                    <h2>Expected deliverables</h2>
+
+                    <ul class="nh-detail-list">
+
+                        <% project.deliverables.forEach(deliverable => { %>
+
+                            <li>
+                                <%= deliverable %>
+                            </li>
+
+                        <% }); %>
+
+                    </ul>
+
+                </section>
+
+            </div>
+
+
+            <!-- RIGHT COLUMN -->
+
+            <aside class="nh-detail-sidebar">
+
+                <section class="nh-detail-summary">
+
+                    <p class="nh-detail-summary-label">
+                        PROJECT BUDGET
+                    </p>
+
+                    <h2 class="nh-detail-price">
+                        $<%= Number(project.budget).toLocaleString('en-US') %>
+                    </h2>
+
+                    <p class="nh-detail-muted">
+                        Fixed-price project
+                    </p>
+
+
+                    <div class="nh-detail-divider"></div>
+
+
+                    <!-- Duration -->
+
+                    <div class="nh-detail-info">
+
+                        <span>Duration</span>
+
+                        <strong>
+                            <%= project.duration %> days
+                        </strong>
+
+                    </div>
+
+
+                    <!-- Category -->
+
+                    <div class="nh-detail-info">
+
+                        <span>Category</span>
+
+                        <strong>
+                            <%= project.category %>
+                        </strong>
+
+                    </div>
+
+
+                    <!-- Availability -->
+
+                    <div class="nh-detail-info">
+
+                        <span>Status</span>
+
+                        <strong class="nh-detail-open">
+                            Open
+                        </strong>
+
+                    </div>
+
+
+                    <div class="nh-detail-divider"></div>
+
+
+                    <!-- Proposal Button -->
+
+                    <a href="/projects?project=<%= project.id %>#submit-proposal"
+                    class="primary-btn nh-detail-apply">
+
+                        Submit Proposal &#8599;
+
+                    </a>
+
+                    <p class="nh-detail-apply-note">
+                        Showcase your expertise and submit
+                        a proposal for this project.
+                    </p>
+
+                </section>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+    <%- include('../partials/footer') %>
+
+</body>
+
+</html>

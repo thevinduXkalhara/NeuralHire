@@ -1,0 +1,299 @@
+
+<%
+    const isClient = profileRole === 'client';
+    const roleLabel = isClient ? 'Client' : 'Freelancer';
+
+    const fields = [
+        {
+            key: 'fullName',
+            label: 'Full Name',
+            type: 'text',
+            value: isClient
+                ? 'Alex Morgan'
+                : 'Jamie Parker'
+        },
+        {
+            key: 'email',
+            label: 'Email Address',
+            type: 'email',
+            value: isClient
+                ? 'client@example.com'
+                : 'freelancer@example.com'
+        },
+        {
+            key: 'location',
+            label: 'Location',
+            type: 'text',
+            value: 'Colombo, Sri Lanka'
+        },
+        ...(isClient ? [
+            {
+                key: 'company',
+                label: 'Company Name',
+                type: 'text',
+                value: 'Example Technologies'
+            },
+            {
+                key: 'industry',
+                label: 'Industry',
+                type: 'text',
+                value: 'Information Technology'
+            }
+        ] : [
+            {
+                key: 'title',
+                label: 'Professional Title',
+                type: 'text',
+                value: 'AI Developer'
+            },
+            {
+                key: 'skills',
+                label: 'AI Skills',
+                type: 'text',
+                value: 'Python, Machine Learning, NLP'
+            },
+            {
+                key: 'experience',
+                label: 'Experience',
+                type: 'text',
+                value: '2 Years'
+            },
+            {
+                key: 'portfolio',
+                label: 'Portfolio Link',
+                type: 'url',
+                value: 'https://example.com'
+            }
+        ]),
+        {
+            key: 'bio',
+            label: 'About Me',
+            type: 'textarea',
+            value: isClient
+                ? 'Interested in innovative AI solutions.'
+                : 'Passionate about developing intelligent AI solutions.'
+        }
+    ];
+%>
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | NeuralHire</title>
+
+    <link rel="icon"
+          type="image/svg+xml"
+          href="/images/favicon.svg">
+
+    <script src="/js/theme.js"></script>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+    <link rel="stylesheet" href="/css/theme.css">
+
+    <link rel="stylesheet" href="/css/profile.css">
+
+    <script src="/js/profile.js" defer></script>
+
+</head>
+
+<body class="nh-profile-page">
+
+    <%- include('../partials/navbar') %>
+
+    <main class="nh-profile-main"
+          id="profileWorkspace"
+          data-profile-role="<%= profileRole %>">
+
+        <a href="/<%= profileRole %>/dashboard"
+           class="nh-profile-back">
+
+            &larr; Back to Dashboard
+
+        </a>
+
+        <div class="nh-profile-page-heading">
+
+            <p class="nh-profile-tag">
+                ACCOUNT SETTINGS
+            </p>
+
+            <h1>My Profile</h1>
+
+            <p>
+                Manage your personal and professional
+                information.
+            </p>
+
+        </div>
+
+        <p class="nh-profile-notice">
+
+            Development preview — fictional profile
+            details only. Changes are not saved to
+            the database.
+
+        </p>
+
+        <!-- Profile Summary -->
+
+        <section class="nh-profile-panel">
+
+            <div class="nh-profile-summary">
+
+                <div class="nh-profile-large-avatar"
+                     id="profileAvatar">
+
+                    <%= fields[0].value.charAt(0) %>
+
+                </div>
+
+                <div class="nh-profile-identity">
+
+                    <h2 id="profileDisplayName">
+                        <%= fields[0].value %>
+                    </h2>
+
+                    <p><%= roleLabel %> Account</p>
+
+                </div>
+
+                <button type="button"
+                        class="nh-profile-btn"
+                        id="editProfileBtn">
+
+                    Edit Profile
+
+                </button>
+
+            </div>
+
+            <!-- Read Only Profile Details -->
+
+            <div id="profileDetails">
+
+                <h2 class="nh-profile-section-title">
+                    Profile Information
+                </h2>
+
+                <dl class="nh-profile-grid">
+
+                    <% fields.forEach(function(field) { %>
+
+                        <div class="nh-profile-field
+                            <%= field.key === 'bio'
+                                ? 'nh-profile-full-width'
+                                : '' %>">
+
+                            <dt><%= field.label %></dt>
+
+                            <dd data-profile-value="<%= field.key %>">
+                                <%= field.value %>
+                            </dd>
+
+                        </div>
+
+                    <% }); %>
+
+                </dl>
+
+            </div>
+
+            <!-- Edit Profile Form -->
+
+            <form id="editProfileForm" hidden>
+
+                <h2 class="nh-profile-section-title">
+                    Edit Profile Information
+                </h2>
+
+                <div class="nh-profile-grid">
+
+                    <% fields.forEach(function(field) { %>
+
+                        <div class="nh-profile-field
+                            <%= field.key === 'bio'
+                                ? 'nh-profile-full-width'
+                                : '' %>">
+
+                            <label for="profile-<%= field.key %>">
+
+                                <%= field.label %>
+
+                            </label>
+
+                            <% if (field.type === 'textarea') { %>
+
+                                <textarea
+                                    id="profile-<%= field.key %>"
+                                    name="<%= field.key %>"
+                                    rows="5"
+                                    maxlength="1000"
+                                ><%= field.value %></textarea>
+
+                            <% } else { %>
+
+                                <input
+                                    type="<%= field.type %>"
+                                    id="profile-<%= field.key %>"
+                                    name="<%= field.key %>"
+                                    value="<%= field.value %>"
+                                    maxlength="250"
+                                    <%= ['fullName', 'email']
+                                        .includes(field.key)
+                                        ? 'required'
+                                        : '' %>
+                                >
+
+                            <% } %>
+
+                        </div>
+
+                    <% }); %>
+
+                </div>
+
+                <div class="nh-profile-actions">
+
+                    <button type="button"
+                            class="nh-profile-btn secondary"
+                            id="cancelProfileBtn">
+
+                        Cancel
+
+                    </button>
+
+                    <button type="submit"
+                            class="nh-profile-btn">
+
+                        Save Changes
+
+                    </button>
+
+                </div>
+
+            </form>
+
+            <div id="profileMessage"
+                 class="nh-profile-message"
+                 role="status"
+                 aria-live="polite"
+                 hidden>
+            </div>
+
+        </section>
+
+    </main>
+
+    <%- include('../partials/footer') %>
+
+</body>
+
+</html>

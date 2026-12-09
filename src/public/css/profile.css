@@ -1,0 +1,453 @@
+
+/* ========================================
+   NEURALHIRE - PROFILE MANAGEMENT
+======================================== */
+
+.nh-profile-menu,
+.nh-profile-page {
+    --nh-profile-bg: #080808;
+    --nh-profile-panel: #171717;
+    --nh-profile-border: #383838;
+    --nh-profile-text: #ffffff;
+    --nh-profile-muted: #a1a1a1;
+    --nh-profile-input: #101010;
+    --nh-profile-button: #eeeeee;
+    --nh-profile-button-text: #080808;
+    --nh-profile-hover: #292929;
+    --nh-profile-accent: #93c5fd;
+}
+
+html[data-theme="light"] .nh-profile-menu,
+html[data-theme="light"] .nh-profile-page {
+    --nh-profile-bg: #f5f5f6;
+    --nh-profile-panel: #ffffff;
+    --nh-profile-border: #d4d4d8;
+    --nh-profile-text: #171717;
+    --nh-profile-muted: #52525b;
+    --nh-profile-input: #ffffff;
+    --nh-profile-button: #111111;
+    --nh-profile-button-text: #ffffff;
+    --nh-profile-hover: #f3f4f6;
+    --nh-profile-accent: #1e3a8a;
+}
+
+
+/* Avatar Dropdown */
+
+.nh-profile-menu {
+    position: relative;
+    z-index: 1000;
+}
+
+.nh-profile-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    box-sizing: border-box;
+
+    width: 46px;
+    height: 46px;
+
+    background: var(--nh-profile-panel);
+    color: var(--nh-profile-text);
+
+    border: 1px solid var(--nh-profile-border);
+    border-radius: 50%;
+
+    font-size: 18px;
+    font-weight: 600;
+
+    cursor: pointer;
+    list-style: none;
+}
+
+.nh-profile-avatar::-webkit-details-marker {
+    display: none;
+}
+
+.nh-profile-avatar:hover {
+    border-color: var(--nh-profile-accent);
+}
+
+.nh-profile-dropdown {
+    position: absolute;
+
+    top: 100%;
+    right: 0;
+
+    width: 230px;
+    padding: 16px;
+
+    background: var(--nh-profile-panel);
+
+    border: 1px solid var(--nh-profile-border);
+    border-radius: 14px;
+
+    box-shadow: 0 12px 30px rgba(0,0,0,0.20);
+}
+
+.nh-profile-dropdown-heading {
+    display: flex;
+    flex-direction: column;
+
+    gap: 6px;
+    padding: 6px;
+}
+
+.nh-profile-dropdown-heading strong {
+    color: var(--nh-profile-text);
+    font-size: 14px;
+}
+
+.nh-profile-dropdown-heading small {
+    color: var(--nh-profile-muted);
+    font-size: 12px;
+}
+
+.nh-profile-dropdown-divider {
+    height: 1px;
+    margin: 12px 0;
+
+    background: var(--nh-profile-border);
+}
+
+.nh-profile-dropdown-link {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+    padding: 12px;
+
+    color: var(--nh-profile-text) !important;
+
+    border-radius: 8px;
+
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.nh-profile-dropdown-link:hover {
+    background: var(--nh-profile-hover);
+
+    color: var(--nh-profile-accent) !important;
+}
+
+
+/* Profile Page */
+
+.nh-profile-page {
+    background: var(--nh-profile-bg);
+    color: var(--nh-profile-text);
+}
+
+.nh-profile-main {
+    box-sizing: border-box;
+
+    max-width: 1100px;
+
+    margin: 0 auto;
+    padding: 60px 24px 90px;
+
+    min-height: calc(100vh - 100px);
+}
+
+.nh-profile-back {
+    display: inline-block;
+
+    margin-bottom: 32px;
+
+    color: var(--nh-profile-muted);
+    font-size: 14px;
+
+    text-decoration: none;
+}
+
+.nh-profile-back:hover {
+    color: var(--nh-profile-accent);
+}
+
+.nh-profile-page-heading {
+    margin-bottom: 28px;
+}
+
+.nh-profile-tag {
+    color: var(--nh-profile-muted);
+
+    font-size: 12px;
+    font-weight: 600;
+
+    letter-spacing: 3px;
+}
+
+.nh-profile-page-heading h1 {
+    margin: 14px 0;
+
+    color: var(--nh-profile-text);
+
+    font-size: 38px;
+    font-weight: 500;
+    letter-spacing: -1.5px;
+}
+
+.nh-profile-page-heading p {
+    color: var(--nh-profile-muted);
+}
+
+.nh-profile-notice {
+    padding: 16px;
+    margin-bottom: 28px;
+
+    color: var(--nh-profile-muted);
+
+    border: 1px solid var(--nh-profile-border);
+    border-radius: 12px;
+
+    font-size: 13px;
+}
+
+
+/* Main Profile Panel */
+
+.nh-profile-panel {
+    padding: 36px;
+
+    background: var(--nh-profile-panel);
+
+    border: 1px solid var(--nh-profile-border);
+    border-radius: 22px;
+}
+
+.nh-profile-summary {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 24px;
+
+    padding-bottom: 32px;
+
+    border-bottom: 1px solid var(--nh-profile-border);
+}
+
+.nh-profile-large-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 86px;
+    height: 86px;
+
+    background: var(--nh-profile-hover);
+
+    border: 1px solid var(--nh-profile-border);
+    border-radius: 50%;
+
+    color: var(--nh-profile-text);
+
+    font-size: 32px;
+    font-weight: 600;
+}
+
+.nh-profile-identity {
+    flex: 1;
+    min-width: 0;
+
+    overflow-wrap: anywhere;
+}
+
+.nh-profile-identity h2 {
+    color: var(--nh-profile-text);
+    font-size: 24px;
+}
+
+.nh-profile-identity p {
+    margin-top: 8px;
+
+    color: var(--nh-profile-muted);
+    font-size: 14px;
+}
+
+
+/* Profile Information */
+
+.nh-profile-section-title {
+    margin: 30px 0;
+
+    color: var(--nh-profile-text);
+
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.nh-profile-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 26px;
+}
+
+.nh-profile-field {
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+    min-width: 0;
+}
+
+.nh-profile-field dt,
+.nh-profile-field label {
+    color: var(--nh-profile-muted);
+    font-size: 13px;
+}
+
+.nh-profile-field dd {
+    margin: 0;
+
+    color: var(--nh-profile-text);
+
+    font-size: 15px;
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.nh-profile-full-width {
+    grid-column: 1 / -1;
+}
+
+
+/* Edit Profile Fields */
+
+.nh-profile-field input,
+.nh-profile-field textarea {
+    box-sizing: border-box;
+
+    width: 100%;
+    padding: 13px 15px;
+
+    background: var(--nh-profile-input);
+    color: var(--nh-profile-text);
+
+    border: 1px solid var(--nh-profile-border);
+    border-radius: 10px;
+
+    font: inherit;
+    font-size: 14px;
+}
+
+.nh-profile-field textarea {
+    resize: vertical;
+}
+
+.nh-profile-field input:focus,
+.nh-profile-field textarea:focus {
+    outline: 2px solid var(--nh-profile-accent);
+    outline-offset: 2px;
+}
+
+
+/* Profile Buttons */
+
+.nh-profile-btn {
+    padding: 13px 25px;
+
+    background: var(--nh-profile-button);
+    color: var(--nh-profile-button-text) !important;
+
+    border: 1px solid var(--nh-profile-border);
+    border-radius: 999px;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: transform 0.2s ease;
+}
+
+.nh-profile-btn:hover {
+    transform: translateY(-2px);
+}
+
+.nh-profile-btn.secondary {
+    background: transparent;
+    color: var(--nh-profile-text) !important;
+}
+
+.nh-profile-actions {
+    display: flex;
+    justify-content: flex-end;
+
+    gap: 14px;
+    margin-top: 32px;
+}
+
+.nh-profile-page [hidden] {
+    display: none !important;
+}
+
+
+/* Success Message */
+
+.nh-profile-message {
+    margin-top: 24px;
+    padding: 16px;
+
+    background: rgba(16,185,129,0.08);
+
+    border: 1px solid rgba(16,185,129,0.30);
+    border-radius: 10px;
+
+    color: #86efac;
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+html[data-theme="light"] .nh-profile-message {
+    background: #dcfce7;
+    color: #166534;
+}
+
+
+/* Mobile Support */
+
+@media (max-width: 600px) {
+
+    .nh-profile-main {
+        padding: 35px 16px 60px;
+    }
+
+    .nh-profile-panel {
+        padding: 22px;
+    }
+
+    .nh-profile-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .nh-profile-actions {
+        flex-direction: column;
+    }
+
+    .nh-profile-summary {
+        gap: 16px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .nh-profile-btn {
+        transition: none;
+    }
+
+    .nh-profile-btn:hover {
+        transform: none;
+    }
+
+}

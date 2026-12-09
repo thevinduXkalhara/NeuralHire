@@ -9,7 +9,10 @@
 
     <title>AI Services | NeuralHire</title>
 
-    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+<script src="/js/theme.js"></script>
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/theme.css">
 </head>
 
 <body class="nh-services-page">
@@ -65,32 +68,32 @@
 
             <% const services = [
                 {
-                    icon: '🧠',
+                    icon: 'brain-circuit',
                     name: 'Machine Learning',
                     description: 'Develop predictive models, recommendation systems and intelligent business solutions.'
                 },
                 {
-                    icon: '✨',
+                    icon: 'sparkles',
                     name: 'Generative AI',
                     description: 'Build AI-powered content generation tools, assistants and innovative applications.'
                 },
                 {
-                    icon: '👁️',
+                    icon: 'eye',
                     name: 'Computer Vision',
                     description: 'Develop image recognition, object detection and visual analysis solutions.'
                 },
                 {
-                    icon: '💬',
+                    icon: 'message-circle',
                     name: 'Natural Language Processing',
                     description: 'Create chatbots, sentiment analysis systems and intelligent language processing tools.'
                 },
                 {
-                    icon: '📊',
+                    icon: 'chart-column',
                     name: 'Data Analytics',
                     description: 'Transform complex data into meaningful insights and support business decision-making.'
                 },
                 {
-                    icon: '⚙️',
+                    icon: 'settings',
                     name: 'AI Automation',
                     description: 'Automate repetitive tasks and improve business processes using intelligent technologies.'
                 }
@@ -102,8 +105,10 @@
 
                     <article class="service-card nh-service-tile">
 
-                        <div class="service-icon">
-                            <%= service.icon %>
+                        <div class="service-icon nh-content-icon">
+                            <%- include('../partials/icon', {
+                                name: service.icon
+                            }) %>
                         </div>
 
                         <h3><%= service.name %></h3>

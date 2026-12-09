@@ -9,7 +9,10 @@
 
     <title>About Us | NeuralHire</title>
 
-    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+<script src="/js/theme.js"></script>
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/theme.css">
 </head>
 
 <body class="nh-services-page nh-about-page">
@@ -96,7 +99,11 @@
 
                 <article class="service-card nh-service-tile">
 
-                    <div class="service-icon">🎯</div>
+                    <div class="service-icon">
+                        <%- include('../partials/icon', {
+                            name: 'target'
+                        }) %>
+                    </div>
 
                     <h3>Our Mission</h3>
 
@@ -111,7 +118,11 @@
 
                 <article class="service-card nh-service-tile">
 
-                    <div class="service-icon">🌍</div>
+                    <div class="service-icon">
+                        <%- include('../partials/icon', {
+                            name: 'globe'
+                        }) %>
+                    </div>
 
                     <h3>Our Vision</h3>
 
@@ -147,9 +158,13 @@
 
             <div class="steps-grid nh-services-catalog">
 
-                <article class="step-card">
+                <article class="step-card nh-service-tile">
 
-                    <div class="step-icon">🧠</div>
+                    <div class="step-icon">
+                        <%- include('../partials/icon', {
+                            name: 'brain-circuit'
+                        }) %>
+                    </div>
 
                     <h3>Specialized AI Talent</h3>
 
@@ -161,9 +176,13 @@
 
                 </article>
 
-                <article class="step-card">
+                <article class="step-card nh-service-tile">
 
-                    <div class="step-icon">📋</div>
+                    <div class="step-icon">
+                        <%- include('../partials/icon', {
+                            name: 'clipboard-list'
+                        }) %>
+                    </div>
 
                     <h3>Organized Project Management</h3>
 
@@ -175,9 +194,13 @@
 
                 </article>
 
-                <article class="step-card">
+                <article class="step-card nh-service-tile">
 
-                    <div class="step-icon">🤝</div>
+                    <div class="step-icon">
+                        <%- include('../partials/icon', {
+                            name: 'handshake'
+                        }) %>
+                    </div>
 
                     <h3>Effective Collaboration</h3>
 

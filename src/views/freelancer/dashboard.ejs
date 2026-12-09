@@ -8,7 +8,13 @@
 
     <title>Freelancer Dashboard | NeuralHire</title>
 
-    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+<script src="/js/theme.js"></script>
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/theme.css">
+<link rel="stylesheet" href="/css/profile.css">
+
+<script src="/js/profile.js" defer></script>
 </head>
 
 <body class="nh-freelancer-dashboard">
@@ -37,8 +43,11 @@
         </a>
 
         <div class="dashboard-user">
+            <%- include('../partials/theme-toggle') %>
             <span class="dashboard-role">Freelancer Portal</span>
-            <div class="user-avatar">F</div>
+            <%- include('../partials/profile-menu', {
+                profileRole: 'freelancer'
+            }) %>
         </div>
 
     </header>
@@ -54,35 +63,35 @@
             <nav class="sidebar-menu">
 
                 <a href="#dashboard" class="active">
-                    📊 Dashboard
+                    <%- include('../partials/icon', { name: 'layout-dashboard' }) %> Dashboard
                 </a>
 
                 <a href="/projects" class="primary-btn">
-                    📁 Browse Projects
+                    <%- include('../partials/icon', { name: 'folder-open' }) %> Browse Projects
                 </a>
 
                 <a href="#proposals">
-                    📄 My Proposals
+                    <%- include('../partials/icon', { name: 'file-text' }) %> My Proposals
                 </a>
 
-                <a href="/management#assignments">
-                    📋 Assignments
+                <a href="/management?role=freelancer#assignments">
+                    <%- include('../partials/icon', { name: 'clipboard-list' }) %> Assignments
                 </a>
 
                 <a href="#skills">
-                    🧠 My Skills
+                    <%- include('../partials/icon', { name: 'brain-circuit' }) %> My Skills
                 </a>
 
                 <a href="#services">
-                    💼 My Services
+                    <%- include('../partials/icon', { name: 'layers' }) %> My Services
                 </a>
 
-                <a href="/management#payments">
-                    💳 Earnings
+                <a href="/management?role=freelancer#payments">
+                    <%- include('../partials/icon', { name: 'wallet' }) %> Earnings
                 </a>
 
-                <a href="/management#reviews">
-                    ⭐ Reviews
+                <a href="/management?role=freelancer#received-reviews">
+                    <%- include('../partials/icon', { name: 'star' }) %> Reviews
                 </a>
 
             </nav>
@@ -92,8 +101,18 @@
             <nav class="sidebar-menu">
 
                 <a href="/">
-                    🏠 Back to Home
+                    <%- include('../partials/icon', { name: 'house' }) %> Back to Home
                 </a>
+
+                <a href="/management?role=freelancer" class="sidebar-link">
+
+                    <%- include('../partials/icon', {
+                        name: 'clipboard-list'
+                    }) %>
+
+                    Project Management
+
+                </a>                
 
             </nav>
 
@@ -132,25 +151,33 @@
             <div class="dashboard-stats">
 
                 <div class="stat-card">
-                    <div class="stat-icon purple">📄</div>
+                    <div class="stat-icon purple">
+                        <%- include('../partials/icon', { name: 'file-text' }) %>
+                    </div>
                     <p>Submitted Proposals</p>
                     <h2>6</h2>
                 </div>
 
                 <div class="stat-card">
-                    <div class="stat-icon blue">🚀</div>
+                    <div class="stat-icon blue">
+                        <%- include('../partials/icon', { name: 'rocket' }) %>
+                    </div>
                     <p>Active Assignments</p>
                     <h2>2</h2>
                 </div>
 
                 <div class="stat-card">
-                    <div class="stat-icon green">✅</div>
+                    <div class="stat-icon green">
+                        <%- include('../partials/icon', { name: 'circle-check' }) %>
+                    </div>
                     <p>Completed Projects</p>
                     <h2>4</h2>
                 </div>
 
                 <div class="stat-card">
-                    <div class="stat-icon orange">💰</div>
+                    <div class="stat-icon orange">
+                        <%- include('../partials/icon', { name: 'wallet' }) %>
+                    </div>
                     <p>Total Earnings</p>
                     <h2>$2,450</h2>
                 </div>

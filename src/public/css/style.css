@@ -9018,3 +9018,2549 @@ a:not(.primary-btn):not(.secondary-btn):hover {
     }
 
 }
+
+
+/* ========================================
+   NEURALHIRE - CLICKABLE PROJECT CARDS
+======================================== */
+
+.nh-projects-page .project-card {
+    position: relative;
+}
+
+.nh-projects-page .nh-project-details-link {
+    position: static;
+    color: inherit;
+    text-decoration: none;
+
+    transition: color 0.35s ease;
+}
+
+/* Extend the link across the entire card */
+
+.nh-projects-page .nh-project-details-link::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+
+    border-radius: inherit;
+
+    cursor: pointer;
+}
+
+/* Keep existing buttons independently clickable */
+
+.nh-projects-page .project-card button,
+.nh-projects-page .project-card
+a:not(.nh-project-details-link) {
+
+    position: relative;
+    z-index: 3;
+}
+
+/* Project Title Hover */
+
+.nh-projects-page .project-card:hover
+.nh-project-details-link {
+
+    color: #bfdbfe;
+}
+
+
+/* ========================================
+   INDIVIDUAL PROJECT DETAILS PAGE
+======================================== */
+
+.nh-project-detail-page {
+    background: #080808;
+    color: #ffffff;
+
+    font-family: 'Inter', Arial, sans-serif;
+}
+
+.nh-project-detail-page .nh-detail-shell {
+    width: 88%;
+    max-width: 1440px;
+
+    margin: 0 auto;
+    padding: 40px 0 80px;
+}
+
+
+/* ========================================
+   BACK TO PROJECTS
+======================================== */
+
+.nh-detail-back {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 8px;
+
+    margin-bottom: 35px;
+
+    color: #a1a1a1;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    text-decoration: none;
+
+    transition:
+        color 0.35s ease,
+        text-shadow 0.35s ease;
+}
+
+.nh-detail-back:hover {
+    color: #bfdbfe;
+
+    text-shadow:
+        0 0 12px rgba(147, 197, 253, 0.45);
+}
+
+
+/* ========================================
+   PROJECT HEADER
+======================================== */
+
+.nh-detail-header {
+    margin-bottom: 30px;
+}
+
+.nh-detail-tags {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-bottom: 22px;
+}
+
+.nh-detail-category,
+.nh-detail-status {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 7px 13px;
+
+    border-radius: 999px;
+
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.nh-detail-category {
+    background: rgba(59, 130, 246, 0.12);
+
+    color: #93c5fd;
+
+    border: 1px solid rgba(96, 165, 250, 0.25);
+}
+
+.nh-detail-status {
+    background: rgba(16, 185, 129, 0.12);
+
+    color: #86efac;
+
+    border: 1px solid rgba(52, 211, 153, 0.25);
+}
+
+.nh-detail-header h1 {
+    color: #ffffff;
+
+    font-size: clamp(28px, 3.5vw, 48px);
+    font-weight: 500;
+
+    line-height: 1.2;
+    letter-spacing: -0.045em;
+
+    margin: 0 0 18px;
+}
+
+.nh-detail-header p {
+    max-width: 850px;
+
+    color: #a1a1a1;
+
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+
+/* ========================================
+   DEVELOPMENT NOTICE
+======================================== */
+
+.nh-detail-notice {
+    padding: 14px 18px;
+    margin-bottom: 28px;
+
+    background: rgba(96, 165, 250, 0.045);
+
+    border: 1px solid rgba(147, 197, 253, 0.18);
+    border-radius: 12px;
+
+    color: #a1a1a1;
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* ========================================
+   TWO COLUMN LAYOUT
+======================================== */
+
+.nh-detail-layout {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 2.2fr) minmax(0, 1fr);
+
+    align-items: start;
+
+    gap: 24px;
+}
+
+.nh-detail-content {
+    display: flex;
+    flex-direction: column;
+
+    gap: 20px;
+
+    min-width: 0;
+}
+
+
+/* ========================================
+   DARK GLASS CONTENT PANELS
+======================================== */
+
+.nh-detail-panel,
+.nh-detail-summary {
+
+    box-sizing: border-box;
+
+    min-width: 0;
+    padding: 28px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.085),
+        rgba(255, 255, 255, 0.025) 50%,
+        rgba(255, 255, 255, 0.045)
+    );
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 20px;
+
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.15),
+        0 10px 30px rgba(0, 0, 0, 0.25);
+
+    overflow-wrap: break-word;
+}
+
+.nh-detail-panel h2 {
+    color: #ffffff;
+
+    font-size: 21px;
+    font-weight: 500;
+
+    letter-spacing: -0.5px;
+
+    margin: 0 0 18px;
+}
+
+.nh-detail-panel p {
+    color: #a1a1a1;
+
+    font-size: 14px;
+    line-height: 1.9;
+
+    margin: 0;
+}
+
+
+/* ========================================
+   REQUIREMENTS AND DELIVERABLES
+======================================== */
+
+.nh-detail-list {
+    display: flex;
+    flex-direction: column;
+
+    gap: 15px;
+
+    list-style: none;
+
+    margin: 0;
+    padding: 0;
+}
+
+.nh-detail-list li {
+    position: relative;
+
+    padding-left: 27px;
+
+    color: #dedede;
+
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.nh-detail-list li::before {
+    content: "\2713";
+
+    position: absolute;
+    left: 0;
+    top: 2px;
+
+    width: 18px;
+    height: 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(96, 165, 250, 0.12);
+
+    color: #93c5fd;
+
+    border: 1px solid rgba(96, 165, 250, 0.2);
+    border-radius: 50%;
+
+    font-size: 11px;
+}
+
+
+/* ========================================
+   SKILL TAGS
+======================================== */
+
+.nh-detail-skills {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 10px;
+}
+
+.nh-detail-skill {
+    display: inline-flex;
+
+    padding: 9px 15px;
+
+    background: #202020;
+
+    border: 1px solid #383838;
+    border-radius: 999px;
+
+    color: #dedede;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    transition:
+        background-color 0.35s ease,
+        border-color 0.35s ease,
+        color 0.35s ease;
+}
+
+.nh-detail-skill:hover {
+    background: rgba(96, 165, 250, 0.10);
+
+    border-color: #60a5fa;
+
+    color: #bfdbfe;
+}
+
+
+/* ========================================
+   STICKY PROJECT SUMMARY
+======================================== */
+
+.nh-detail-sidebar {
+    position: sticky;
+    top: 100px;
+
+    min-width: 0;
+}
+
+.nh-detail-summary-label {
+    color: #a1a1a1;
+
+    font-size: 11px;
+    font-weight: 600;
+
+    letter-spacing: 2px;
+
+    margin: 0 0 14px;
+}
+
+.nh-detail-price {
+    color: #ffffff;
+
+    font-size: clamp(30px, 3vw, 42px);
+    font-weight: 500;
+
+    letter-spacing: -1.5px;
+
+    margin: 0 0 8px;
+}
+
+.nh-detail-muted {
+    color: #a1a1a1;
+
+    font-size: 13px;
+
+    margin: 0;
+}
+
+.nh-detail-divider {
+    height: 1px;
+
+    background: #303030;
+
+    margin: 24px 0;
+}
+
+.nh-detail-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 16px;
+
+    margin-bottom: 20px;
+
+    font-size: 13px;
+}
+
+.nh-detail-info span {
+    color: #a1a1a1;
+}
+
+.nh-detail-info strong {
+    color: #ffffff;
+
+    font-weight: 500;
+    text-align: right;
+}
+
+.nh-detail-info .nh-detail-open {
+    color: #34d399;
+}
+
+
+/* ========================================
+   LIQUID GLASS PROPOSAL BUTTON
+======================================== */
+
+.nh-project-detail-page .nh-detail-apply {
+    width: 100%;
+
+    padding: 14px 20px;
+
+    justify-content: center;
+
+    text-align: center;
+}
+
+.nh-detail-apply-note {
+    margin: 16px 0 0;
+
+    color: #858585;
+
+    font-size: 12px;
+    line-height: 1.7;
+
+    text-align: center;
+}
+
+
+/* ========================================
+   TABLET RESPONSIVENESS
+======================================== */
+
+@media (max-width: 1000px) {
+
+    .nh-project-detail-page .nh-detail-shell {
+        width: 92%;
+    }
+
+    .nh-detail-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .nh-detail-sidebar {
+        position: static;
+
+        grid-row: 1;
+    }
+
+}
+
+
+/* ========================================
+   MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 600px) {
+
+    .nh-project-detail-page .nh-detail-shell {
+        padding: 25px 0 45px;
+    }
+
+    .nh-detail-header h1 {
+        font-size: 30px;
+    }
+
+    .nh-detail-layout {
+        gap: 18px;
+    }
+
+    .nh-detail-panel,
+    .nh-detail-summary {
+        padding: 20px;
+
+        border-radius: 16px;
+    }
+
+    .nh-detail-panel h2 {
+        font-size: 19px;
+    }
+
+}
+
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+.nh-project-detail-page a:focus-visible,
+.nh-projects-page .nh-project-details-link:focus-visible {
+
+    outline: 2px solid #93c5fd;
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .nh-detail-back,
+    .nh-detail-skill,
+    .nh-project-details-link {
+
+        transition: none;
+    }
+
+}
+
+/* ========================================
+   NEURALHIRE - PROPOSAL SCROLL ALIGNMENT
+======================================== */
+
+.nh-projects-page #submit-proposal {
+
+    scroll-margin-top: 88px;
+
+}
+
+/* Mobile scroll alignment */
+
+@media (max-width: 768px) {
+
+    .nh-projects-page #submit-proposal {
+
+        scroll-margin-top: 100px;
+
+    }
+
+}
+
+
+/* ========================================
+   NEURALHIRE - GOOGLE DRIVE ATTACHMENT
+======================================== */
+
+.nh-drive-group {
+
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+
+    gap: 10px;
+
+    margin-bottom: 4px;
+
+}
+
+
+/* Google Drive Label */
+
+.nh-drive-group .nh-drive-label {
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    color: #dedede;
+
+    font-size: 13px;
+    font-weight: 500;
+
+}
+
+
+/* Google Drive Icon */
+
+.nh-drive-icon {
+
+    width: 19px;
+    height: 19px;
+
+    flex-shrink: 0;
+
+}
+
+
+/* Optional Label */
+
+.nh-drive-optional {
+
+    color: #858585;
+
+    font-size: 12px;
+    font-weight: 400;
+
+}
+
+
+/* Google Drive URL Input */
+
+.nh-drive-group #proposalDriveLink {
+
+    box-sizing: border-box;
+
+    width: 100%;
+    min-height: 46px;
+
+    padding: 12px 14px;
+
+    background: #101010;
+
+    color: #ffffff;
+
+    border: 1px solid #383838;
+    border-radius: 10px;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+
+}
+
+
+/* Placeholder */
+
+.nh-drive-group #proposalDriveLink::placeholder {
+
+    color: #858585;
+
+}
+
+
+/* Ice Blue Focus Effect */
+
+.nh-drive-group #proposalDriveLink:focus {
+
+    outline: 2px solid #93c5fd;
+    outline-offset: 1px;
+
+    border-color: #93c5fd;
+
+    box-shadow:
+        0 0 15px rgba(96, 165, 250, 0.12);
+
+}
+
+
+/* Attachment Help Text */
+
+.nh-drive-help {
+
+    display: block;
+
+    color: #a1a1a1;
+
+    font-size: 12px;
+    font-weight: 400;
+
+    line-height: 1.7;
+
+}
+
+
+/* Mobile Responsiveness */
+
+@media (max-width: 600px) {
+
+    .nh-drive-group #proposalDriveLink {
+
+        font-size: 16px;
+
+    }
+
+}
+
+
+/* Reduced Motion Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .nh-drive-group #proposalDriveLink {
+
+        transition: none;
+
+    }
+
+}
+
+/* ========================================
+   AUTHENTICATION PAGE - FULL HEIGHT LAYOUT
+======================================== */
+
+.auth-section {
+
+    box-sizing: border-box;
+
+    min-height: calc(100vh - 76px);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 40px 20px;
+
+}
+
+
+/* ========================================
+   NEURALHIRE - DASHBOARD SVG ICONS
+======================================== */
+
+.nh-dashboard-icon {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 18px;
+    height: 18px;
+
+    flex-shrink: 0;
+
+    vertical-align: middle;
+
+    color: inherit;
+
+}
+
+.nh-dashboard-icon svg {
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+
+}
+
+
+/* ========================================
+   SIDEBAR ICONS
+======================================== */
+
+.dashboard-sidebar a .nh-dashboard-icon {
+
+    margin-right: 8px;
+
+    color: inherit;
+
+    transition: color 0.35s ease;
+
+}
+
+
+/* ========================================
+   STATISTICS CARD ICONS
+======================================== */
+
+.stat-card .stat-icon .nh-dashboard-icon {
+
+    width: 24px;
+    height: 24px;
+
+    margin: 0;
+
+    color: var(--stat-color, #60a5fa);
+
+}
+
+.stat-card .stat-icon {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+}
+
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .nh-dashboard-icon {
+
+        transition: none;
+
+    }
+
+}
+
+
+/* ========================================
+   NEURALHIRE - PROJECT DELIVERY FORM
+======================================== */
+
+.nh-management-page .nh-delivery-panel {
+
+    box-sizing: border-box;
+
+    width: 100%;
+    max-width: 850px;
+
+    margin: 28px auto;
+
+    padding: 32px;
+
+    scroll-margin-top: 100px;
+
+    background: linear-gradient(
+        145deg,
+        #1b1b1b,
+        #111111 60%,
+        #151515
+    );
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+
+    border-radius: 22px;
+
+    box-shadow:
+        inset 0 1px 2px rgba(255, 255, 255, 0.08),
+        0 10px 30px rgba(0, 0, 0, 0.25);
+
+}
+
+
+/* Delivery Form Heading */
+
+.nh-delivery-heading {
+
+    text-align: center;
+    margin-bottom: 34px;
+
+}
+
+.nh-delivery-icon {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 52px;
+    height: 52px;
+
+    margin: 0 auto 18px;
+
+    border-radius: 14px;
+
+    background: rgba(96, 165, 250, 0.10);
+
+    border: 1px solid rgba(96, 165, 250, 0.25);
+
+    color: #93c5fd;
+
+}
+
+.nh-delivery-icon .nh-dashboard-icon {
+
+    width: 26px;
+    height: 26px;
+
+}
+
+.nh-delivery-heading .nh-delivery-tag {
+
+    color: #a1a1a1;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    letter-spacing: 3px;
+
+    margin-bottom: 18px;
+
+}
+
+.nh-delivery-heading h2 {
+
+    color: #ffffff;
+
+    font-size: 24px;
+    font-weight: 500;
+
+    letter-spacing: -0.7px;
+
+    margin-bottom: 16px;
+
+}
+
+.nh-delivery-heading .nh-delivery-description {
+
+    color: #a1a1a1;
+
+    font-size: 14px;
+    line-height: 1.6;
+
+}
+
+
+/* Delivery Form Layout */
+
+.nh-delivery-form {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 20px;
+
+}
+
+.nh-delivery-form .form-group {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+
+}
+
+.nh-delivery-form label {
+
+    color: #dedede;
+
+    font-size: 14px;
+    font-weight: 500;
+
+}
+
+
+/* Delivery Input Fields */
+
+.nh-delivery-form input,
+.nh-delivery-form select,
+.nh-delivery-form textarea {
+
+    box-sizing: border-box;
+
+    width: 100%;
+    min-height: 46px;
+
+    padding: 12px 14px;
+
+    background: #101010;
+
+    color: #ffffff;
+
+    border: 1px solid #383838;
+
+    border-radius: 10px;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    color-scheme: dark;
+
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+
+}
+
+.nh-delivery-form textarea {
+
+    min-height: 145px;
+    resize: vertical;
+
+}
+
+.nh-delivery-form input:focus,
+.nh-delivery-form select:focus,
+.nh-delivery-form textarea:focus {
+
+    outline: 2px solid #93c5fd;
+    outline-offset: 1px;
+
+    border-color: #93c5fd;
+
+    box-shadow: 0 0 14px rgba(96, 165, 250, 0.12);
+
+}
+
+.nh-delivery-help {
+
+    color: #a1a1a1;
+
+    font-size: 12px;
+    line-height: 1.6;
+
+}
+
+
+/* Information Notice */
+
+.nh-delivery-notice {
+
+    padding: 15px;
+
+    border: 1px solid rgba(96, 165, 250, 0.20);
+
+    border-radius: 10px;
+
+    background: rgba(96, 165, 250, 0.06);
+
+    color: #bfdbfe;
+
+    font-size: 13px;
+    line-height: 1.7;
+
+}
+
+
+/* Submission Button */
+
+.nh-management-page .nh-delivery-btn {
+
+    display: block;
+
+    width: 100%;
+
+    min-height: 46px;
+
+    padding: 12px 22px;
+
+    border: 1px solid #ffffff;
+
+    border-radius: 999px;
+
+    background: linear-gradient(
+        155deg,
+        #ffffff,
+        #ededed 35%,
+        #f5f5f5 65%,
+        #d5d5d5
+    );
+
+    color: #080808;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    font-family: inherit;
+
+    cursor: pointer;
+
+    box-shadow:
+        inset 0 2px 4px #ffffff,
+        inset 0 -3px 6px rgba(255, 255, 255, 0.85),
+        0 5px 20px rgba(0, 0, 0, 0.20);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+
+}
+
+.nh-management-page .nh-delivery-btn:hover {
+
+    transform: translateY(-2px);
+
+}
+
+.nh-management-page .nh-delivery-btn:active {
+
+    transform: scale(0.97);
+
+}
+
+
+/* Submission Feedback */
+
+.nh-delivery-message {
+
+    padding: 15px;
+
+    border-radius: 10px;
+
+    font-size: 13px;
+    line-height: 1.7;
+
+}
+
+.nh-delivery-message[hidden] {
+
+    display: none !important;
+
+}
+
+.nh-delivery-message.is-success {
+
+    background: rgba(16, 185, 129, 0.10);
+
+    border: 1px solid rgba(16, 185, 129, 0.30);
+
+    color: #86efac;
+
+}
+
+.nh-delivery-message.is-error {
+
+    background: rgba(239, 68, 68, 0.10);
+
+    border: 1px solid rgba(239, 68, 68, 0.30);
+
+    color: #fca5a5;
+
+}
+
+
+/* Mobile Responsiveness */
+
+@media (max-width: 600px) {
+
+    .nh-management-page .nh-delivery-panel {
+
+        padding: 22px;
+
+        border-radius: 18px;
+
+    }
+
+    .nh-delivery-form input,
+    .nh-delivery-form select,
+    .nh-delivery-form textarea {
+
+        font-size: 16px;
+
+    }
+
+}
+
+
+/* Reduced Motion Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .nh-management-page .nh-delivery-btn,
+    .nh-delivery-form input,
+    .nh-delivery-form select,
+    .nh-delivery-form textarea {
+
+        transition: none;
+
+    }
+
+    .nh-management-page .nh-delivery-btn:hover,
+    .nh-management-page .nh-delivery-btn:active {
+
+        transform: none;
+
+    }
+
+}
+
+
+/* ========================================
+   NEURALHIRE - CLIENT PROJECT APPROVAL
+======================================== */
+
+#review-work .nh-approval-details {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 18px;
+    padding: 24px;
+
+    background: #191919;
+
+    border: 1px solid #383838;
+    border-radius: 14px;
+
+}
+
+#review-work [hidden] {
+
+    display: none !important;
+
+}
+
+.nh-approval-details h3 {
+
+    color: #ffffff;
+
+    font-size: 18px;
+    font-weight: 500;
+
+}
+
+.nh-approval-details h4 {
+
+    color: #dedede;
+
+    font-size: 14px;
+    font-weight: 500;
+
+}
+
+.nh-approval-details p {
+
+    color: #a1a1a1;
+
+    font-size: 13px;
+    line-height: 1.7;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+
+}
+
+
+/* Project Information */
+
+.nh-approval-row {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+    gap: 12px;
+
+    color: #a1a1a1;
+
+    font-size: 13px;
+
+}
+
+.nh-approval-progress {
+
+    color: #34d399;
+
+}
+
+.nh-approval-progress-bar {
+
+    width: 100%;
+    height: 8px;
+
+    border-radius: 999px;
+
+    background: linear-gradient(
+        90deg,
+        #16a34a,
+        #34d399
+    );
+
+}
+
+.nh-approval-status {
+
+    font-size: 13px;
+    font-weight: 600;
+
+}
+
+.nh-approval-status[data-state="pending"] {
+
+    color: #fbbf24;
+
+}
+
+.nh-approval-status[data-state="approved"] {
+
+    color: #34d399;
+
+}
+
+.nh-approval-status[data-state="revision"] {
+
+    color: #fb923c;
+
+}
+
+.nh-approval-divider {
+
+    height: 1px;
+
+    background: #383838;
+
+}
+
+
+/* Project Delivery Attachment */
+
+#review-work .nh-approval-attachment {
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+    padding: 16px;
+
+    background: rgba(96, 165, 250, 0.06);
+
+    border: 1px solid rgba(96, 165, 250, 0.25);
+    border-radius: 10px;
+
+    color: #93c5fd;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    text-decoration: none;
+
+    transition:
+        background 0.3s ease,
+        border-color 0.3s ease;
+
+}
+
+#review-work .nh-approval-attachment:hover {
+
+    background: rgba(96, 165, 250, 0.12);
+
+    border-color: #93c5fd;
+
+}
+
+.nh-approval-arrow {
+
+    margin-left: auto;
+
+}
+
+
+/* Approval Buttons */
+
+.nh-approval-actions {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 14px;
+
+}
+
+.nh-approval-actions button {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    width: 100%;
+    min-height: 46px;
+
+    padding: 12px 18px;
+
+    border-radius: 999px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background 0.3s ease,
+        transform 0.3s ease;
+
+}
+
+
+/* Request Revisions Button */
+
+#review-work .nh-revision-btn {
+
+    background: rgba(245, 158, 11, 0.06);
+
+    border: 1px solid rgba(245, 158, 11, 0.5);
+
+    color: #fbbf24;
+
+    box-shadow: none;
+
+}
+
+#review-work .nh-revision-btn:not(:disabled):hover {
+
+    background: rgba(245, 158, 11, 0.15);
+
+    transform: translateY(-2px);
+
+}
+
+
+/* Approve Project Button */
+
+#review-work .nh-approve-btn {
+
+    background: #047857;
+
+    border: 1px solid #059669;
+
+    color: #ffffff;
+
+    box-shadow: none;
+
+}
+
+#review-work .nh-approve-btn:not(:disabled):hover {
+
+    background: #065f46;
+
+    transform: translateY(-2px);
+
+}
+
+.nh-approval-actions button:not(:disabled):active {
+
+    transform: scale(0.97);
+
+}
+
+#review-work .nh-approval-actions button:disabled {
+
+    opacity: 0.45;
+
+    cursor: not-allowed;
+
+    transform: none;
+
+}
+
+#review-work a:focus-visible,
+#review-work button:focus-visible {
+
+    outline: 2px solid #93c5fd;
+    outline-offset: 3px;
+
+}
+
+
+/* Mobile Responsiveness */
+
+@media (max-width: 600px) {
+
+    .nh-approval-actions {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    #review-work .nh-approval-details {
+
+        padding: 18px;
+
+    }
+
+}
+
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #review-work .nh-approval-actions button,
+    #review-work .nh-approval-attachment {
+
+        transition: none !important;
+        transform: none !important;
+
+    }
+
+}
+
+
+/* ========================================
+   NEURALHIRE - PROJECT PAYMENT RECORD
+======================================== */
+
+#record-payment [hidden] {
+
+    display: none !important;
+
+}
+
+
+/* Payment Summary Card */
+
+.nh-payment-summary {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 18px;
+    padding: 24px;
+
+    background: #191919;
+
+    border: 1px solid #383838;
+    border-radius: 14px;
+
+}
+
+.nh-payment-summary .nh-payment-label {
+
+    color: #a1a1a1;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    letter-spacing: 2px;
+
+}
+
+.nh-payment-summary h3 {
+
+    color: #ffffff;
+
+    font-size: 38px;
+    font-weight: 500;
+
+    letter-spacing: -1.5px;
+
+}
+
+.nh-payment-divider {
+
+    height: 1px;
+
+    background: #383838;
+
+}
+
+.nh-payment-row {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+    gap: 12px;
+
+    color: #a1a1a1;
+
+    font-size: 14px;
+
+}
+
+.nh-payment-completed {
+
+    color: #34d399;
+
+}
+
+#currentPaymentStatus[data-state="pending"] {
+
+    color: #fbbf24;
+
+}
+
+#currentPaymentStatus[data-state="recorded"] {
+
+    color: #93c5fd;
+
+}
+
+
+/* Two Column Payment Fields */
+
+.nh-payment-fields {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 20px;
+
+}
+
+
+/* Read-only Amount */
+
+#paymentAmount[readonly] {
+
+    cursor: default;
+
+    background: #1b1b1b;
+
+}
+
+
+/* Disabled Fields */
+
+#record-payment input:disabled,
+#record-payment select:disabled {
+
+    opacity: 0.65;
+
+    cursor: not-allowed;
+
+}
+
+
+/* Disabled Payment Button */
+
+#recordPaymentBtn:disabled {
+
+    opacity: 0.45;
+
+    cursor: not-allowed;
+
+    transform: none;
+
+    box-shadow: none;
+
+}
+
+
+/* Mobile Responsiveness */
+
+@media (max-width: 600px) {
+
+    .nh-payment-fields {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .nh-payment-summary {
+
+        padding: 18px;
+
+    }
+
+    .nh-payment-summary h3 {
+
+        font-size: 30px;
+
+    }
+
+}
+
+
+/* ========================================
+   NEURALHIRE - PROJECT LIFECYCLE STATUSES
+======================================== */
+
+.nh-management-page
+[id^="assignmentStatus-"][data-nh-state] {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 7px 12px;
+
+    border-radius: 999px;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    white-space: nowrap;
+
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease;
+
+}
+
+
+/* In Progress */
+
+.nh-management-page
+[data-nh-state="progress"] {
+
+    background: #1e3a5f !important;
+
+    color: #93c5fd !important;
+
+}
+
+
+/* Ready for Delivery */
+
+.nh-management-page
+[data-nh-state="ready"] {
+
+    background: #422d12 !important;
+
+    color: #fcd34d !important;
+
+}
+
+
+/* Awaiting Approval */
+
+.nh-management-page
+[data-nh-state="pending"] {
+
+    background: #453511 !important;
+
+    color: #fbbf24 !important;
+
+}
+
+
+/* Revision Requested */
+
+.nh-management-page
+[data-nh-state="revision"] {
+
+    background: #431f12 !important;
+
+    color: #fdba74 !important;
+
+}
+
+
+/* Completed */
+
+.nh-management-page
+[data-nh-state="approved"] {
+
+    background: #164e3b !important;
+
+    color: #86efac !important;
+
+}
+
+
+#nhProgressMessage[hidden] {
+
+    display: none !important;
+
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+
+    .nh-management-page
+    [id^="assignmentStatus-"][data-nh-state] {
+
+        transition: none;
+
+    }
+
+}
+
+
+/* ========================================
+   NEURALHIRE - PAYMENT RECORD STATUS
+======================================== */
+
+.nh-payment-record-status {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 7px 12px;
+
+    border-radius: 999px;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    white-space: nowrap;
+
+}
+
+
+/* Recorded - Unverified */
+
+.nh-payment-record-status
+[data-payment-state="recorded"],
+
+.nh-payment-record-status[data-payment-state="recorded"] {
+
+    background: #1e3a5f !important;
+
+    color: #93c5fd !important;
+
+}
+
+
+/* Updated Payment Row Animation */
+
+@keyframes nhPaymentRecordFlash {
+
+    0% {
+
+        background-color:
+            rgba(96, 165, 250, 0.20);
+
+    }
+
+    100% {
+
+        background-color: transparent;
+
+    }
+
+}
+
+.nh-payment-row-updated {
+
+    animation: nhPaymentRecordFlash
+               1.5s ease-out;
+
+}
+
+
+/* Reduced Motion Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .nh-payment-row-updated {
+
+        animation: none;
+
+    }
+
+}
+
+
+/* ========================================
+   NEURALHIRE - ROLE PREVIEW SWITCH
+======================================== */
+
+.nh-management-page .nh-role-preview {
+    box-sizing: border-box;
+
+    width: 100%;
+    padding: 28px;
+    margin: 28px auto;
+
+    background: linear-gradient(
+        145deg,
+        #1b1b1b,
+        #111111 60%,
+        #151515
+    );
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 22px;
+
+    box-shadow:
+        inset 0 1px 2px rgba(255, 255, 255, 0.08),
+        0 10px 30px rgba(0, 0, 0, 0.20);
+}
+
+.nh-role-heading {
+    text-align: center;
+}
+
+.nh-role-heading .nh-role-tag {
+    color: #a1a1a1;
+
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+
+    margin-bottom: 12px;
+}
+
+.nh-role-heading h2 {
+    color: #ffffff;
+
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: -0.7px;
+
+    margin-bottom: 12px;
+}
+
+.nh-role-heading p {
+    color: #a1a1a1;
+
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/* Role Switch Container */
+
+.nh-role-switch {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 6px;
+    padding: 6px;
+
+    max-width: 420px;
+    margin: 24px auto;
+
+    background: #0c0c0c;
+
+    border: 1px solid #383838;
+    border-radius: 999px;
+}
+
+
+/* Inactive Role */
+
+.nh-role-switch .nh-role-option {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+    padding: 12px 18px;
+
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 999px;
+
+    color: #a1a1a1;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    box-shadow: none;
+    text-shadow: none;
+
+    cursor: pointer;
+
+    transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.nh-role-switch .nh-role-option:hover {
+    color: #ffffff;
+    background: #242424;
+}
+
+
+/* Active Role */
+
+.nh-role-switch .nh-role-option[aria-pressed="true"] {
+    background: linear-gradient(
+        155deg,
+        #ffffff,
+        #ededed 50%,
+        #d5d5d5
+    );
+
+    color: #080808;
+    border-color: #ffffff;
+
+    box-shadow:
+        inset 0 1px 3px #ffffff,
+        0 3px 10px rgba(0, 0, 0, 0.3);
+}
+
+.nh-role-option .nh-dashboard-icon {
+    width: 18px;
+    height: 18px;
+
+    color: inherit;
+}
+
+.nh-role-option:focus-visible {
+    outline: 2px solid #93c5fd;
+    outline-offset: 3px;
+}
+
+
+/* Current Role Description */
+
+.nh-role-information {
+    text-align: center;
+
+    padding: 18px;
+
+    background: rgba(96, 165, 250, 0.05);
+
+    border: 1px solid rgba(96, 165, 250, 0.18);
+    border-radius: 12px;
+}
+
+.nh-role-information h3 {
+    color: #93c5fd;
+
+    font-size: 17px;
+    font-weight: 500;
+
+    margin-bottom: 8px;
+}
+
+.nh-role-information p {
+    color: #a1a1a1;
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* Hide Sections Not Available to Current Role */
+
+.nh-management-page
+[data-nh-management-role][hidden] {
+    display: none !important;
+}
+
+
+/* Mobile Responsiveness */
+
+@media (max-width: 600px) {
+
+    .nh-management-page .nh-role-preview {
+        padding: 20px;
+    }
+
+    .nh-role-switch .nh-role-option {
+        padding: 12px 8px;
+        font-size: 12px;
+    }
+
+    .nh-role-heading h2 {
+        font-size: 21px;
+    }
+
+}
+
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .nh-role-option {
+        transition: none;
+    }
+
+}
+
+/* Management Section Navigation Offset */
+
+.nh-management-page section[id] {
+    scroll-margin-top: 100px;
+}
+
+
+/* ========================================
+   NEURALHIRE - RECEIVED REVIEW STYLING
+======================================== */
+
+#dynamicReceivedReviews {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 14px;
+
+}
+
+#dynamicReceivedReviews:empty {
+
+    display: none;
+
+}
+
+#received-reviews .nh-received-review {
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 10px;
+
+    padding: 20px;
+    margin-bottom: 14px;
+
+    background: #191919;
+
+    border: 1px solid #383838;
+    border-radius: 12px;
+
+}
+
+.nh-received-review-title {
+
+    color: #ffffff;
+
+    font-size: 15px;
+    font-weight: 600;
+
+}
+
+.nh-received-review-stars {
+
+    color: #fbbf24;
+
+    font-size: 19px;
+
+    letter-spacing: 3px;
+
+}
+
+.nh-received-review-comment {
+
+    color: #b5b5b5;
+
+    font-size: 14px;
+    line-height: 1.7;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+
+}
+
+.nh-received-review-date {
+
+    color: #a1a1a1;
+
+    font-size: 12px;
+
+}
+
+
+/* Review Feedback */
+
+#reviewMessage.nh-review-message {
+
+    display: block;
+
+    padding: 14px;
+    margin-top: 14px;
+
+    border: 1px solid;
+    border-radius: 10px;
+
+    font-size: 13px;
+    line-height: 1.6;
+
+}
+
+#reviewMessage.nh-review-message[hidden] {
+
+    display: none !important;
+
+}
+
+#reviewMessage.nh-review-message.is-success {
+
+    background: rgba(16, 185, 129, 0.10);
+
+    border-color: rgba(16, 185, 129, 0.30);
+
+    color: #86efac !important;
+
+}
+
+#reviewMessage.nh-review-message.is-error {
+
+    background: rgba(239, 68, 68, 0.10);
+
+    border-color: rgba(239, 68, 68, 0.30);
+
+    color: #fca5a5 !important;
+
+}
+
+
+/* ========================================
+   NEURALHIRE - REVISION FEEDBACK STYLING
+======================================== */
+
+#revisionFeedbackContainer {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 16px;
+
+    margin-bottom: 26px;
+
+}
+
+#revisionFeedbackContainer[hidden] {
+
+    display: none !important;
+
+}
+
+
+/* Revision Feedback Card */
+
+.nh-revision-feedback-card {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+
+    padding: 22px;
+
+    background: rgba(249, 115, 22, 0.07);
+
+    border: 1px solid rgba(249, 115, 22, 0.35);
+    border-left: 4px solid #f97316;
+
+    border-radius: 12px;
+
+}
+
+
+/* Revision Status Heading */
+
+.nh-revision-feedback-heading {
+
+    color: #fdba74;
+
+    font-size: 16px;
+    font-weight: 600;
+
+}
+
+
+/* Project Name */
+
+.nh-revision-project-name {
+
+    color: #ffffff;
+
+    font-size: 15px;
+    font-weight: 600;
+
+}
+
+
+/* Feedback Label */
+
+.nh-revision-feedback-label {
+
+    color: #a1a1a1;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    text-transform: uppercase;
+
+    letter-spacing: 1px;
+
+}
+
+
+/* Actual Client Feedback */
+
+.nh-revision-feedback-text {
+
+    color: #dedede;
+
+    font-size: 14px;
+    line-height: 1.8;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+
+}
+
+
+/* Instruction Message */
+
+.nh-revision-instruction {
+
+    padding-top: 14px;
+
+    border-top: 1px solid
+        rgba(255, 255, 255, 0.10);
+
+    color: #fdba74;
+
+    font-size: 12px;
+    line-height: 1.6;
+
+}
+
+
+/* Resubmitted Work - Awaiting Approval */
+
+.nh-revision-feedback-card
+[data-revision-state="pending"],
+
+.nh-revision-feedback-card[data-revision-state="pending"] {
+
+    background: rgba(96, 165, 250, 0.06);
+
+    border-color: rgba(96, 165, 250, 0.30);
+    border-left-color: #60a5fa;
+
+}
+
+.nh-revision-feedback-card[data-revision-state="pending"]
+.nh-revision-feedback-heading,
+
+.nh-revision-feedback-card[data-revision-state="pending"]
+.nh-revision-instruction {
+
+    color: #93c5fd;
+
+}
+
+
+/* Mobile Responsiveness */
+
+@media (max-width: 600px) {
+
+    .nh-revision-feedback-card {
+
+        padding: 16px;
+
+    }
+
+    .nh-revision-feedback-heading {
+
+        font-size: 14px;
+
+    }
+
+}
+
+/* ========================================
+   NEURALHIRE - DYNAMIC STATISTICS
+======================================== */
+
+.nh-management-page .nh-recorded-payment-total {
+
+    margin-top: 10px;
+
+    color: #93c5fd !important;
+
+    font-size: 12px;
+
+    font-weight: 500;
+
+    line-height: 1.6;
+
+}
+
+/* ========================================
+   NEURALHIRE - MANAGEMENT STATISTICS ICONS
+======================================== */
+
+.nh-management-page .stat-icon .nh-dashboard-icon {
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 24px;
+    height: 24px;
+
+}
+
+.nh-management-page .stat-icon .nh-dashboard-icon svg {
+
+    width: 100%;
+    height: 100%;
+
+    stroke-width: 1.8;
+
+}
+
+
+/* Active Assignments */
+
+.nh-management-page .stat-icon.blue
+.nh-dashboard-icon {
+
+    color: #93c5fd;
+
+}
+
+
+/* Completed Assignments */
+
+.nh-management-page .stat-icon.purple
+.nh-dashboard-icon {
+
+    color: #c4b5fd;
+
+}
+
+
+/* Completed Payments */
+
+.nh-management-page .stat-icon.cyan
+.nh-dashboard-icon {
+
+    color: #67e8f9;
+
+}
+
+
+/* Average Rating */
+
+.nh-management-page .stat-icon.green
+.nh-dashboard-icon {
+
+    color: #86efac;
+
+}
+
+/* ========================================
+   NEURALHIRE - SERVICES AND ABOUT ICONS
+======================================== */
+
+.nh-content-icon .nh-dashboard-icon {
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 30px;
+    height: 30px;
+
+    color: inherit;
+
+    transition: color 0.3s ease;
+
+}
+
+.nh-content-icon .nh-dashboard-icon svg {
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    stroke: currentColor;
+    stroke-width: 1.8;
+
+    fill: none;
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .nh-content-icon .nh-dashboard-icon {
+
+        transition: none;
+
+    }
+
+}
+
+
+/* ========================================
+   NEURALHIRE - NEW CLIENT PROJECT RECORDS
+======================================== */
+
+[data-nh-client-projects] .nh-new-project-title {
+
+    color: #93c5fd;
+
+    font-weight: 500;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* Open Project Status */
+
+[data-nh-client-projects] .nh-new-project-status {
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 7px 12px;
+
+    background: rgba(139, 92, 246, 0.22);
+
+    color: #c4b5fd;
+
+    border-radius: 999px;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    white-space: nowrap;
+
+}
+
+
+/* Newly Created Project Hover */
+
+[data-nh-client-projects] .nh-new-project-row:hover {
+
+    background: rgba(96, 165, 250, 0.04);
+
+}
+
+/* Awarded Preview Project */
+
+[data-nh-client-projects]
+.nh-new-project-status[data-project-state="awarded"] {
+
+    background: #164e3b !important;
+
+    color: #86efac !important;
+
+}
+
+[data-nh-client-projects]
+.nh-new-project-status[data-project-state="completed"] {
+
+    background: #164e3b !important;
+
+    color: #86efac !important;
+
+}
