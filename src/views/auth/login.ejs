@@ -32,11 +32,11 @@
                     </svg>
                     <span>NeuralHire</span>
                 </a>
-                <h1>Welcome back by IMR DEVELOPMENT TEAM <kbd></kbd>.</h1>
+                <h1>Welcome back by kalhara deyyo IMR DEVELOPMENT TEAM <kbd></kbd>.</h1>
                 <p>Log in to your NeuralHire account.</p>
             </div>
 
-            <form id="loginForm" class="auth-form">
+            <form id="loginForm" class="auth-form" method="POST" action="/api/auth/login">
                 <div class="form-group">
                     <label for="email">Email Address</label>
                     <input
@@ -78,6 +78,8 @@
         </div>
     </main>
 
+    <%- include('../partials/footer') %>
+
     <script>
         const loginForm = document.getElementById('loginForm');
         const loginBtn = document.getElementById('loginBtn');
@@ -94,6 +96,7 @@
 
         loginForm.addEventListener('submit', async (e) => {
             e.preventDefault();
+
             loginMessage.style.display = 'none';
             loginBtn.disabled = true;
             loginBtn.textContent = 'Signing in...';
@@ -104,7 +107,10 @@
             try {
                 const res = await fetch('/api/auth/login', {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    credentials: 'same-origin',
                     body: JSON.stringify({ email, password })
                 });
 
@@ -139,8 +145,6 @@
             }
         });
     </script>
-
-    <%- include('../partials/footer') %>
 
 </body>
 </html>

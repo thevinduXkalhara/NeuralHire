@@ -109,6 +109,13 @@
         const registerBtn = document.getElementById('registerBtn');
         const registerMessage = document.getElementById('registerMessage');
 
+        window.addEventListener('pageshow', () => {
+            registerBtn.disabled = false;
+            registerBtn.textContent = 'Create Account';
+            registerMessage.style.display = 'none';
+            registerMessage.textContent = '';
+        });
+
         registerForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             registerMessage.style.display = 'none';
@@ -133,6 +140,7 @@
                 const res = await fetch('/api/auth/register', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
+                    credentials: 'same-origin',
                     body: JSON.stringify({ fullName, email, password, accountType })
                 });
 
