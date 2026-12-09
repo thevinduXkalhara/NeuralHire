@@ -1,0 +1,40 @@
+
+<details class="nh-profile-menu">
+
+    <summary class="nh-profile-avatar"
+             aria-label="Open profile menu">
+
+        <%= profileRole === 'client' ? 'C' : 'F' %>
+
+    </summary>
+
+    <div class="nh-profile-dropdown">
+
+        <div class="nh-profile-dropdown-heading">
+
+            <strong>
+                <%= profileRole === 'client'
+                    ? 'Client Account'
+                    : 'Freelancer Account' %>
+            </strong>
+
+            <small>NeuralHire Account</small>
+
+        </div>
+
+        <div class="nh-profile-dropdown-divider"></div>
+
+        <a href="/<%= profileRole %>/profile"
+           class="nh-profile-dropdown-link">
+
+            <%- include('./icon', {
+                name: 'users'
+            }) %>
+
+            My Profile
+
+        </a>
+
+    </div>
+
+</details>

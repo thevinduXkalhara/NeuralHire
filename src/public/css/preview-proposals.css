@@ -1,0 +1,430 @@
+
+/* ========================================
+   NEURALHIRE - PREVIEW PROPOSALS
+======================================== */
+
+.nh-preview-proposal-form,
+.nh-client-preview-proposals {
+
+    --proposal-text: #ffffff;
+    --proposal-muted: #a1a1a1;
+    --proposal-bg: #111111;
+    --proposal-panel: #191919;
+    --proposal-border: #383838;
+    --proposal-accent: #93c5fd;
+    --proposal-btn: #eeeeee;
+    --proposal-btn-text: #080808;
+
+}
+
+html[data-theme="light"] .nh-preview-proposal-form,
+html[data-theme="light"] .nh-client-preview-proposals {
+
+    --proposal-text: #171717;
+    --proposal-muted: #52525b;
+    --proposal-bg: #ffffff;
+    --proposal-panel: #f8f9fa;
+    --proposal-border: #d4d4d8;
+    --proposal-accent: #1e3a8a;
+    --proposal-btn: #111111;
+    --proposal-btn-text: #ffffff;
+
+}
+
+
+/* Freelancer Proposal Form */
+
+.nh-preview-proposal-form {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 16px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid var(--proposal-border);
+
+}
+
+.nh-proposal-fields {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 18px;
+
+}
+
+.nh-proposal-fields label {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+
+    color: var(--proposal-text);
+
+    font-size: 13px;
+    font-weight: 500;
+
+}
+
+.nh-proposal-fields input,
+.nh-proposal-fields textarea {
+
+    box-sizing: border-box;
+
+    width: 100%;
+    padding: 12px 14px;
+
+    background: var(--proposal-bg);
+
+    color: var(--proposal-text);
+
+    border: 1px solid var(--proposal-border);
+
+    border-radius: 10px;
+
+    font-family: inherit;
+    font-size: 14px;
+
+}
+
+.nh-proposal-fields textarea {
+
+    min-height: 120px;
+
+    resize: vertical;
+
+}
+
+.nh-proposal-fields input:focus,
+.nh-proposal-fields textarea:focus {
+
+    outline: 2px solid var(--proposal-accent);
+
+    outline-offset: 2px;
+
+}
+
+
+/* Proposal Action Buttons */
+
+.nh-proposal-btn {
+
+    min-height: 44px;
+
+    padding: 12px 20px;
+
+    background: var(--proposal-btn);
+
+    color: var(--proposal-btn-text) !important;
+
+    border: 1px solid var(--proposal-border);
+
+    border-radius: 999px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: transform 0.2s ease;
+
+}
+
+.nh-proposal-btn:hover {
+
+    transform: translateY(-2px);
+
+}
+
+.nh-proposal-reject {
+
+    background: transparent;
+
+    color: #fca5a5 !important;
+
+    border-color: rgba(239,68,68,0.40);
+
+}
+
+html[data-theme="light"] .nh-proposal-reject {
+
+    color: #b91c1c !important;
+
+    border-color: #fecaca;
+
+}
+
+
+/* Client Received Proposals */
+
+.nh-client-preview-proposals {
+
+    margin: 24px 0;
+
+}
+
+.nh-client-preview-proposals h2 {
+
+    color: var(--proposal-text);
+
+    margin-bottom: 14px;
+
+}
+
+.nh-client-proposal-list {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 20px;
+
+    margin: 22px 0;
+
+}
+
+.nh-client-proposal-card {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 14px;
+
+    padding: 24px;
+
+    background: var(--proposal-panel);
+
+    border: 1px solid var(--proposal-border);
+
+    border-radius: 16px;
+
+}
+
+.nh-client-proposal-header {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+}
+
+.nh-client-proposal-card h3,
+.nh-client-proposal-card h4 {
+
+    color: var(--proposal-text);
+
+    font-weight: 500;
+
+}
+
+.nh-client-proposal-card p,
+.nh-preview-proposal-form p,
+.nh-proposal-meta {
+
+    color: var(--proposal-muted);
+
+    font-size: 14px;
+    line-height: 1.7;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+
+}
+
+.nh-proposal-document {
+
+    color: var(--proposal-accent) !important;
+
+    font-size: 13px;
+
+    text-decoration: underline;
+
+}
+
+.nh-client-proposal-actions {
+
+    display: flex;
+
+    justify-content: flex-end;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    padding-top: 14px;
+
+    border-top: 1px solid var(--proposal-border);
+
+}
+
+
+/* Proposal Status Badges */
+
+.nh-proposal-status {
+
+    display: inline-flex;
+
+    align-self: flex-start;
+
+    padding: 7px 14px;
+
+    border-radius: 999px;
+
+    font-size: 12px;
+    font-weight: 600;
+
+}
+
+[data-proposal-status="pending"] {
+
+    background: #422d12;
+    color: #fcd34d !important;
+
+}
+
+[data-proposal-status="accepted"] {
+
+    background: #164e3b;
+    color: #86efac !important;
+
+}
+
+[data-proposal-status="rejected"] {
+
+    background: #451a1a;
+    color: #fca5a5 !important;
+
+}
+
+html[data-theme="light"]
+[data-proposal-status="pending"] {
+
+    background: #fef3c7;
+    color: #92400e !important;
+
+}
+
+html[data-theme="light"]
+[data-proposal-status="accepted"] {
+
+    background: #dcfce7;
+    color: #166534 !important;
+
+}
+
+html[data-theme="light"]
+[data-proposal-status="rejected"] {
+
+    background: #fee2e2;
+    color: #b91c1c !important;
+
+}
+
+
+/* Success And Error Messages */
+
+.nh-proposal-message {
+
+    padding: 14px;
+
+    border: 1px solid transparent;
+
+    border-radius: 10px;
+
+    font-size: 13px;
+    line-height: 1.6;
+
+}
+
+.nh-proposal-message[hidden] {
+
+    display: none !important;
+
+}
+
+.nh-proposal-message[data-message-type="success"] {
+
+    background: rgba(16,185,129,0.10);
+
+    border-color: rgba(16,185,129,0.30);
+
+    color: #86efac !important;
+
+}
+
+.nh-proposal-message[data-message-type="error"] {
+
+    background: rgba(239,68,68,0.10);
+
+    border-color: rgba(239,68,68,0.30);
+
+    color: #fca5a5 !important;
+
+}
+
+html[data-theme="light"]
+.nh-proposal-message[data-message-type="success"] {
+
+    background: #dcfce7;
+    border-color: #bbf7d0;
+    color: #166534 !important;
+
+}
+
+html[data-theme="light"]
+.nh-proposal-message[data-message-type="error"] {
+
+    background: #fef2f2;
+    border-color: #fecaca;
+    color: #b91c1c !important;
+
+}
+
+
+/* Responsive Design */
+
+@media (max-width: 600px) {
+
+    .nh-client-proposal-card {
+
+        padding: 18px;
+
+    }
+
+    .nh-client-proposal-actions {
+
+        flex-direction: column;
+
+    }
+
+    .nh-proposal-fields input,
+    .nh-proposal-fields textarea {
+
+        font-size: 16px;
+
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .nh-proposal-btn {
+
+        transition: none;
+
+    }
+
+    .nh-proposal-btn:hover {
+
+        transform: none;
+
+    }
+
+}

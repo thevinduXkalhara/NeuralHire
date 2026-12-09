@@ -5,6 +5,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI Projects | NeuralHire</title>
+
+    <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+<script src="/js/theme.js"></script>
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/theme.css">
+    <script src="/js/projects.js" defer></script>
+<link rel="stylesheet" href="/css/browse-preview-projects.css">
+
+<script src="/js/preview-proposals.js" defer></script>
+<script src="/js/browse-preview-projects.js" defer></script>
+<link rel="stylesheet" href="/css/preview-proposals.css">
     <link rel="stylesheet" href="/css/style.css">
 </head>
 
@@ -25,6 +36,109 @@
                 + Post New Project
             </a>
         </div>
+
+        <p class="dashboard-notice">
+            Development preview — example projects only.
+            Form submissions are not saved.
+        </p>
+
+
+        <!-- Newly Published Preview Projects -->
+
+        <section id="newlyPublishedProjects"
+                class="nh-published-projects"
+                aria-labelledby="publishedProjectsHeading"
+                hidden>
+
+            <div class="nh-published-heading">
+
+                <div>
+
+                    <p class="nh-published-tag">
+                        NEW OPPORTUNITIES
+                    </p>
+
+                    <h2 id="publishedProjectsHeading">
+                        Newly Published Projects
+                    </h2>
+
+                    <p class="nh-published-description">
+                        Discover recently posted AI projects.
+                    </p>
+
+                </div>
+
+                <span id="publishedProjectsCount"
+                    class="nh-published-count">
+                </span>
+
+            </div>
+
+            <div id="publishedProjectsGrid"
+                class="nh-published-grid">
+            </div>
+
+        </section>
+
+        <!-- Available Projects -->
+
+        <div class="project-list">
+
+            <% projects.forEach(project => { %>
+
+                <article class="project-card">
+
+                    <div class="project-card-top">
+
+                        <span class="project-category">
+                            <%= project.category %>
+                        </span>
+
+                        <span class="status open">
+                            Open
+                        </span>
+
+                    </div>
+
+                    <h2>
+                        <a href="/projects/<%= project.id %>"
+                        class="nh-project-details-link">
+
+                            <%= project.title %>
+
+                        </a>
+                    </h2>
+
+                    <p><%= project.description %></p>
+
+                    <div class="project-skills">
+                        <strong>Required Skills:</strong>
+                        <%= project.skills %>
+                    </div>
+
+                    <div class="project-card-bottom">
+
+                        <div>
+                            <span>Budget</span>
+                            <h3>$<%= project.budget %></h3>
+                        </div>
+
+                        <div>
+                            <span>Duration</span>
+                            <h3><%= project.duration %> days</h3>
+                        </div>
+
+                        <a href="#submit-proposal"
+                           class="primary-btn apply-btn"
+                           data-project-id="<%= project.id %>">
+                            Submit Proposal
+                        </a>
+
+                    </div>
+
+                </article>
+
+            <% }); %>
 
         <!-- Available Projects (Loaded from SQL Server) -->
         <div class="project-list" id="projectList">
@@ -112,6 +226,30 @@
 
             <form id="proposalForm" class="auth-form">
                 <div class="form-group">
+
+                    <label for="selectedProject">
+                        Select Project
+                    </label>
+
+                    <select id="selectedProject"
+                            name="projectId"
+                            required>
+
+                        <option value="" disabled selected>
+                            Choose a project
+                        </option>
+
+                        <% projects.forEach(project => { %>
+
+                            <option value="<%= project.id %>"
+                                <%= String(project.id) === selectedProjectId ? 'selected' : '' %>>
+
+                                <%= project.title %>
+
+                            </option>
+
+                        <% }); %>
+
                     <label for="selectedProject">Select Project</label>
                     <select id="selectedProject" name="projectId" required>
                         <option value="" disabled selected>Loading projects...</option>
@@ -152,6 +290,62 @@
                     </div>
                 </div>
 
+
+                <!-- Optional Google Drive Proposal Attachment -->
+
+                <div class="form-group nh-drive-group">
+
+                    <label for="proposalDriveLink"
+                        class="nh-drive-label">
+
+                        <svg class="nh-drive-icon"
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 87.3 78"
+                            aria-hidden="true">
+
+                            <path d="M30 0H57.3L87.3 52H60Z"
+                                fill="#4285f4"/>
+
+                            <path d="M30 0L0 52L13.7 78L43.7 26Z"
+                                fill="#34a853"/>
+
+                            <path d="M0 52H87.3L73.6 78H13.7Z"
+                                fill="#fbbc04"/>
+
+                        </svg>
+
+                        <span>Google Drive Link</span>
+
+                        <span class="nh-drive-optional">
+                            (Optional)
+                        </span>
+
+                    </label>
+
+                    <input type="url"
+                        id="proposalDriveLink"
+                        name="proposalDriveLink"
+                        placeholder="Paste your Google Drive PDF link here"
+                        pattern="https://drive\.google\.com/.+"
+                        title="Enter a valid HTTPS Google Drive link"
+                        aria-describedby="proposalDriveHelp">
+
+                    <small id="proposalDriveHelp"
+                        class="nh-drive-help">
+
+                        Attach a detailed proposal PDF using a Google
+                        Drive link. Make sure the client has permission
+                        to view the document.
+
+                    </small>
+
+                </div>
+
+
+                <button type="submit"
+                        class="auth-btn"
+                        disabled>
+                    Preview Proposal Submission
                 <button type="submit" id="submitProposalBtn" class="auth-btn">
                     Submit Proposal
                 </button>

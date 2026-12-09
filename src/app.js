@@ -2,6 +2,7 @@ require('dotenv').config();
 
 const express = require('express');
 const path = require('path');
+const projects = require('./models/previewProjects');
 
 const app = express();
 
@@ -95,6 +96,35 @@ app.get('/freelancer/dashboard',
     }
 );
 
+    /* Client Profile Preview */
+
+    app.get('/client/profile', (req, res) => {
+
+        res.render('profile/index', {
+            profileRole: 'client'
+        });
+
+    });
+
+    /* Post New Project Preview */
+
+    app.get('/client/projects/new', (req, res) => {
+
+        res.render('client/post-project');
+
+    });
+
+    /* Freelancer Profile Preview */
+
+    app.get('/freelancer/profile', (req, res) => {
+
+        res.render('profile/index', {
+            profileRole: 'freelancer'
+        });
+
+    });
+
+    // Administrator Dashboard
 // Administrator Dashboard
 
 app.get('/admin/dashboard',
@@ -125,7 +155,31 @@ if (
       // Project 
 
     app.get('/projects', (req, res) => {
-        res.render('projects/index');
+
+        res.render('projects/index', {
+            projects: projects,
+            selectedProjectId: String(req.query.project || '')
+        });
+
+    });
+
+
+    /* Individual Project Details Route */
+
+    app.get('/projects/:id', (req, res) => {
+
+        const project = projects.find(
+            item => String(item.id) === req.params.id
+        );
+
+        if (!project) {
+            return res.status(404).send('Project not found.');
+        }
+
+        res.render('projects/details', {
+            project: project
+        });
+
     });
 
         // Assignments, Payments and Reviews

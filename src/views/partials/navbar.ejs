@@ -31,6 +31,14 @@
         </div>
 
         <!-- Account Buttons -->
+
+        <div class="site-nav-right">
+
+            <%- include('./theme-toggle') %>
+
+            <a href="/login" class="site-login">Log in</a>
+
+            <a href="/register" class="site-signup">Sign up</a>
         <div class="site-nav-right" id="navAuthArea">
 
             <% if (typeof user !== 'undefined' && user) { %>

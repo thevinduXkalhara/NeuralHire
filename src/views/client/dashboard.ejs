@@ -5,6 +5,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Client Dashboard | NeuralHire</title>
+
+    <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+<script src="/js/theme.js"></script>
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/theme.css">
+
+<link rel="stylesheet" href="/css/profile.css">
+
+<script src="/js/profile.js" defer></script>
+<script src="/js/preview-assignments.js" defer></script>
+<script src="/js/client-projects.js" defer></script>
+<script src="/js/preview-proposals.js" defer></script>
+<link rel="stylesheet" href="/css/preview-proposals.css">
     <link rel="stylesheet" href="/css/style.css">
 </head>
 
@@ -26,6 +39,11 @@
         </a>
 
         <div class="dashboard-user">
+            <%- include('../partials/theme-toggle') %>
+            <span class="dashboard-role">Client Portal</span>
+            <%- include('../partials/profile-menu', {
+                profileRole: 'client'
+            }) %>
             <span id="clientPortalLabel">
                 Welcome <%= typeof user !== 'undefined' && user ? user.FullName : 'Guest' %>!
             </span>
@@ -47,6 +65,31 @@
         <aside class="dashboard-sidebar">
             <p class="sidebar-heading">WORKSPACE</p>
             <nav class="sidebar-menu">
+
+                <a href="#dashboard" class="active">
+                    <%- include('../partials/icon', { name: 'layout-dashboard' }) %> Dashboard
+                </a>
+
+                <a href="#projects">
+                    <%- include('../partials/icon', { name: 'folder-open' }) %> My Projects
+                </a>
+
+                <a href="#proposals">
+                    <%- include('../partials/icon', { name: 'file-text' }) %> Proposals
+                </a>
+
+                <a href="/management?role=client#assignments">
+                    <%- include('../partials/icon', { name: 'clipboard-list' }) %> Assignments
+                </a>
+
+                <a href="/management?role=client#record-payment">
+                    <%- include('../partials/icon', { name: 'credit-card' }) %> Payments
+                </a>
+
+                <a href="/management?role=client#reviewForm">
+                    <%- include('../partials/icon', { name: 'star' }) %> Reviews
+                </a>
+
                 <a href="#dashboard" class="active">📊 Dashboard</a>
                 <a href="#projects">📁 My Projects</a>
                 <a href="#proposals">📄 Proposals</a>
@@ -57,6 +100,21 @@
 
             <p class="sidebar-heading">ACCOUNT</p>
             <nav class="sidebar-menu">
+
+                <a href="/">
+                    <%- include('../partials/icon', { name: 'house' }) %> Back to Home
+                </a>
+
+                <a href="/management?role=client" class="sidebar-link">
+
+                    <%- include('../partials/icon', {
+                        name: 'clipboard-list'
+                    }) %>
+
+                    Project Management
+
+                </a>                
+
                 <a href="/">🏠 Back to Home</a>
                 <a href="#" id="logoutLink">🚪 Log out</a>
             </nav>
@@ -76,6 +134,10 @@
                     </p>
                 </div>
 
+                <a href="/client/projects/new" class="primary-btn">
+                    + Post New Project
+                </a>
+
                 <a href="/projects#post-project" class="primary-btn">
                     + Post New Project
                 </a>
@@ -84,26 +146,38 @@
             <!-- Statistics Cards -->
             <div class="dashboard-stats">
                 <div class="stat-card">
-                    <div class="stat-icon purple">📁</div>
+                    <div class="stat-icon purple">
+                        <%- include('../partials/icon', { name: 'folder-open' }) %>
+                    </div>
                     <p>Total Projects</p>
+                    <h2 data-nh-total-projects>5</h2>
                     <h2 id="statTotalProjects">0</h2>
                 </div>
 
                 <div class="stat-card">
-                    <div class="stat-icon blue">🚀</div>
+                    <div class="stat-icon blue">
+                        <%- include('../partials/icon', { name: 'rocket' }) %>
+                    </div>
                     <p>Active Projects</p>
+                    <h2 data-nh-active-projects>2</h2>
                     <h2 id="statActiveProjects">0</h2>
                 </div>
 
                 <div class="stat-card">
-                    <div class="stat-icon orange">📄</div>
+                    <div class="stat-icon orange">
+                        <%- include('../partials/icon', { name: 'file-text' }) %>
+                    </div>
                     <p>Pending Proposals</p>
+                    <h2 data-nh-pending-proposals>8</h2>
                     <h2 id="statPendingProposals">0</h2>
                 </div>
 
                 <div class="stat-card">
-                    <div class="stat-icon green">✅</div>
+                    <div class="stat-icon green">
+                        <%- include('../partials/icon', { name: 'circle-check' }) %>
+                    </div>
                     <p>Completed Projects</p>
+                    <h2 data-nh-completed-projects>3</h2>
                     <h2 id="statCompletedProjects">0</h2>
                 </div>
             </div>
@@ -115,6 +189,10 @@
                 </div>
 
                 <div class="table-container">
+
+                    <table class="dashboard-table"
+                    data-nh-client-projects>
+
                     <table class="dashboard-table">
                         <thead>
                             <tr>
@@ -137,6 +215,38 @@
             <div class="dashboard-bottom-grid">
 
                 <section class="dashboard-panel" id="proposals">
+
+                    <h2>Recent Proposals</h2>
+
+
+                    <!-- Newly Received Preview Proposals -->
+
+                    <div class="nh-client-preview-proposals">
+
+                        <h2>Newly Received Proposals</h2>
+
+                        <p class="nh-proposal-meta">
+                            Review proposals submitted for your
+                            newly published projects.
+                        </p>
+
+                        <div id="clientProposalMessage"
+                            class="nh-proposal-message"
+                            role="status"
+                            aria-live="polite"
+                            hidden>
+                        </div>
+
+                        <div id="clientPreviewProposals"
+                            class="nh-client-proposal-list">
+                        </div>
+
+                    </div>
+                    
+
+                    <div class="activity-item">
+                        <h3>AI Customer Support Chatbot</h3>
+                        <p>New freelancer proposal received.</p>
                     <h2>Incoming Proposals</h2>
                     <div id="incomingProposalsList">
                         <div class="activity-item">

@@ -1,0 +1,2082 @@
+
+/* ========================================
+   NEURALHIRE - THEME SWITCH
+======================================== */
+
+.nh-theme-toggle {
+
+    position: relative;
+    isolation: isolate;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+
+    box-sizing: border-box;
+
+    width: 76px;
+    height: 38px;
+
+    flex-shrink: 0;
+
+    padding: 0 10px;
+    margin: 0 8px 0 0;
+
+    background: linear-gradient(
+        155deg,
+        #333333,
+        #101010 50%,
+        #252525
+    );
+
+    border: 1px solid rgba(255, 255, 255, 0.30);
+    border-radius: 999px;
+
+    box-shadow:
+        inset 0 2px 3px rgba(255, 255, 255, 0.20),
+        inset 0 -2px 3px rgba(255, 255, 255, 0.10),
+        0 5px 15px rgba(0, 0, 0, 0.30);
+
+    cursor: pointer;
+
+    transition:
+        background 0.4s ease,
+        border-color 0.4s ease,
+        box-shadow 0.4s ease;
+
+}
+
+
+/* Sliding Liquid Glass Thumb */
+
+.nh-theme-thumb {
+
+    position: absolute;
+
+    top: 3px;
+    left: 3px;
+
+    width: 30px;
+    height: 30px;
+
+    z-index: 0;
+
+    border-radius: 50%;
+
+    background: linear-gradient(
+        145deg,
+        #ffffff,
+        #e5e5e5,
+        #f5f5f5
+    );
+
+    border: 1px solid #ffffff;
+
+    box-shadow:
+        inset 0 2px 4px #ffffff,
+        inset 0 -2px 4px rgba(255, 255, 255, 0.8),
+        0 3px 8px rgba(0, 0, 0, 0.35);
+
+    transition:
+        transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+
+}
+
+
+/* Theme Icons */
+
+.nh-theme-toggle svg {
+
+    position: relative;
+
+    z-index: 1;
+
+    width: 16px;
+    height: 16px;
+
+    flex-shrink: 0;
+
+    pointer-events: none;
+
+    transition: color 0.35s ease;
+
+}
+
+
+.nh-theme-moon {
+    color: #171717;
+}
+
+.nh-theme-sun {
+    color: #a1a1a1;
+}
+
+
+/* Switch Hover */
+
+.nh-theme-toggle:hover {
+
+    border-color: rgba(255, 255, 255, 0.65);
+
+    box-shadow:
+        inset 0 2px 4px rgba(255, 255, 255, 0.25),
+        0 0 18px rgba(255, 255, 255, 0.12);
+
+}
+
+
+.nh-theme-toggle:focus-visible {
+
+    outline: 2px solid #93c5fd;
+    outline-offset: 4px;
+
+}
+
+
+/* ========================================
+   SWITCH - LIGHT MODE APPEARANCE
+======================================== */
+
+html[data-theme="light"] .nh-theme-toggle {
+
+    background: linear-gradient(
+        145deg,
+        #d4d4d4,
+        #f5f5f5
+    );
+
+    border-color: #c4c4c4;
+
+    box-shadow:
+        inset 0 2px 4px rgba(0, 0, 0, 0.10),
+        0 4px 12px rgba(0, 0, 0, 0.08);
+
+}
+
+
+html[data-theme="light"] .nh-theme-thumb {
+
+    transform: translateX(38px);
+
+}
+
+
+html[data-theme="light"] .nh-theme-moon {
+    color: #737373;
+}
+
+html[data-theme="light"] .nh-theme-sun {
+    color: #171717;
+}
+
+
+/* ========================================
+   LIGHT MODE COLOUR PALETTE
+======================================== */
+
+html[data-theme="light"] {
+
+    color-scheme: light;
+
+    --nh-light-bg: #f7f7f8;
+    --nh-light-surface: #ffffff;
+    --nh-light-secondary: #eeeeef;
+    --nh-light-text: #171717;
+    --nh-light-muted: #52525b;
+    --nh-light-border: #d9d9df;
+    --nh-light-blue: #2563eb;
+
+}
+
+
+html[data-theme="light"] body {
+
+    background: var(--nh-light-bg) !important;
+    color: var(--nh-light-text);
+
+}
+
+
+/* ========================================
+   LIGHT MODE - NAVIGATION
+======================================== */
+
+html[data-theme="light"] .site-navbar,
+html[data-theme="light"] .dashboard-header {
+
+    background: rgba(247, 247, 248, 0.95) !important;
+
+    border-color: var(--nh-light-border);
+
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.035);
+
+}
+
+
+html[data-theme="light"] .site-logo,
+html[data-theme="light"] .dashboard-brand {
+
+    color: #171717 !important;
+    text-shadow: none;
+
+}
+
+
+html[data-theme="light"] .site-logo:hover,
+html[data-theme="light"] .dashboard-brand:hover {
+
+    color: #2563eb !important;
+
+    text-shadow:
+        0 0 15px rgba(37, 99, 235, 0.25);
+
+}
+
+
+html[data-theme="light"] .site-nav-links a {
+
+    color: #52525b;
+
+}
+
+
+html[data-theme="light"] .site-nav-links a:hover {
+
+    color: #171717;
+
+}
+
+
+/* ========================================
+   LIGHT MODE - PAGE BACKGROUNDS
+======================================== */
+
+html[data-theme="light"] body :is(
+
+    .nh-hero,
+    .nh-services,
+    .nh-how-it-works,
+    .auth-section,
+    .dashboard-layout,
+    .dashboard-main,
+    .projects-page,
+    .nh-detail-shell,
+    .nh-services-shell,
+    .nh-services-offer,
+    .services-section,
+    .how-it-works
+
+) {
+
+    background: var(--nh-light-bg) !important;
+    border-color: var(--nh-light-border);
+
+}
+
+
+/* Services and About Us Hero */
+
+html[data-theme="light"]
+.nh-services-page .nh-services-shell .hero,
+
+html[data-theme="light"]
+.nh-services-page .nh-services-shell > section,
+
+html[data-theme="light"]
+.nh-about-page .nh-services-shell .hero {
+
+    background: var(--nh-light-bg) !important;
+
+}
+
+
+/* ========================================
+   LIGHT MODE - TYPOGRAPHY
+======================================== */
+
+html[data-theme="light"] body :is(
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    label,
+    .dashboard-user,
+    .nh-detail-price,
+    .nh-detail-info strong
+
+) {
+
+    color: var(--nh-light-text) !important;
+
+}
+
+
+html[data-theme="light"] body :is(
+
+    p,
+    .nh-section-tag,
+    .nh-section-description,
+    .nh-services-tag,
+    .nh-services-description,
+    .section-tag,
+    .section-label,
+    .hero-tag,
+    .sidebar-heading,
+    .dashboard-role,
+    .progress-label,
+    .nh-detail-muted,
+    .nh-detail-summary-label,
+    .nh-detail-info span,
+    .nh-detail-apply-note,
+    .dashboard-copyright
+
+) {
+
+    color: var(--nh-light-muted) !important;
+
+}
+
+
+/* ========================================
+   LIGHT GLASS CARDS AND PANELS
+======================================== */
+
+html[data-theme="light"] body :is(
+
+    .nh-service-card,
+    .nh-step-card,
+    .nh-service-tile,
+    .service-card,
+    .step-card,
+    .project-card,
+    .assignment-card,
+    .stat-card,
+    .dashboard-panel,
+    .project-form-panel,
+    .auth-card,
+    .nh-detail-panel,
+    .nh-detail-summary,
+    .report-card,
+    .chart-card,
+    .analytics-card
+
+) {
+
+    background: linear-gradient(
+        145deg,
+        #ffffff 0%,
+        #f3f4f6 55%,
+        #ffffff 100%
+    ) !important;
+
+    color: var(--nh-light-text);
+
+    border-color: var(--nh-light-border);
+
+    box-shadow:
+        inset 0 1px 2px rgba(255, 255, 255, 0.95),
+        0 8px 25px rgba(15, 23, 42, 0.07);
+
+}
+
+
+/* ========================================
+   LIGHT MODE - CARD HOVER EFFECTS
+======================================== */
+
+html[data-theme="light"] body :is(
+
+    .nh-service-card,
+    .nh-step-card,
+    .nh-service-tile,
+    .project-card,
+    .assignment-card,
+    .stat-card
+
+):hover {
+
+    --nh-hover-rgb: var(
+        --project-rgb,
+        var(
+            --service-rgb,
+            var(
+                --assignment-rgb,
+                var(
+                    --stat-rgb,
+                    var(--card-rgb, 96, 165, 250)
+                )
+            )
+        )
+    );
+
+    background: linear-gradient(
+        145deg,
+        rgba(var(--nh-hover-rgb), 0.12),
+        #ffffff 55%,
+        rgba(var(--nh-hover-rgb), 0.08)
+    ) !important;
+
+    border-color: rgba(var(--nh-hover-rgb), 0.55);
+
+    box-shadow:
+        inset 0 1px 2px #ffffff,
+        0 10px 30px rgba(var(--nh-hover-rgb), 0.12);
+
+}
+
+
+/* ========================================
+   LIGHT MODE - PRIMARY BUTTONS
+======================================== */
+
+html[data-theme="light"] body :is(
+
+    .site-signup,
+    .nh-primary-btn,
+    .primary-btn,
+    .apply-btn,
+    .auth-btn,
+    button[type="submit"]
+
+) {
+
+    background: linear-gradient(
+        155deg,
+        #383838,
+        #171717 45%,
+        #303030
+    ) !important;
+
+    color: #ffffff !important;
+
+    border: 1px solid #454545;
+
+    box-shadow:
+        inset 0 2px 3px rgba(255, 255, 255, 0.20),
+        inset 0 -2px 3px rgba(255, 255, 255, 0.08),
+        0 5px 15px rgba(0, 0, 0, 0.15);
+
+}
+
+
+html[data-theme="light"] body :is(
+
+    .site-signup,
+    .nh-primary-btn,
+    .primary-btn,
+    .apply-btn,
+    .auth-btn,
+    button[type="submit"]
+
+):not(:disabled):not([aria-disabled="true"]):hover {
+
+    background: linear-gradient(
+        145deg,
+        #454545,
+        #202020
+    ) !important;
+
+    color: #ffffff !important;
+
+    box-shadow:
+        inset 0 2px 3px rgba(255, 255, 255, 0.22),
+        0 6px 18px rgba(0, 0, 0, 0.18);
+
+}
+
+
+/* ========================================
+   LIGHT MODE - SECONDARY BUTTONS
+======================================== */
+
+html[data-theme="light"] body :is(
+
+    .site-login,
+    .nh-secondary-btn,
+    .secondary-btn
+
+) {
+
+    background: linear-gradient(
+        145deg,
+        #ffffff,
+        #e4e4e7
+    ) !important;
+
+    color: #171717 !important;
+
+    border: 1px solid #cccccc;
+
+    box-shadow:
+        inset 0 2px 4px #ffffff,
+        0 4px 14px rgba(0, 0, 0, 0.08);
+
+}
+
+
+/* ========================================
+   LIGHT MODE - INPUT FIELDS
+======================================== */
+
+
+html[data-theme="light"] body :is(
+    input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="range"]):not([type="submit"]):not([type="button"]):not([type="reset"]),
+    select,
+    textarea
+) {
+
+    background: #ffffff !important;
+    color: #171717 !important;
+
+    border: 1px solid #d4d4d8 !important;
+
+    color-scheme: light !important;
+
+    box-shadow: none !important;
+
+}
+
+html[data-theme="light"] body :is(
+
+    input,
+    textarea
+
+)::placeholder {
+
+    color: #71717a;
+
+}
+
+
+html[data-theme="light"] body :is(
+
+    input,
+    select,
+    textarea
+
+):focus-visible {
+
+    border-color: #60a5fa;
+
+    outline: 2px solid #60a5fa;
+    outline-offset: 1px;
+
+    box-shadow:
+        0 0 12px rgba(37, 99, 235, 0.10);
+
+}
+
+
+html[data-theme="light"] select option {
+
+    background: #ffffff !important;
+    color: #171717 !important;
+
+}
+
+
+/* ========================================
+   LIGHT MODE - DASHBOARD SIDEBAR
+======================================== */
+
+html[data-theme="light"] .dashboard-sidebar {
+
+    background: #ffffff !important;
+
+    border-color: var(--nh-light-border);
+
+}
+
+
+html[data-theme="light"]
+.dashboard-sidebar a {
+
+    background: transparent !important;
+
+    color: #52525b !important;
+
+    border-color: transparent;
+
+    box-shadow: none;
+
+}
+
+
+html[data-theme="light"]
+.dashboard-sidebar a:hover {
+
+    background: #eeeeef !important;
+
+    color: #171717 !important;
+
+    border-color: #d9d9df;
+
+}
+
+
+html[data-theme="light"]
+.dashboard-sidebar a.active,
+
+html[data-theme="light"]
+.dashboard-sidebar .active > a,
+
+html[data-theme="light"]
+.dashboard-sidebar a[aria-current="page"] {
+
+    background: #e4e4e7 !important;
+
+    color: #171717 !important;
+
+    border-color: #d4d4d8;
+
+}
+
+
+html[data-theme="light"] .user-avatar {
+
+    background: #e4e4e7;
+
+    color: #171717;
+
+    border-color: #cccccc;
+
+    box-shadow: none;
+
+}
+
+
+/* ========================================
+   LIGHT MODE - TABLES
+======================================== */
+
+html[data-theme="light"] .dashboard-table thead,
+
+html[data-theme="light"] .dashboard-table th {
+
+    background: #eeeeef !important;
+    color: #52525b;
+
+    border-color: #d4d4d8;
+
+}
+
+
+html[data-theme="light"] .dashboard-table td {
+
+    color: #27272a;
+
+    border-color: #e4e4e7;
+
+}
+
+
+html[data-theme="light"]
+.dashboard-table tbody tr:hover {
+
+    background: #f3f4f6;
+
+}
+
+
+/* ========================================
+   LIGHT MODE - NOTICES AND SKILLS
+======================================== */
+
+html[data-theme="light"] body :is(
+
+    .dashboard-notice,
+    .projects-notice,
+    .preview-notice,
+    .nh-detail-notice,
+    .project-skills
+
+) {
+
+    background: #eff6ff !important;
+
+    border-color: #bfdbfe;
+
+    color: #1e40af !important;
+
+}
+
+
+html[data-theme="light"] .nh-detail-skill {
+
+    background: #eeeeef;
+
+    border-color: #d4d4d8;
+
+    color: #27272a;
+
+}
+
+
+html[data-theme="light"] .nh-detail-list li {
+
+    color: #3f3f46;
+
+}
+
+
+html[data-theme="light"] .nh-detail-list li::before {
+
+    background: #dbeafe;
+
+    color: #1d4ed8;
+
+}
+
+
+/* Project Category Labels */
+
+html[data-theme="light"] body :is(
+
+    .project-category,
+    .nh-detail-category
+
+) {
+
+    background: #dbeafe;
+
+    color: #1d4ed8;
+
+    border-color: #bfdbfe;
+
+}
+
+
+/* Completed and Open Status */
+
+html[data-theme="light"] .nh-detail-status,
+
+html[data-theme="light"] .status.completed,
+
+html[data-theme="light"] .status.paid {
+
+    background: #dcfce7;
+
+    color: #166534;
+
+    border-color: #bbf7d0;
+
+}
+
+
+html[data-theme="light"] .nh-detail-info .nh-detail-open {
+
+    color: #15803d !important;
+
+}
+
+
+/* ========================================
+   LIGHT MODE - PROGRESS BARS
+======================================== */
+
+html[data-theme="light"]
+.nh-management-page progress[id^="progressBar-"],
+
+html[data-theme="light"]
+.nh-management-page progress::-webkit-progress-bar {
+
+    background: #d4d4d8;
+
+}
+
+
+html[data-theme="light"]
+.nh-management-page [id^="progressValue-"] {
+
+    color: #2563eb !important;
+
+}
+
+
+html[data-theme="light"]
+.nh-management-page .assignment-card:has(
+    progress[value="100"]
+) [id^="progressValue-"] {
+
+    color: #15803d !important;
+
+}
+
+
+/* ========================================
+   LIGHT MODE - FOOTER
+======================================== */
+
+html[data-theme="light"] .nh-footer {
+
+    background: #eeeeef !important;
+
+    border-color: #d4d4d8;
+
+}
+
+
+html[data-theme="light"] .nh-footer a:not(.site-logo) {
+
+    color: #52525b;
+
+}
+
+
+html[data-theme="light"] .nh-footer a:hover {
+
+    color: #171717;
+
+}
+
+
+html[data-theme="light"] .nh-footer-bottom {
+
+    border-color: #d4d4d8;
+
+}
+
+
+/* ========================================
+   LIGHT MODE - FOOTER BLACK GLOW EFFECT
+======================================== */
+
+/* Normal outlined appearance */
+
+html[data-theme="light"] .nh-footer-wordmark span {
+
+    position: relative;
+    isolation: isolate;
+
+    color: #eeeeef;
+
+    -webkit-text-fill-color: #eeeeef;
+
+    -webkit-text-stroke-color: #737373;
+
+    text-shadow: none;
+
+    transition:
+        color 0.65s ease,
+        -webkit-text-fill-color 0.65s ease,
+        -webkit-text-stroke-color 0.65s ease,
+        text-shadow 0.65s ease;
+
+}
+
+
+/* Black frosted inner glow layer */
+
+html[data-theme="light"] .nh-footer-wordmark span::after {
+
+    content: "NeuralHire";
+
+    position: absolute;
+    inset: 0;
+
+    font: inherit;
+    letter-spacing: inherit;
+    white-space: inherit;
+
+    color: #404040;
+
+    -webkit-text-fill-color: #404040;
+
+    -webkit-text-stroke: 12px #000000;
+
+    paint-order: stroke fill;
+
+    filter: blur(10px);
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transition: opacity 0.65s ease;
+
+}
+
+
+/* Strong black outer glow on hover */
+
+html[data-theme="light"] .nh-footer-wordmark span:hover {
+
+    color: #777777;
+
+    -webkit-text-fill-color: #777777;
+
+    -webkit-text-stroke-color: #333333;
+
+    text-shadow:
+        0 0 10px rgba(0, 0, 0, 0.35),
+        0 0 25px rgba(0, 0, 0, 0.25),
+        0 0 50px rgba(0, 0, 0, 0.12),
+        0 0 75px rgba(0, 0, 0, 0.06);
+
+}
+
+
+/* Activate frosted inner glow */
+
+html[data-theme="light"]
+.nh-footer-wordmark span:hover::after {
+
+    opacity: 0.45;
+
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html[data-theme="light"] .nh-footer-wordmark span,
+    html[data-theme="light"] .nh-footer-wordmark span::after {
+
+        transition: none;
+
+    }
+
+}
+
+/* ========================================
+   LIGHT MODE - DIVIDERS AND LINKS
+======================================== */
+
+html[data-theme="light"] .nh-detail-divider {
+
+    background: #d4d4d8;
+
+}
+
+
+html[data-theme="light"] .nh-detail-back {
+
+    color: #52525b;
+
+}
+
+
+html[data-theme="light"] .nh-detail-back:hover,
+
+html[data-theme="light"] .nh-project-details-link:hover {
+
+    color: #2563eb;
+
+    text-shadow: none;
+
+}
+
+
+/* ========================================
+   MOBILE THEME SWITCH
+======================================== */
+
+@media (max-width: 600px) {
+
+    .nh-theme-toggle {
+
+        width: 60px;
+        height: 32px;
+
+        padding: 0 7px;
+        margin-right: 0;
+
+    }
+
+    .nh-theme-thumb {
+
+        width: 24px;
+        height: 24px;
+
+    }
+
+    .nh-theme-toggle svg {
+
+        width: 14px;
+        height: 14px;
+
+    }
+
+    html[data-theme="light"] .nh-theme-thumb {
+
+        transform: translateX(28px);
+
+    }
+
+}
+
+
+/* ========================================
+   REDUCED MOTION ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .nh-theme-toggle,
+    .nh-theme-toggle svg,
+    .nh-theme-thumb {
+
+        transition: none;
+
+    }
+
+}
+
+
+/* ========================================
+   LIGHT MODE - SOLID BLACK PRIMARY BUTTONS
+======================================== */
+
+html[data-theme="light"] body :is(
+    .site-signup,
+    .nh-primary-btn,
+    .primary-btn,
+    .apply-btn,
+    .auth-btn,
+    button[type="submit"]
+) {
+
+    background: #111111 !important;
+    background-image: none !important;
+
+    color: #ffffff !important;
+
+    border: 1px solid #111111 !important;
+    border-radius: 999px;
+
+    box-shadow: none !important;
+    text-shadow: none !important;
+    filter: none !important;
+
+    transition:
+        background-color 0.3s ease,
+        transform 0.3s ease;
+
+}
+
+
+/* ========================================
+   LIGHT MODE - BUTTON HOVER
+======================================== */
+
+html[data-theme="light"] body :is(
+    .site-signup,
+    .nh-primary-btn,
+    .primary-btn,
+    .apply-btn,
+    .auth-btn,
+    button[type="submit"]
+):not(:disabled):not([aria-disabled="true"]):hover {
+
+    background: #292929 !important;
+
+    color: #ffffff !important;
+
+    border-color: #292929 !important;
+
+    box-shadow: none !important;
+    text-shadow: none !important;
+    filter: none !important;
+
+    transform: translateY(-2px);
+
+}
+
+
+/* ========================================
+   LIGHT MODE - BUTTON PRESS
+======================================== */
+
+html[data-theme="light"] body :is(
+    .site-signup,
+    .nh-primary-btn,
+    .primary-btn,
+    .apply-btn,
+    .auth-btn,
+    button[type="submit"]
+):not(:disabled):not([aria-disabled="true"]):active {
+
+    background: #080808 !important;
+
+    box-shadow: none !important;
+
+    transform: scale(0.97);
+
+}
+
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html[data-theme="light"] body :is(
+        .site-signup,
+        .nh-primary-btn,
+        .primary-btn,
+        .apply-btn,
+        .auth-btn,
+        button[type="submit"]
+    ) {
+
+        transition: none !important;
+        transform: none !important;
+
+    }
+
+}
+
+
+/* ========================================
+   LIGHT MODE - GOOGLE DRIVE ATTACHMENT
+======================================== */
+
+html[data-theme="light"] .nh-drive-label {
+
+    color: #171717;
+
+}
+
+html[data-theme="light"] .nh-drive-optional {
+
+    color: #71717a;
+
+}
+
+html[data-theme="light"] .nh-drive-help {
+
+    color: #52525b;
+
+}
+
+html[data-theme="light"] #proposalDriveLink {
+
+    background: #ffffff !important;
+
+    color: #171717 !important;
+
+    border-color: #d4d4d8 !important;
+
+}
+
+html[data-theme="light"] #proposalDriveLink:focus {
+
+    outline-color: #60a5fa;
+
+    border-color: #60a5fa !important;
+
+}
+
+
+/* ========================================
+   LIGHT MODE - HOMEPAGE SERVICE ICONS
+======================================== */
+
+/* Normal service icon colour */
+
+html[data-theme="light"]
+.nh-home .nh-service-card:not(:hover):not(:focus-visible)
+.nh-card-top svg {
+
+    color: #52525b !important;
+
+    stroke: currentColor !important;
+
+    opacity: 1;
+
+    filter: none;
+
+}
+
+/* Normal diagonal arrow colour */
+
+html[data-theme="light"]
+.nh-home .nh-service-card:not(:hover):not(:focus-visible)
+.nh-card-arrow {
+
+    color: #52525b !important;
+
+    opacity: 1;
+
+    text-shadow: none;
+
+}
+
+
+/* ========================================
+   LIGHT MODE - PROJECT TITLE HOVER COLOUR
+======================================== */
+
+html[data-theme="light"]
+.nh-projects-page .project-card:hover
+.nh-project-details-link,
+
+html[data-theme="light"]
+.nh-projects-page .project-card
+.nh-project-details-link:focus-visible {
+
+    color: #1e3a8a !important;
+
+    text-shadow: none !important;
+
+}
+
+/* ========================================
+   LIGHT MODE - AUTHENTICATION LINKS
+======================================== */
+
+html[data-theme="light"]
+.auth-card a:not(.site-logo) {
+
+    color: #1e3a8a !important;
+
+    text-shadow: none !important;
+
+}
+
+html[data-theme="light"]
+.auth-card a:not(.site-logo):hover {
+
+    color: #2563eb !important;
+
+}
+
+
+/* ========================================
+   LIGHT MODE - MANAGER AI SERVICE LABELS
+======================================== */
+
+html[data-theme="light"]
+#services .service-report .report-label span:first-child {
+
+    color: #334155 !important;
+
+}
+
+
+/* ========================================
+   LIGHT MODE - DASHBOARD SVG ICONS
+======================================== */
+
+html[data-theme="light"]
+.dashboard-sidebar a .nh-dashboard-icon {
+
+    color: #475569;
+
+}
+
+
+html[data-theme="light"]
+.dashboard-sidebar a:hover .nh-dashboard-icon,
+
+html[data-theme="light"]
+.dashboard-sidebar a.active .nh-dashboard-icon,
+
+html[data-theme="light"]
+.dashboard-sidebar a[aria-current="page"] .nh-dashboard-icon {
+
+    color: #171717;
+
+}
+
+
+/* Blue statistics icon */
+
+html[data-theme="light"]
+.stat-card:nth-child(1) .nh-dashboard-icon {
+
+    color: #2563eb;
+
+}
+
+
+/* Purple statistics icon */
+
+html[data-theme="light"]
+.stat-card:nth-child(2) .nh-dashboard-icon {
+
+    color: #7c3aed;
+
+}
+
+
+/* Cyan statistics icon */
+
+html[data-theme="light"]
+.stat-card:nth-child(3) .nh-dashboard-icon {
+
+    color: #0e7490;
+
+}
+
+
+/* Emerald statistics icon */
+
+html[data-theme="light"]
+.stat-card:nth-child(4) .nh-dashboard-icon {
+
+    color: #047857;
+
+}
+
+
+/* ========================================
+   LIGHT MODE - PROJECT DELIVERY FORM
+======================================== */
+
+html[data-theme="light"]
+.nh-management-page .nh-delivery-panel {
+
+    background: linear-gradient(
+        145deg,
+        #ffffff,
+        #f3f4f6 55%,
+        #ffffff
+    ) !important;
+
+    border-color: #d4d4d8;
+
+    box-shadow:
+        inset 0 1px 2px #ffffff,
+        0 8px 25px rgba(15, 23, 42, 0.07);
+
+}
+
+html[data-theme="light"] .nh-delivery-icon {
+
+    background: #dbeafe;
+
+    border-color: #bfdbfe;
+
+    color: #1e3a8a;
+
+}
+
+html[data-theme="light"] .nh-delivery-help {
+
+    color: #52525b;
+
+}
+
+html[data-theme="light"] .nh-delivery-notice {
+
+    background: #eff6ff;
+
+    border-color: #bfdbfe;
+
+    color: #1e40af;
+
+}
+
+
+/* Solid Black Submission Button */
+
+html[data-theme="light"]
+.nh-management-page .nh-delivery-btn {
+
+    background: #111111 !important;
+
+    color: #ffffff !important;
+
+    border-color: #111111 !important;
+
+    box-shadow: none !important;
+
+    text-shadow: none !important;
+
+}
+
+html[data-theme="light"]
+.nh-management-page .nh-delivery-btn:hover {
+
+    background: #292929 !important;
+
+}
+
+
+/* Success Message */
+
+html[data-theme="light"]
+.nh-delivery-message.is-success {
+
+    background: #dcfce7;
+
+    border-color: #bbf7d0;
+
+    color: #166534 !important;
+
+}
+
+
+/* Error Message */
+
+html[data-theme="light"]
+.nh-delivery-message.is-error {
+
+    background: #fef2f2;
+
+    border-color: #fecaca;
+
+    color: #b91c1c !important;
+
+}
+
+
+/* ========================================
+   LIGHT MODE - CLIENT PROJECT APPROVAL
+======================================== */
+
+html[data-theme="light"]
+#review-work .nh-approval-details {
+
+    background: #f3f4f6;
+
+    border-color: #d4d4d8;
+
+}
+
+html[data-theme="light"]
+#review-work .nh-approval-row {
+
+    color: #52525b;
+
+}
+
+html[data-theme="light"]
+#review-work .nh-approval-progress {
+
+    color: #047857;
+
+}
+
+html[data-theme="light"]
+#review-work .nh-approval-status[data-state="pending"] {
+
+    color: #92400e;
+
+}
+
+html[data-theme="light"]
+#review-work .nh-approval-status[data-state="approved"] {
+
+    color: #047857;
+
+}
+
+html[data-theme="light"]
+#review-work .nh-approval-status[data-state="revision"] {
+
+    color: #c2410c;
+
+}
+
+html[data-theme="light"]
+#review-work .nh-approval-divider {
+
+    background: #d4d4d8;
+
+}
+
+html[data-theme="light"]
+#review-work .nh-approval-attachment {
+
+    background: #eff6ff;
+
+    border-color: #bfdbfe;
+
+    color: #1e3a8a !important;
+
+    text-shadow: none !important;
+
+}
+
+html[data-theme="light"]
+#review-work .nh-approval-attachment:hover {
+
+    background: #dbeafe;
+
+    color: #1d4ed8 !important;
+
+}
+
+html[data-theme="light"]
+#review-work .nh-revision-btn {
+
+    background: #fffbeb !important;
+
+    color: #92400e !important;
+
+    border-color: #d97706 !important;
+
+    box-shadow: none !important;
+
+}
+
+html[data-theme="light"]
+#review-work .nh-revision-btn:not(:disabled):hover {
+
+    background: #fef3c7 !important;
+
+}
+
+html[data-theme="light"]
+#review-work .nh-approve-btn {
+
+    background: #047857 !important;
+
+    color: #ffffff !important;
+
+    border-color: #047857 !important;
+
+    box-shadow: none !important;
+
+}
+
+html[data-theme="light"]
+#review-work .nh-approve-btn:not(:disabled):hover {
+
+    background: #065f46 !important;
+
+}
+
+
+/* ========================================
+   LIGHT MODE - PROJECT PAYMENT RECORD
+======================================== */
+
+html[data-theme="light"]
+.nh-payment-summary {
+
+    background: #f3f4f6;
+
+    border-color: #d4d4d8;
+
+}
+
+html[data-theme="light"]
+.nh-payment-summary h3 {
+
+    color: #171717;
+
+}
+
+html[data-theme="light"]
+.nh-payment-summary .nh-payment-label {
+
+    color: #52525b;
+
+}
+
+html[data-theme="light"]
+.nh-payment-divider {
+
+    background: #d4d4d8;
+
+}
+
+html[data-theme="light"]
+.nh-payment-row {
+
+    color: #52525b;
+
+}
+
+html[data-theme="light"]
+.nh-payment-completed {
+
+    color: #047857;
+
+}
+
+html[data-theme="light"]
+#currentPaymentStatus[data-state="pending"] {
+
+    color: #92400e;
+
+}
+
+html[data-theme="light"]
+#currentPaymentStatus[data-state="recorded"] {
+
+    color: #1e3a8a;
+
+}
+
+html[data-theme="light"]
+#paymentAmount[readonly] {
+
+    background: #eeeeef !important;
+
+    color: #171717 !important;
+
+}
+
+
+/* ========================================
+   LIGHT MODE - PROJECT LIFECYCLE STATUSES
+======================================== */
+
+html[data-theme="light"]
+.nh-management-page
+[data-nh-state="progress"] {
+
+    background: #dbeafe !important;
+
+    color: #1e40af !important;
+
+}
+
+
+html[data-theme="light"]
+.nh-management-page
+[data-nh-state="ready"] {
+
+    background: #fef3c7 !important;
+
+    color: #92400e !important;
+
+}
+
+
+html[data-theme="light"]
+.nh-management-page
+[data-nh-state="pending"] {
+
+    background: #fef3c7 !important;
+
+    color: #854d0e !important;
+
+}
+
+
+html[data-theme="light"]
+.nh-management-page
+[data-nh-state="revision"] {
+
+    background: #ffedd5 !important;
+
+    color: #9a3412 !important;
+
+}
+
+
+html[data-theme="light"]
+.nh-management-page
+[data-nh-state="approved"] {
+
+    background: #dcfce7 !important;
+
+    color: #166534 !important;
+
+}
+
+
+/* ========================================
+   LIGHT MODE - PAYMENT RECORD STATUS
+======================================== */
+
+html[data-theme="light"]
+.nh-payment-record-status[data-payment-state="recorded"] {
+
+    background: #dbeafe !important;
+
+    color: #1e40af !important;
+
+}
+
+
+/* Light Mode Payment Row Animation */
+
+@keyframes nhPaymentRecordLightFlash {
+
+    0% {
+
+        background-color:
+            rgba(37, 99, 235, 0.13);
+
+    }
+
+    100% {
+
+        background-color: transparent;
+
+    }
+
+}
+
+html[data-theme="light"]
+.nh-payment-row-updated {
+
+    animation: nhPaymentRecordLightFlash
+               1.5s ease-out;
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    html[data-theme="light"]
+    .nh-payment-row-updated {
+
+        animation: none;
+
+    }
+
+}
+
+
+/* ========================================
+   LIGHT MODE - ROLE PREVIEW SWITCH
+======================================== */
+
+html[data-theme="light"]
+.nh-management-page .nh-role-preview {
+    background: linear-gradient(
+        145deg,
+        #ffffff,
+        #f3f4f6 55%,
+        #ffffff
+    );
+
+    border-color: #d4d4d8;
+
+    box-shadow:
+        inset 0 1px 2px #ffffff,
+        0 8px 25px rgba(15, 23, 42, 0.07);
+}
+
+html[data-theme="light"]
+.nh-role-heading h2 {
+    color: #171717;
+}
+
+html[data-theme="light"]
+.nh-role-heading p {
+    color: #52525b;
+}
+
+html[data-theme="light"]
+.nh-role-switch {
+    background: #e4e4e7;
+    border-color: #d4d4d8;
+}
+
+html[data-theme="light"]
+.nh-role-switch .nh-role-option {
+    background: transparent !important;
+    color: #52525b !important;
+
+    border-color: transparent !important;
+
+    box-shadow: none !important;
+    text-shadow: none !important;
+}
+
+html[data-theme="light"]
+.nh-role-switch .nh-role-option:hover {
+    background: #d4d4d8 !important;
+    color: #171717 !important;
+}
+
+html[data-theme="light"]
+.nh-role-switch .nh-role-option[aria-pressed="true"] {
+    background: #111111 !important;
+    color: #ffffff !important;
+
+    border-color: #111111 !important;
+
+    box-shadow: none !important;
+}
+
+html[data-theme="light"]
+.nh-role-information {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+}
+
+html[data-theme="light"]
+.nh-role-information h3 {
+    color: #1e3a8a;
+}
+
+html[data-theme="light"]
+.nh-role-information p {
+    color: #52525b;
+}
+
+
+/* ========================================
+   LIGHT MODE - RECEIVED REVIEWS
+======================================== */
+
+html[data-theme="light"]
+#received-reviews .nh-received-review {
+
+    background: #f8f9fa;
+
+    border-color: #d4d4d8;
+
+}
+
+html[data-theme="light"]
+.nh-received-review-title {
+
+    color: #171717 !important;
+
+}
+
+html[data-theme="light"]
+.nh-received-review-stars {
+
+    color: #a16207 !important;
+
+}
+
+html[data-theme="light"]
+.nh-received-review-comment {
+
+    color: #3f3f46 !important;
+
+}
+
+html[data-theme="light"]
+.nh-received-review-date {
+
+    color: #71717a !important;
+
+}
+
+html[data-theme="light"]
+#reviewMessage.nh-review-message.is-success {
+
+    background: #dcfce7 !important;
+
+    border-color: #bbf7d0 !important;
+
+    color: #166534 !important;
+
+}
+
+html[data-theme="light"]
+#reviewMessage.nh-review-message.is-error {
+
+    background: #fef2f2 !important;
+
+    border-color: #fecaca !important;
+
+    color: #b91c1c !important;
+
+}
+
+
+/* ========================================
+   LIGHT MODE - REVISION FEEDBACK
+======================================== */
+
+html[data-theme="light"]
+.nh-revision-feedback-card {
+
+    background: #fff7ed;
+
+    border-color: #fdba74;
+    border-left-color: #ea580c;
+
+}
+
+
+html[data-theme="light"]
+.nh-revision-feedback-heading {
+
+    color: #9a3412 !important;
+
+}
+
+
+html[data-theme="light"]
+.nh-revision-project-name {
+
+    color: #171717 !important;
+
+}
+
+
+html[data-theme="light"]
+.nh-revision-feedback-label {
+
+    color: #78716c !important;
+
+}
+
+
+html[data-theme="light"]
+.nh-revision-feedback-text {
+
+    color: #3f3f46 !important;
+
+}
+
+
+html[data-theme="light"]
+.nh-revision-instruction {
+
+    border-top-color: #fed7aa;
+
+    color: #9a3412 !important;
+
+}
+
+
+/* Resubmitted Work - Awaiting Approval */
+
+html[data-theme="light"]
+.nh-revision-feedback-card[data-revision-state="pending"] {
+
+    background: #eff6ff;
+
+    border-color: #bfdbfe;
+    border-left-color: #2563eb;
+
+}
+
+
+html[data-theme="light"]
+.nh-revision-feedback-card[data-revision-state="pending"]
+.nh-revision-feedback-heading,
+
+html[data-theme="light"]
+.nh-revision-feedback-card[data-revision-state="pending"]
+.nh-revision-instruction {
+
+    color: #1e40af !important;
+
+}
+
+
+html[data-theme="light"]
+.nh-revision-feedback-card[data-revision-state="pending"]
+.nh-revision-instruction {
+
+    border-top-color: #bfdbfe;
+
+}
+
+/* ========================================
+   LIGHT MODE - DYNAMIC STATISTICS
+======================================== */
+
+html[data-theme="light"]
+.nh-management-page .nh-recorded-payment-total {
+
+    color: #1e40af !important;
+
+}
+
+/* ========================================
+   LIGHT MODE - MANAGEMENT STATISTICS ICONS
+======================================== */
+
+html[data-theme="light"]
+.nh-management-page .stat-icon.blue
+.nh-dashboard-icon {
+
+    color: #2563eb !important;
+
+}
+
+
+html[data-theme="light"]
+.nh-management-page .stat-icon.purple
+.nh-dashboard-icon {
+
+    color: #7c3aed !important;
+
+}
+
+
+html[data-theme="light"]
+.nh-management-page .stat-icon.cyan
+.nh-dashboard-icon {
+
+    color: #0e7490 !important;
+
+}
+
+
+html[data-theme="light"]
+.nh-management-page .stat-icon.green
+.nh-dashboard-icon {
+
+    color: #047857 !important;
+
+}
+
+/* ========================================
+   LIGHT MODE - SERVICES AND ABOUT ICONS
+======================================== */
+
+html[data-theme="light"]
+.nh-content-icon .nh-dashboard-icon {
+
+    color: inherit;
+
+}
+
+html[data-theme="light"]
+.nh-content-icon .nh-dashboard-icon svg {
+
+    stroke: currentColor;
+
+}
+
+
+/* ========================================
+   LIGHT MODE - NEW CLIENT PROJECT RECORDS
+======================================== */
+
+html[data-theme="light"]
+[data-nh-client-projects] .nh-new-project-title {
+
+    color: #1e3a8a !important;
+
+}
+
+
+html[data-theme="light"]
+[data-nh-client-projects] .nh-new-project-status {
+
+    background: #ede9fe !important;
+
+    color: #6d28d9 !important;
+
+}
+
+
+html[data-theme="light"]
+[data-nh-client-projects] .nh-new-project-row:hover {
+
+    background: rgba(37, 99, 235, 0.04);
+
+}
+
+/* Light Mode - Awarded Preview Project */
+
+html[data-theme="light"]
+[data-nh-client-projects]
+.nh-new-project-status[data-project-state="awarded"] {
+
+    background: #dcfce7 !important;
+
+    color: #166534 !important;
+
+}
+
+html[data-theme="light"]
+[data-nh-client-projects]
+.nh-new-project-status[data-project-state="completed"] {
+
+    background: #dcfce7 !important;
+
+    color: #166534 !important;
+
+}

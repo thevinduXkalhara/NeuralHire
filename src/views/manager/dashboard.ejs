@@ -9,7 +9,10 @@
 
     <title>Manager Dashboard | NeuralHire</title>
 
-    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+<script src="/js/theme.js"></script>
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/theme.css">
 </head>
 
 <body class="nh-manager-dashboard">
@@ -38,6 +41,7 @@
         </a>
 
         <div class="dashboard-user">
+            <%- include('../partials/theme-toggle') %>
 
             <span class="dashboard-role">
                 Manager Portal
@@ -60,35 +64,35 @@
             <nav class="sidebar-menu">
 
                 <a href="#dashboard" class="active">
-                    📊 Dashboard
+                    <%- include('../partials/icon', { name: 'layout-dashboard' }) %> Dashboard
                 </a>
 
                 <a href="#projects">
-                    📁 Project Reports
+                    <%- include('../partials/icon', { name: 'folder-open' }) %> Project Reports
                 </a>
 
                 <a href="#freelancers">
-                    👥 Freelancer Reports
+                    <%- include('../partials/icon', { name: 'users' }) %> Freelancer Reports
                 </a>
 
                 <a href="#clients">
-                    💼 Client Reports
+                    <%- include('../partials/icon', { name: 'briefcase-business' }) %> Client Reports
                 </a>
 
                 <a href="#services">
-                    🧠 Service Reports
+                    <%- include('../partials/icon', { name: 'brain-circuit' }) %> Service Reports
                 </a>
 
                 <a href="#payments">
-                    💳 Payment Reports
+                    <%- include('../partials/icon', { name: 'credit-card' }) %> Payment Reports
                 </a>
 
                 <a href="#revenue">
-                    📈 Revenue Trends
+                    <%- include('../partials/icon', { name: 'trending-up' }) %> Revenue Trends
                 </a>
 
                 <a href="#activity">
-                    📋 Platform Activity
+                    <%- include('../partials/icon', { name: 'activity' }) %> Platform Activity
                 </a>
 
             </nav>
@@ -98,7 +102,7 @@
             <nav class="sidebar-menu">
 
                 <a href="/">
-                    🏠 Back to Home
+                    <%- include('../partials/icon', { name: 'house' }) %> Back to Home
                 </a>
 
             </nav>
@@ -139,7 +143,9 @@
 
                 <div class="stat-card">
 
-                    <div class="stat-icon purple">📁</div>
+                    <div class="stat-icon purple">
+                        <%- include('../partials/icon', { name: 'folder-open' }) %>
+                    </div>
 
                     <p>Total Projects</p>
 
@@ -149,7 +155,9 @@
 
                 <div class="stat-card">
 
-                    <div class="stat-icon blue">👥</div>
+                    <div class="stat-icon blue">
+                        <%- include('../partials/icon', { name: 'users' }) %>
+                    </div>
 
                     <p>Total Freelancers</p>
 
@@ -159,7 +167,9 @@
 
                 <div class="stat-card">
 
-                    <div class="stat-icon green">💼</div>
+                    <div class="stat-icon green">
+                        <%- include('../partials/icon', { name: 'briefcase-business' }) %>
+                    </div>
 
                     <p>Total Clients</p>
 
@@ -169,7 +179,9 @@
 
                 <div class="stat-card">
 
-                    <div class="stat-icon orange">💰</div>
+                    <div class="stat-icon orange">
+                        <%- include('../partials/icon', { name: 'wallet' }) %>
+                    </div>
 
                     <p>Total Completed Payments</p>
 
