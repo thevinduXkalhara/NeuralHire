@@ -1,13 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Login | NeuralHire</title>
-
     <link rel="stylesheet" href="/css/style.css">
 </head>
 
@@ -16,42 +13,21 @@
     <%- include('../partials/navbar') %>
 
     <main class="auth-section">
-
         <div class="auth-card">
-
             <div class="auth-heading">
-
-                
                 <a href="/" class="site-logo auth-brand">
-
-                    <svg viewBox="0 0 32 32"
-                        width="28"
-                        height="28"
-                        aria-hidden="true">
-
-                        <path d="M5 5H11L27 21V27H21L5 11Z
-                                M19 5H27V13Z
-                                M5 19L13 27H5Z"
-                            fill="currentColor"/>
-
+                    <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+                        <path d="M5 5H11L27 21V27H21L5 11Z M19 5H27V13Z M5 19L13 27H5Z" fill="currentColor"/>
                     </svg>
-
                     <span>NeuralHire</span>
-
                 </a>
-
-
-                <h1>Welcome back.</h1>
+                <h1>Welcome back by kalhara deyyo IMR DEVELOPMENT TEAM   <kbd></kbd>.</h1>
                 <p>Log in to your NeuralHire account.</p>
-
             </div>
 
-            <form action="/login" method="POST" class="auth-form">
-
+            <form id="loginForm" class="auth-form">
                 <div class="form-group">
-
                     <label for="email">Email Address</label>
-
                     <input
                         type="email"
                         id="email"
@@ -60,13 +36,10 @@
                         autocomplete="email"
                         required
                     >
-
                 </div>
 
                 <div class="form-group">
-
                     <label for="password">Password</label>
-
                     <input
                         type="password"
                         id="password"
@@ -75,38 +48,73 @@
                         autocomplete="current-password"
                         required
                     >
-
                 </div>
 
-                <button type="submit" class="auth-btn" disabled>
+                <button type="submit" id="loginBtn" class="auth-btn">
                     Sign In
                 </button>
 
-                <p class="auth-notice">
-                    Authentication will be available after database integration.
-                </p>
-
+                <p id="loginMessage" class="auth-notice" style="display: none;"></p>
             </form>
 
             <div class="auth-bottom">
-
                 <p>
                     Don't have an account?
                     <a href="/register">Register Now</a>
                 </p>
-
-                <a href="/" class="back-home">
-                    &larr; Back to Home
-                </a>
-
+                <a href="/" class="back-home">&larr; Back to Home</a>
             </div>
-
         </div>
-
     </main>
 
     <%- include('../partials/footer') %>
 
-</body>
+    <script>
+        const loginForm = document.getElementById('loginForm');
+        const loginBtn = document.getElementById('loginBtn');
+        const loginMessage = document.getElementById('loginMessage');
 
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            loginMessage.style.display = 'none';
+            loginBtn.disabled = true;
+            loginBtn.textContent = 'Signing in...';
+
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+
+            try {
+                const res = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const result = await res.json();
+
+                if (!res.ok) {
+                    throw new Error(result.error || 'Login failed.');
+                }
+
+                // Save logged-in user in browser storage
+                localStorage.setItem('neuralhire_user', JSON.stringify(result.data));
+
+                loginMessage.textContent = `Welcome back, ${result.data.FullName}! Redirecting...`;
+                loginMessage.style.display = 'block';
+                loginMessage.style.color = '#4ade80';
+
+                setTimeout(() => {
+                    window.location.href = '/';
+                }, 800);
+            } catch (err) {
+                loginMessage.textContent = err.message;
+                loginMessage.style.display = 'block';
+                loginMessage.style.color = '#f87171';
+                loginBtn.disabled = false;
+                loginBtn.textContent = 'Sign In';
+            }
+        });
+    </script>
+
+</body>
 </html>

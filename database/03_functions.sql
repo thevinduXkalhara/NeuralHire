@@ -39,7 +39,7 @@ AS
 BEGIN
  DECLARE @AmountAgreedX DECIMAL(12,2);
  DECLARE @TotalPaidY DECIMAL(12,2);
- SELECT @AmountAgreedX = @AmountAgreedX
+ SELECT @AmountAgreedX = AmountAgreedX
  FROM dbo.Assignments
  WHERE AssignmentID=@AsignmentID;
  SELECT @TotalPaidY =ISNULL(SUM(Amount),0.00)

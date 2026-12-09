@@ -300,18 +300,3 @@ CREATE TABLE Complaints (
 GO
 
 
--- USE NeuralHire;
--- GO
-
--- SELECT TABLE_NAME
--- FROM INFORMATION_SCHEMA.TABLES
--- WHERE TABLE_TYPE = 'BASE TABLE'
--- ORDER BY TABLE_NAME;
-
-
--- SELECT
---     name AS ForeignKeyName,
---     OBJECT_NAME(parent_object_id) AS ChildTable,
---     OBJECT_NAME(referenced_object_id) AS ParentTable
--- FROM sys.foreign_keys
--- ORDER BY ChildTable;

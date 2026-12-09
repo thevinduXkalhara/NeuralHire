@@ -88,8 +88,30 @@ if (
 
     app.get('/about', (req, res) => {
         res.render('about/index');
-    });    
-
+    });   
 }
+//Updated
+// Incoming JSON body parser (MUST come BEFORE routes)
+app.use(express.json());
+
+// Skills API routes
+const skillsRoutes = require('./modules/skills/skills.routes');
+app.use('/api/skills', skillsRoutes);
+// Services API routes
+const servicesRoutes = require('./modules/services/services.routes.js');
+app.use('/api/services', servicesRoutes);
+// Auth API routes
+const authRoutes = require('./modules/auth/auth.routes');
+app.use('/api/auth', authRoutes);
+// Projects API routes
+const projectsRoutes = require('./modules/projects/projects.routes');
+app.use('/api/projects', projectsRoutes);
+
+
+
 
 module.exports = app;
+
+
+
+
