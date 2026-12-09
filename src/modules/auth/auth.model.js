@@ -5,7 +5,8 @@ async function findUserByEmail(email) {
     const result = await pool.request()
         .input('Email', sql.NVarChar(254), email)
         .query(`
-            SELECT u.UserID, u.FullName, u.Email, u.PasswordHash, u.RoleID, r.RoleName, u.IsActive
+            SELECT 
+                u.UserID, u.FullName, u.Email, u.PasswordHash, u.RoleID, r.RoleName, u.IsActive
             FROM dbo.Users u
             JOIN dbo.[Role] r ON u.RoleID = r.RoleID
             WHERE u.Email = @Email

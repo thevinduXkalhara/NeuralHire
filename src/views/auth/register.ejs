@@ -25,7 +25,7 @@
                 <p>Create your NeuralHire account.</p>
             </div>
 
-            <form id="registerForm" class="auth-form">
+            <form id="registerForm" class="auth-form" method="POST" action="/api/auth/register">
                 <div class="form-group">
                     <label for="fullName">Full Name</label>
                     <input
@@ -52,7 +52,7 @@
 
                 <div class="form-group">
                     <label for="role">Account Type</label>
-                    <select id="role" name="role" required>
+                    <select id="role" name="accountType" required>
                         <option value="" disabled selected>Select your account type</option>
                         <option value="Client">Client - I want to hire AI talent</option>
                         <option value="Freelancer">Freelancer - I want to find projects</option>

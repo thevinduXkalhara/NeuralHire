@@ -45,15 +45,68 @@
 
         <!-- Account Buttons -->
 
+        <!-- Account Buttons -->
+
         <div class="site-nav-right">
 
-            <a href="/login" class="site-login">
-                Log in
-            </a>
+            <% if (typeof user !== 'undefined' && user) { %>
 
-            <a href="/register" class="site-signup">
-                Sign up
-            </a>
+                <%
+                    const dashboards = new Map([
+                        ['client', '/client/dashboard'],
+                        ['freelancer', '/freelancer/dashboard'],
+                        ['admin', '/admin/dashboard'],
+                        ['administrator', '/admin/dashboard'],
+                        ['manager', '/manager/dashboard']
+                    ]);
+
+                    const role = String(user.RoleName || '')
+                        .trim()
+                        .toLowerCase();
+
+                    const dashboard = dashboards.get(role);
+                %>
+                
+                  <!-- User Name -->
+                
+                <span class="nav-user-name">
+                    
+                    <%= user.FullName %>
+                </span>
+              
+                <!-- Dashboard Link -->
+
+                <% if (dashboard) { %>
+
+                    <a href="<%= dashboard %>" class="site-login">
+                        Dashboard
+                    </a>
+
+                <% } %>
+
+                <!-- Logout Button -->
+
+                <form action="/api/auth/logout" method="POST" class="nav-logout-form">
+
+                    <button type="submit" class="site-signup">
+                        Logout
+                    </button>
+
+                </form>
+
+            <% } else { %>
+
+                <!-- Guest Account Buttons -->
+
+                <a href="/login" class="site-login">
+                    Log in
+                </a>
+
+                <a href="/register" class="site-signup">
+                    Sign up
+                </a>
+
+            <% } %>
 
         </div>
 

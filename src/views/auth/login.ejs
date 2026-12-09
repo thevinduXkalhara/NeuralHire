@@ -25,7 +25,7 @@
                 <p>Log in to your NeuralHire account.</p>
             </div>
 
-            <form id="loginForm" class="auth-form">
+            <form id="loginForm" class="auth-form" method="POST" action="/api/auth/login">
                 <div class="form-group">
                     <label for="email">Email Address</label>
                     <input
@@ -70,51 +70,98 @@
     <%- include('../partials/footer') %>
 
     <script>
-        const loginForm = document.getElementById('loginForm');
-        const loginBtn = document.getElementById('loginBtn');
-        const loginMessage = document.getElementById('loginMessage');
+    const loginForm = document.getElementById('loginForm');
+    const loginBtn = document.getElementById('loginBtn');
+    const loginMessage = document.getElementById('loginMessage');
 
-        loginForm.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            loginMessage.style.display = 'none';
-            loginBtn.disabled = true;
-            loginBtn.textContent = 'Signing in...';
+    loginForm.addEventListener('submit', async (e) => {
 
-            const email = document.getElementById('email').value.trim();
-            const password = document.getElementById('password').value;
+        e.preventDefault();
 
-            try {
-                const res = await fetch('/api/auth/login', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ email, password })
-                });
+        loginMessage.style.display = 'none';
+        loginBtn.disabled = true;
+        loginBtn.textContent = 'Signing in...';
 
-                const result = await res.json();
+        const email = document.getElementById('email').value.trim();
+        const password = document.getElementById('password').value;
 
-                if (!res.ok) {
-                    throw new Error(result.error || 'Login failed.');
-                }
+        try {
 
-                // Save logged-in user in browser storage
-                localStorage.setItem('neuralhire_user', JSON.stringify(result.data));
+            // Send credentials to backend
+            const res = await fetch('/api/auth/login', {
 
-                loginMessage.textContent = `Welcome back, ${result.data.FullName}! Redirecting...`;
-                loginMessage.style.display = 'block';
-                loginMessage.style.color = '#4ade80';
+                method: 'POST',
 
-                setTimeout(() => {
-                    window.location.href = '/';
-                }, 800);
-            } catch (err) {
-                loginMessage.textContent = err.message;
-                loginMessage.style.display = 'block';
-                loginMessage.style.color = '#f87171';
-                loginBtn.disabled = false;
-                loginBtn.textContent = 'Sign In';
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+
+                credentials: 'same-origin',
+
+                body: JSON.stringify({
+                    email,
+                    password
+                })
+            });
+
+            const result = await res.json();
+
+            // Check authentication result
+            if (!res.ok) {
+                throw new Error(
+                    result.error || 'Login failed.'
+                );
             }
-        });
-    </script>
+
+            const user = result.data;
+
+            // Remove old browser login information
+            localStorage.removeItem('neuralhire_user');
+
+            // Identify user role
+            const role = user.RoleName.trim().toLowerCase();
+
+            // Dashboard destinations
+            const dashboards = new Map([
+                ['client', '/client/dashboard'],
+                ['freelancer', '/freelancer/dashboard'],
+                ['admin', '/admin/dashboard'],
+                ['administrator', '/admin/dashboard'],
+                ['manager', '/manager/dashboard']
+            ]);
+
+            const destination = dashboards.get(role);
+
+            if (!destination) {
+                throw new Error('Invalid user role.');
+            }
+
+            // Display success message
+            loginMessage.textContent =
+                `Welcome back, ${user.FullName}! Redirecting...`;
+
+            loginMessage.style.display = 'block';
+            loginMessage.style.color = '#4ade80';
+
+            // Redirect to dashboard
+            setTimeout(() => {
+
+                window.location.href = destination;
+
+            }, 800);
+
+        } catch (err) {
+
+            loginMessage.textContent = err.message;
+            loginMessage.style.display = 'block';
+            loginMessage.style.color = '#f87171';
+
+            loginBtn.disabled = false;
+            loginBtn.textContent = 'Sign In';
+        }
+
+    });
+</script>
 
 </body>
 </html>
