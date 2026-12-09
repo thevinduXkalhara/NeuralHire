@@ -322,13 +322,15 @@
                 const res = await fetch('/api/projects', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
+                    credentials: 'same-origin',
                     body: JSON.stringify({
+                        clientId: auth.userId,
+                        userId: auth.userId,
+                        serviceId,
                         title,
                         description,
                         budget,
-                        deadline: deadline.toISOString().split('T')[0],
-                        serviceId,
-                        userId: auth.userId
+                        deadline: deadline.toISOString().split('T')[0]
                     })
                 });
 
@@ -371,8 +373,10 @@
                 const res = await fetch('/api/proposals', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
+                    credentials: 'same-origin',
                     body: JSON.stringify({
                         projectId,
+                        freelancerId: auth.userId,
                         userId: auth.userId,
                         coverLetter,
                         proposedBudget,
