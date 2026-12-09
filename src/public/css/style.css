@@ -9022,7 +9022,6 @@ a:not(.primary-btn):not(.secondary-btn):hover {
 
 /* ========================================
    NEURALHIRE - CLICKABLE PROJECT CARDS
-======================================== */
 
 .nh-projects-page .project-card {
     position: relative;
@@ -9071,7 +9070,6 @@ a:not(.nh-project-details-link) {
 
 /* ========================================
    INDIVIDUAL PROJECT DETAILS PAGE
-======================================== */
 
 .nh-project-detail-page {
     background: #080808;
@@ -9091,7 +9089,6 @@ a:not(.nh-project-details-link) {
 
 /* ========================================
    BACK TO PROJECTS
-======================================== */
 
 .nh-detail-back {
     display: inline-flex;
@@ -9123,7 +9120,6 @@ a:not(.nh-project-details-link) {
 
 /* ========================================
    PROJECT HEADER
-======================================== */
 
 .nh-detail-header {
     margin-bottom: 30px;
@@ -9192,7 +9188,6 @@ a:not(.nh-project-details-link) {
 
 /* ========================================
    DEVELOPMENT NOTICE
-======================================== */
 
 .nh-detail-notice {
     padding: 14px 18px;
@@ -9212,7 +9207,6 @@ a:not(.nh-project-details-link) {
 
 /* ========================================
    TWO COLUMN LAYOUT
-======================================== */
 
 .nh-detail-layout {
     display: grid;
@@ -9237,7 +9231,6 @@ a:not(.nh-project-details-link) {
 
 /* ========================================
    DARK GLASS CONTENT PANELS
-======================================== */
 
 .nh-detail-panel,
 .nh-detail-summary {
@@ -9287,7 +9280,6 @@ a:not(.nh-project-details-link) {
 
 /* ========================================
    REQUIREMENTS AND DELIVERABLES
-======================================== */
 
 .nh-detail-list {
     display: flex;
@@ -9321,6 +9313,41 @@ a:not(.nh-project-details-link) {
 
     width: 18px;
     height: 18px;
+.nav-user-name {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.nav-logout-form {
+    display: inline-flex;
+    margin: 0;
+}
+
+.nav-logout-form button {
+    font-family: inherit;
+    font-size: inherit;
+    cursor: pointer;
+}
+
+/* avatar dashbords */
+.dashboard-user {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.avatar-container {
+    position: relative;
+    display: inline-flex;
+}
+
+.user-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+
+    background: #e8eefb;
+    color: #2855d9;
 
     display: flex;
     align-items: center;
@@ -9339,7 +9366,6 @@ a:not(.nh-project-details-link) {
 
 /* ========================================
    SKILL TAGS
-======================================== */
 
 .nh-detail-skills {
     display: flex;
@@ -9380,7 +9406,6 @@ a:not(.nh-project-details-link) {
 
 /* ========================================
    STICKY PROJECT SUMMARY
-======================================== */
 
 .nh-detail-sidebar {
     position: sticky;
@@ -9457,7 +9482,6 @@ a:not(.nh-project-details-link) {
 
 /* ========================================
    LIQUID GLASS PROPOSAL BUTTON
-======================================== */
 
 .nh-project-detail-page .nh-detail-apply {
     width: 100%;
@@ -9483,7 +9507,6 @@ a:not(.nh-project-details-link) {
 
 /* ========================================
    TABLET RESPONSIVENESS
-======================================== */
 
 @media (max-width: 1000px) {
 
@@ -9506,7 +9529,6 @@ a:not(.nh-project-details-link) {
 
 /* ========================================
    MOBILE RESPONSIVENESS
-======================================== */
 
 @media (max-width: 600px) {
 
@@ -9538,7 +9560,6 @@ a:not(.nh-project-details-link) {
 
 /* ========================================
    ACCESSIBILITY
-======================================== */
 
 .nh-project-detail-page a:focus-visible,
 .nh-projects-page .nh-project-details-link:focus-visible {
@@ -9560,7 +9581,6 @@ a:not(.nh-project-details-link) {
 
 /* ========================================
    NEURALHIRE - PROPOSAL SCROLL ALIGNMENT
-======================================== */
 
 .nh-projects-page #submit-proposal {
 
@@ -9583,7 +9603,6 @@ a:not(.nh-project-details-link) {
 
 /* ========================================
    NEURALHIRE - GOOGLE DRIVE ATTACHMENT
-======================================== */
 
 .nh-drive-group {
 
@@ -9736,7 +9755,6 @@ a:not(.nh-project-details-link) {
 
 /* ========================================
    AUTHENTICATION PAGE - FULL HEIGHT LAYOUT
-======================================== */
 
 .auth-section {
 
@@ -9755,7 +9773,6 @@ a:not(.nh-project-details-link) {
 
 /* ========================================
    NEURALHIRE - DASHBOARD SVG ICONS
-======================================== */
 
 .nh-dashboard-icon {
 
@@ -9790,7 +9807,6 @@ a:not(.nh-project-details-link) {
 
 /* ========================================
    SIDEBAR ICONS
-======================================== */
 
 .dashboard-sidebar a .nh-dashboard-icon {
 
@@ -9805,7 +9821,6 @@ a:not(.nh-project-details-link) {
 
 /* ========================================
    STATISTICS CARD ICONS
-======================================== */
 
 .stat-card .stat-icon .nh-dashboard-icon {
 
@@ -9842,7 +9857,6 @@ a:not(.nh-project-details-link) {
 
 /* ========================================
    NEURALHIRE - PROJECT DELIVERY FORM
-======================================== */
 
 .nh-management-page .nh-delivery-panel {
 
@@ -10205,7 +10219,6 @@ a:not(.nh-project-details-link) {
 
 /* ========================================
    NEURALHIRE - CLIENT PROJECT APPROVAL
-======================================== */
 
 #review-work .nh-approval-details {
 
@@ -10520,7 +10533,6 @@ a:not(.nh-project-details-link) {
 
 /* ========================================
    NEURALHIRE - PROJECT PAYMENT RECORD
-======================================== */
 
 #record-payment [hidden] {
 
@@ -10688,7 +10700,6 @@ a:not(.nh-project-details-link) {
 
 /* ========================================
    NEURALHIRE - PROJECT LIFECYCLE STATUSES
-======================================== */
 
 .nh-management-page
 [id^="assignmentStatus-"][data-nh-state] {
@@ -10794,7 +10805,6 @@ a:not(.nh-project-details-link) {
 
 /* ========================================
    NEURALHIRE - PAYMENT RECORD STATUS
-======================================== */
 
 .nh-payment-record-status {
 
@@ -10870,7 +10880,6 @@ a:not(.nh-project-details-link) {
 
 /* ========================================
    NEURALHIRE - ROLE PREVIEW SWITCH
-======================================== */
 
 .nh-management-page .nh-role-preview {
     box-sizing: border-box;
@@ -11091,7 +11100,6 @@ a:not(.nh-project-details-link) {
 
 /* ========================================
    NEURALHIRE - RECEIVED REVIEW STYLING
-======================================== */
 
 #dynamicReceivedReviews {
 
@@ -11213,7 +11221,6 @@ a:not(.nh-project-details-link) {
 
 /* ========================================
    NEURALHIRE - REVISION FEEDBACK STYLING
-======================================== */
 
 #revisionFeedbackContainer {
 
@@ -11371,7 +11378,6 @@ a:not(.nh-project-details-link) {
 
 /* ========================================
    NEURALHIRE - DYNAMIC STATISTICS
-======================================== */
 
 .nh-management-page .nh-recorded-payment-total {
 
@@ -11389,7 +11395,6 @@ a:not(.nh-project-details-link) {
 
 /* ========================================
    NEURALHIRE - MANAGEMENT STATISTICS ICONS
-======================================== */
 
 .nh-management-page .stat-icon .nh-dashboard-icon {
 
@@ -11454,7 +11459,6 @@ a:not(.nh-project-details-link) {
 
 /* ========================================
    NEURALHIRE - SERVICES AND ABOUT ICONS
-======================================== */
 
 .nh-content-icon .nh-dashboard-icon {
 
@@ -11499,7 +11503,6 @@ a:not(.nh-project-details-link) {
 
 /* ========================================
    NEURALHIRE - NEW CLIENT PROJECT RECORDS
-======================================== */
 
 [data-nh-client-projects] .nh-new-project-title {
 
@@ -11564,3 +11567,53 @@ a:not(.nh-project-details-link) {
     color: #86efac !important;
 
 }
+    font-size: 18px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.user-avatar:hover {
+    transform: scale(1.08);
+}
+
+/* online indicator icon */
+.online-indicator {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+
+    width: 11px;
+    height: 11px;
+
+    background: #22c55e;
+    border: 2px solid white;
+    border-radius: 50%;
+
+    box-shadow: 0 0 0 0 rgba(40, 85, 217, 0.5);
+
+    animation: statusPulse 2s infinite;
+}
+
+@keyframes statusPulse {
+
+    0% {
+        box-shadow: 0 0 0 0 rgba(40, 85, 217, 0.5);
+    }
+
+    70% {
+        box-shadow: 0 0 0 7px rgba(40, 85, 217, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(40, 85, 217, 0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .online-indicator {
+        animation: none;
+    }
+}
+

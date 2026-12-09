@@ -4,4 +4,4 @@ node_modules/
 *.log
 coverage/
 .DS_Store
-Thumbs.db
+Thumbs.dbnode_modules/

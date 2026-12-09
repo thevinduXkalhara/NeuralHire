@@ -1,17 +1,16 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Register | NeuralHire</title>
 
     <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
 <script src="/js/theme.js"></script>
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="/css/theme.css">
+    <link rel="stylesheet" href="/css/style.css">
 </head>
 
 <body>
@@ -19,41 +18,21 @@
     <%- include('../partials/navbar') %>
 
     <main class="auth-section">
-
         <div class="auth-card">
-
             <div class="auth-heading">
-
-                
                 <a href="/" class="site-logo auth-brand">
-
-                    <svg viewBox="0 0 32 32"
-                        width="28"
-                        height="28"
-                        aria-hidden="true">
-
-                        <path d="M5 5H11L27 21V27H21L5 11Z
-                                M19 5H27V13Z
-                                M5 19L13 27H5Z"
-                            fill="currentColor"/>
-
+                    <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+                        <path d="M5 5H11L27 21V27H21L5 11Z M19 5H27V13Z M5 19L13 27H5Z" fill="currentColor"/>
                     </svg>
-
                     <span>NeuralHire</span>
-
                 </a>
-
                 <h1>Start your journey.</h1>
                 <p>Create your NeuralHire account.</p>
-
             </div>
 
-            <form action="/register" method="POST" class="auth-form">
-
+            <form id="registerForm" class="auth-form" method="POST" action="/api/auth/register">
                 <div class="form-group">
-
                     <label for="fullName">Full Name</label>
-
                     <input
                         type="text"
                         id="fullName"
@@ -62,13 +41,10 @@
                         autocomplete="name"
                         required
                     >
-
                 </div>
 
                 <div class="form-group">
-
                     <label for="email">Email Address</label>
-
                     <input
                         type="email"
                         id="email"
@@ -77,35 +53,19 @@
                         autocomplete="email"
                         required
                     >
-
                 </div>
 
                 <div class="form-group">
-
                     <label for="role">Account Type</label>
-
-                    <select id="role" name="role" required>
-
-                        <option value="" disabled selected>
-                            Select your account type
-                        </option>
-
-                        <option value="Client">
-                            Client - I want to hire AI talent
-                        </option>
-
-                        <option value="Freelancer">
-                            Freelancer - I want to find projects
-                        </option>
-
+                    <select id="role" name="accountType" required>
+                        <option value="" disabled selected>Select your account type</option>
+                        <option value="Client">Client - I want to hire AI talent</option>
+                        <option value="Freelancer">Freelancer - I want to find projects</option>
                     </select>
-
                 </div>
 
                 <div class="form-group">
-
                     <label for="password">Password</label>
-
                     <input
                         type="password"
                         id="password"
@@ -115,15 +75,10 @@
                         minlength="8"
                         required
                     >
-
                 </div>
 
                 <div class="form-group">
-
-                    <label for="confirmPassword">
-                        Confirm Password
-                    </label>
-
+                    <label for="confirmPassword">Confirm Password</label>
                     <input
                         type="password"
                         id="confirmPassword"
@@ -133,36 +88,90 @@
                         minlength="8"
                         required
                     >
-
                 </div>
 
-                <button type="submit" class="auth-btn" disabled>
+                <button type="submit" id="registerBtn" class="auth-btn">
                     Create Account
                 </button>
 
-                <p class="auth-notice">
-                    Registration will be available after database integration.
-                </p>
-
+                <p id="registerMessage" class="auth-notice" style="display: none;"></p>
             </form>
 
             <div class="auth-bottom">
-
                 <p>
                     Already have an account?
                     <a href="/login">Login Here</a>
                 </p>
-
-                <a href="/" class="back-home">
-                    &larr; Back to Home
-                </a>
-
+                <a href="/" class="back-home">&larr; Back to Home</a>
             </div>
-
         </div>
-
     </main>
 
 </body>
+    <%- include('../partials/footer') %>
 
+    <script>
+        const registerForm = document.getElementById('registerForm');
+        const registerBtn = document.getElementById('registerBtn');
+        const registerMessage = document.getElementById('registerMessage');
+
+        window.addEventListener('pageshow', () => {
+            registerBtn.disabled = false;
+            registerBtn.textContent = 'Create Account';
+            registerMessage.style.display = 'none';
+            registerMessage.textContent = '';
+        });
+
+        registerForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            registerMessage.style.display = 'none';
+
+            const fullName = document.getElementById('fullName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const accountType = document.getElementById('role').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            if (password !== confirmPassword) {
+                registerMessage.textContent = 'Passwords do not match.';
+                registerMessage.style.display = 'block';
+                registerMessage.style.color = '#f87171';
+                return;
+            }
+
+            registerBtn.disabled = true;
+            registerBtn.textContent = 'Creating Account...';
+
+            try {
+                const res = await fetch('/api/auth/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'same-origin',
+                    body: JSON.stringify({ fullName, email, password, accountType })
+                });
+
+                const result = await res.json();
+
+                if (!res.ok) {
+                    throw new Error(result.error || 'Registration failed.');
+                }
+
+                registerMessage.textContent = 'Account created! Redirecting to login...';
+                registerMessage.style.display = 'block';
+                registerMessage.style.color = '#4ade80';
+
+                setTimeout(() => {
+                    window.location.href = '/login';
+                }, 1000);
+            } catch (err) {
+                registerMessage.textContent = err.message;
+                registerMessage.style.display = 'block';
+                registerMessage.style.color = '#f87171';
+                registerBtn.disabled = false;
+                registerBtn.textContent = 'Create Account';
+            }
+        });
+    </script>
+
+</body>
 </html>
