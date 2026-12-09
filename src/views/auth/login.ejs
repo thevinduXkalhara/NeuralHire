@@ -6,6 +6,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login | NeuralHire</title>
     <link rel="stylesheet" href="/css/style.css">
+    <script>
+        (function () {
+            function clearSession() {
+                ['neuralhire_user', 'user', 'currentUser', 'loggedInUser', 'authUser'].forEach(k => {
+                    localStorage.removeItem(k);
+                });
+            }
+            clearSession();
+            window.addEventListener('pageshow', clearSession);
+        })();
+    </script>
 </head>
 
 <body>
@@ -21,11 +32,11 @@
                     </svg>
                     <span>NeuralHire</span>
                 </a>
-                <h1>Welcome back by kalhara deyyo IMR DEVELOPMENT TEAM   <kbd></kbd>.</h1>
+                <h1>Welcome back by IMR DEVELOPMENT TEAM <kbd></kbd>.</h1>
                 <p>Log in to your NeuralHire account.</p>
             </div>
 
-            <form id="loginForm" class="auth-form" method="POST" action="/api/auth/login">
+            <form id="loginForm" class="auth-form">
                 <div class="form-group">
                     <label for="email">Email Address</label>
                     <input
@@ -67,101 +78,69 @@
         </div>
     </main>
 
-    <%- include('../partials/footer') %>
-
     <script>
-    const loginForm = document.getElementById('loginForm');
-    const loginBtn = document.getElementById('loginBtn');
-    const loginMessage = document.getElementById('loginMessage');
+        const loginForm = document.getElementById('loginForm');
+        const loginBtn = document.getElementById('loginBtn');
+        const loginMessage = document.getElementById('loginMessage');
 
-    loginForm.addEventListener('submit', async (e) => {
-
-        e.preventDefault();
-
-        loginMessage.style.display = 'none';
-        loginBtn.disabled = true;
-        loginBtn.textContent = 'Signing in...';
-
-        const email = document.getElementById('email').value.trim();
-        const password = document.getElementById('password').value;
-
-        try {
-
-            // Send credentials to backend
-            const res = await fetch('/api/auth/login', {
-
-                method: 'POST',
-
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-
-                credentials: 'same-origin',
-
-                body: JSON.stringify({
-                    email,
-                    password
-                })
-            });
-
-            const result = await res.json();
-
-            // Check authentication result
-            if (!res.ok) {
-                throw new Error(
-                    result.error || 'Login failed.'
-                );
-            }
-
-            const user = result.data;
-
-            // Remove old browser login information
-            localStorage.removeItem('neuralhire_user');
-
-            // Identify user role
-            const role = user.RoleName.trim().toLowerCase();
-
-            // Dashboard destinations
-            const dashboards = new Map([
-                ['client', '/client/dashboard'],
-                ['freelancer', '/freelancer/dashboard'],
-                ['admin', '/admin/dashboard'],
-                ['administrator', '/admin/dashboard'],
-                ['manager', '/manager/dashboard']
-            ]);
-
-            const destination = dashboards.get(role);
-
-            if (!destination) {
-                throw new Error('Invalid user role.');
-            }
-
-            // Display success message
-            loginMessage.textContent =
-                `Welcome back, ${user.FullName}! Redirecting...`;
-
-            loginMessage.style.display = 'block';
-            loginMessage.style.color = '#4ade80';
-
-            // Redirect to dashboard
-            setTimeout(() => {
-
-                window.location.href = destination;
-
-            }, 800);
-
-        } catch (err) {
-
-            loginMessage.textContent = err.message;
-            loginMessage.style.display = 'block';
-            loginMessage.style.color = '#f87171';
-
+        // Reset button, message, and inputs whenever user navigates back to /login
+        window.addEventListener('pageshow', () => {
             loginBtn.disabled = false;
             loginBtn.textContent = 'Sign In';
-        }
+            loginMessage.style.display = 'none';
+            loginMessage.textContent = '';
+            loginForm.reset();
+        });
 
-    });
-</script>
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            loginMessage.style.display = 'none';
+            loginBtn.disabled = true;
+            loginBtn.textContent = 'Signing in...';
+
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+
+            try {
+                const res = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const result = await res.json();
+
+                if (!res.ok) {
+                    throw new Error(result.error || 'Login failed.');
+                }
+
+                const user = result.data || result.user || result;
+                localStorage.setItem('neuralhire_user', JSON.stringify(user));
+
+                loginMessage.textContent = `Welcome back, ${user.FullName}! Redirecting...`;
+                loginMessage.style.display = 'block';
+                loginMessage.style.color = '#4ade80';
+
+                const role = (user.RoleName || user.Role || user.role || '').toLowerCase();
+                let redirectUrl = '/';
+                if (role === 'client') redirectUrl = '/dashboard/client';
+                else if (role === 'freelancer') redirectUrl = '/dashboard/freelancer';
+                else if (role === 'manager' || role === 'admin' || role === 'administrator') redirectUrl = '/management';
+
+                setTimeout(() => {
+                    window.location.href = redirectUrl;
+                }, 800);
+            } catch (err) {
+                loginMessage.textContent = err.message;
+                loginMessage.style.display = 'block';
+                loginMessage.style.color = '#f87171';
+                loginBtn.disabled = false;
+                loginBtn.textContent = 'Sign In';
+            }
+        });
+    </script>
+
+    <%- include('../partials/footer') %>
 
 </body>
 </html>

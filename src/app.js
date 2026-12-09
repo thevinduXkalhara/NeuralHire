@@ -174,6 +174,36 @@ app.use('/api/projects', projectsRoutes);
 
 
 module.exports = app;
+//Dashboard API
+app.get('/dashboard/client', (req, res) => {
+    res.render('client/dashboard');
+});
+
+app.get('/dashboard/freelancer', (req, res) => {
+    res.render('freelancer/dashboard');
+});
+
+
+
+// Proposals API
+const proposalsRoutes = require('./modules/proposals/proposals.routes');
+app.use('/api/proposals', proposalsRoutes);
+
+// Dashboard routes (with browser cache disabled)
+app.get('/dashboard/client', (req, res) => {
+    res.set('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+    res.render('client/dashboard');
+});
+
+app.get('/dashboard/freelancer', (req, res) => {
+    res.set('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+    res.render('freelancer/dashboard');
+});
+
+module.exports = app;
+
+
+
 
 
 
