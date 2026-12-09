@@ -26,8 +26,18 @@
         </a>
 
         <div class="dashboard-user">
-            <span class="dashboard-role" id="freelancerPortalLabel">Freelancer Portal</span>
-            <div class="user-avatar" id="freelancerAvatar">F</div>
+            <span class="dashboard-role" id="freelancerPortalLabel">
+                Welcome <%= typeof user !== 'undefined' && user ? user.FullName : 'Freelancer' %>!
+            </span>
+
+            <div class="avatar-container">
+                <div class="user-avatar" id="freelancerAvatar">
+                    <%= typeof user !== 'undefined' && user && user.FullName
+                        ? user.FullName.charAt(0).toUpperCase()
+                        : 'F' %>
+                </div>
+                <span class="online-indicator"></span>
+            </div>
         </div>
     </header>
 
@@ -59,7 +69,9 @@
 
             <div class="dashboard-welcome">
                 <div>
-                    <h1 id="welcomeHeading">Welcome, Freelancer!</h1>
+                    <h1 id="welcomeHeading">
+                        Welcome, <%= typeof user !== 'undefined' && user ? user.FullName : 'Freelancer' %>!
+                    </h1>
                     <p>
                         Discover new opportunities, manage
                         your projects and showcase your
@@ -240,7 +252,7 @@
         const fullName = user?.FullName || user?.fullName || 'Freelancer';
 
         document.getElementById('welcomeHeading').textContent = `Welcome, ${fullName}!`;
-        document.getElementById('freelancerPortalLabel').textContent = `${fullName} (Freelancer)`;
+        document.getElementById('freelancerPortalLabel').textContent = `Welcome ${fullName}!`;
         document.getElementById('freelancerAvatar').textContent = fullName.charAt(0).toUpperCase();
 
         document.getElementById('logoutLink').addEventListener('click', (e) => {

@@ -32,8 +32,57 @@
 
         <!-- Account Buttons -->
         <div class="site-nav-right" id="navAuthArea">
-            <a href="/login" class="site-login">Log in</a>
-            <a href="/register" class="site-signup">Sign up</a>
+
+            <% if (typeof user !== 'undefined' && user) { %>
+
+                <%
+                    const dashboards = new Map([
+                        ['client', '/dashboard/client'],
+                        ['freelancer', '/dashboard/freelancer'],
+                        ['admin', '/management'],
+                        ['administrator', '/management'],
+                        ['manager', '/management']
+                    ]);
+
+                    const role = String(user.RoleName || '')
+                        .trim()
+                        .toLowerCase();
+
+                    const dashboard = dashboards.get(role);
+                %>
+
+                <!-- User Name -->
+                <span class="nav-user-name">
+                    <%= user.FullName %>
+                </span>
+
+                <!-- Dashboard Link -->
+                <% if (dashboard) { %>
+                    <a href="<%= dashboard %>" class="site-login">
+                        Dashboard
+                    </a>
+                <% } %>
+
+                <!-- Logout Button -->
+                <form action="/api/auth/logout" method="POST" class="nav-logout-form" id="navLogoutForm">
+                    <button type="submit" class="site-signup">
+                        Logout
+                    </button>
+                </form>
+
+            <% } else { %>
+
+                <!-- Guest Account Buttons -->
+                <a href="/login" class="site-login">
+                    Log in
+                </a>
+
+                <a href="/register" class="site-signup">
+                    Sign up
+                </a>
+
+            <% } %>
+
         </div>
 
     </div>
@@ -77,27 +126,40 @@
             }
 
             const fullName = user.FullName || user.fullName || 'Account';
-            const roleName = user.RoleName || user.Role || user.role || '';
-            const role = roleName.toLowerCase();
-            let dashboardUrl = '/';
+            const role = String(user.RoleName || user.Role || user.role || '').trim().toLowerCase();
 
-            if (role === 'client') dashboardUrl = '/dashboard/client';
-            else if (role === 'freelancer') dashboardUrl = '/dashboard/freelancer';
-            else if (role === 'manager' || role === 'admin' || role === 'administrator') dashboardUrl = '/management';
+            const dashboards = {
+                client: '/dashboard/client',
+                freelancer: '/dashboard/freelancer',
+                admin: '/management',
+                administrator: '/management',
+                manager: '/management'
+            };
+
+            const dashboardUrl = dashboards[role] || '/';
 
             navAuthArea.innerHTML = `
-                <a href="${dashboardUrl}" class="site-login" title="Open Dashboard">
-                    ${fullName}${roleName ? ` (${roleName})` : ''}
-                </a>
-                <button id="logoutBtn" class="site-signup" style="cursor: pointer; border: none;">
-                    Log out
-                </button>
+                <span class="nav-user-name">${fullName}</span>
+                <a href="${dashboardUrl}" class="site-login">Dashboard</a>
+                <form action="/api/auth/logout" method="POST" class="nav-logout-form" id="navLogoutForm">
+                    <button type="submit" class="site-signup">Logout</button>
+                </form>
             `;
 
-            document.getElementById('logoutBtn').addEventListener('click', () => {
-                clearAllAuthKeys();
-                window.location.replace('/login');
-            });
+            const logoutForm = document.getElementById('navLogoutForm');
+            if (logoutForm) {
+                logoutForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    clearAllAuthKeys();
+                    try {
+                        await fetch('/api/auth/logout', {
+                            method: 'POST',
+                            credentials: 'same-origin'
+                        });
+                    } catch (err) {}
+                    window.location.replace('/login');
+                });
+            }
         }
 
         renderNavbarAuth();
