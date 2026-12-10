@@ -201,6 +201,7 @@ if (
     });
 }
 
+
 // API routes
 const skillsRoutes = require('./modules/skills/skills.routes');
 app.use('/api/skills', skillsRoutes);
@@ -217,7 +218,7 @@ app.use('/api/projects', projectsRoutes);
 const proposalsRoutes = require('./modules/proposals/proposals.routes');
 app.use('/api/proposals', proposalsRoutes);
 
-module.exports = app;
+
 //assignments proposal route
 const assignmentsRoutes = require('./modules/assignments/assignments.routes');
 app.use('/api/assignments', assignmentsRoutes);
@@ -230,3 +231,5 @@ app.use('/api/complaints', complaintsRoutes);
 //admin routh
 const adminRoutes = require('./modules/admin/admin.routes');
 app.use('/api/admin', adminRoutes);
+
+module.exports = app;

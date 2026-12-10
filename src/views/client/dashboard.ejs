@@ -349,9 +349,29 @@
                             btn.disabled = true;
                             btn.textContent = 'Accepting...';
                             try {
-                                const res = await fetch(`/api/proposals/${id}/accept`, { method: 'PATCH' });
+                                const res = await fetch(`/api/proposals/${id}/accept`, {
+                                    method: 'PATCH',
+                                    credentials: 'same-origin'
+                                });
+
+                                const contentType = res.headers.get('content-type');
+
+                                if (!contentType?.includes('application/json')) {
+
+                                    console.error(await res.text());
+
+                                    throw new Error(`Server error: HTTP ${res.status}`);
+                                }
+
                                 const data = await res.json();
-                                if (!res.ok) throw new Error(data.error || 'Failed to accept proposal.');
+
+                                if (!res.ok) {
+                                    throw new Error(
+                                        data.error || 'Failed to accept proposal.'
+                                    );
+                                }
+
+
                                 loadClientDashboard();
                             } catch (err) {
                                 alert(err.message);

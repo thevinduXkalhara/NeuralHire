@@ -1,10 +1,30 @@
+// Webpage authentication
+
 function requireAuth(req, res, next) {
 
-    if (!req.session || !req.session.user) {
+    if (!req.session?.user) {
         return res.redirect('/login');
     }
 
     next();
 }
 
-module.exports = { requireAuth };
+
+// API authentication
+
+function requireApiAuth(req, res, next) {
+
+    if (!req.session?.user) {
+        return res.status(401).json({
+            error: 'Authentication required.'
+        });
+    }
+
+    next();
+}
+
+
+module.exports = {
+    requireAuth,
+    requireApiAuth
+};

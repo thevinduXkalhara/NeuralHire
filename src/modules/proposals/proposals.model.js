@@ -49,52 +49,123 @@ async function createProposal({ projectId, freelancerId, coverLetter, proposedBu
     return result.recordset[0];
 }
 
-async function acceptProposal(proposalId) {
-    const pool = await poolPromise;
-    const transaction = new sql.Transaction(pool);
-    await transaction.begin();
+async function acceptProposal(proposalId, userId) {
 
-    try {
-        const req1 = new sql.Request(transaction);
-        const propRes = await req1
-            .input('ProposalID', sql.Int, proposalId)
-            .query(`
+    const pool = await poolPromise;
+
+    const result = await pool.request()
+
+        .input('ProposalID', sql.Int, proposalId)
+
+        .input('UserID', sql.Int, userId)
+
+        .query(`
+            SET XACT_ABORT ON;
+            SET NOCOUNT ON;
+
+            BEGIN TRY
+
+                BEGIN TRANSACTION;
+
+                DECLARE @ProjectID INT;
+                DECLARE @AgreedAmount DECIMAL(12,2);
+
+                -- Find project
+
+                SELECT @ProjectID = ProjectID
+                FROM dbo.Proposals
+                WHERE ProposalID = @ProposalID;
+
+                -- Verify client ownership
+
+                IF NOT EXISTS (
+                    SELECT 1
+                    FROM dbo.Projects P WITH (UPDLOCK, HOLDLOCK)
+                    JOIN dbo.Clients C
+                        ON P.ClientID = C.ClientID
+                    JOIN dbo.Users U
+                        ON C.UserID = U.UserID
+                    WHERE P.ProjectID = @ProjectID
+                    AND C.UserID = @UserID
+                    AND U.IsActive = 1
+                    AND P.Status = 'Open'
+                )
+                    THROW 50010, 'Project unavailable or access denied.', 1;
+
+                -- Check existing assignments
+
+                IF EXISTS (
+                    SELECT 1
+                    FROM dbo.Assignments A
+                    JOIN dbo.Proposals PR
+                        ON A.ProposalID = PR.ProposalID
+                    WHERE PR.ProjectID = @ProjectID
+                )
+                    THROW 50011, 'Project already assigned.', 1;
+
+                -- Retrieve proposal amount
+
+                SELECT @AgreedAmount = ProposedAmount
+                FROM dbo.Proposals
+                WHERE ProposalID = @ProposalID
+                AND Status = 'Pending';
+
+                IF @AgreedAmount IS NULL OR @AgreedAmount <= 0
+                    THROW 50012, 'Proposal unavailable.', 1;
+
+                -- Accept selected proposal
+
                 UPDATE dbo.Proposals
                 SET Status = 'Accepted'
-                OUTPUT INSERTED.*
                 WHERE ProposalID = @ProposalID
-            `);
+                AND Status = 'Pending';
 
-        const accepted = propRes.recordset[0];
-        if (!accepted) throw new Error('Proposal not found.');
+                IF @@ROWCOUNT <> 1
+                    THROW 50012, 'Proposal unavailable.', 1;
 
-        const req2 = new sql.Request(transaction);
-        await req2
-            .input('ProjectID', sql.Int, accepted.ProjectID)
-            .input('ProposalID', sql.Int, proposalId)
-            .input('AgreedAmount', sql.Decimal(12, 2), accepted.ProposedAmount)
-            .query(`
+                -- Reject other proposals
+
                 UPDATE dbo.Proposals
                 SET Status = 'Rejected'
-                WHERE ProjectID = @ProjectID AND ProposalID <> @ProposalID AND Status = 'Pending';
+                WHERE ProjectID = @ProjectID
+                AND ProposalID <> @ProposalID
+                AND Status = 'Pending';
+
+                -- Update project status
 
                 UPDATE dbo.Projects
                 SET Status = 'Assigned'
                 WHERE ProjectID = @ProjectID;
 
-                IF NOT EXISTS (SELECT 1 FROM dbo.Assignments WHERE ProposalID = @ProposalID)
-                BEGIN
-                    INSERT INTO dbo.Assignments (ProposalID, AgreedAmount)
-                    VALUES (@ProposalID, @AgreedAmount);
-                END
-            `);
+                -- Create assignment
 
-        await transaction.commit();
-        return accepted;
-    } catch (err) {
-        await transaction.rollback();
-        throw err;
-    }
+                INSERT INTO dbo.Assignments (
+                    ProposalID,
+                    AgreedAmount
+                )
+                VALUES (
+                    @ProposalID,
+                    @AgreedAmount
+                );
+
+                COMMIT TRANSACTION;
+
+                SELECT *
+                FROM dbo.Assignments
+                WHERE ProposalID = @ProposalID;
+
+            END TRY
+
+            BEGIN CATCH
+
+                IF @@TRANCOUNT > 0
+                    ROLLBACK TRANSACTION;
+
+                THROW;
+
+            END CATCH
+        `);
+
+    return result.recordset[0];
 }
-
 module.exports = { getAllProposals, getFreelancerIdByUserId, createProposal, acceptProposal };

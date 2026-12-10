@@ -27,4 +27,26 @@ async function submitProposal({ projectId, userId, coverLetter, proposedBudget, 
     });
 }
 
-module.exports = { listProposals, submitProposal };
+async function acceptProposal(proposalId, userId) {
+
+    const id = Number(proposalId);
+
+    if (
+        !Number.isInteger(id) ||
+        id <= 0 ||
+        id > 2147483647
+    ) {
+        const err = new Error('Invalid proposal ID.');
+
+        err.statusCode = 400;
+
+        throw err;
+    }
+
+    return await proposalsModel.acceptProposal(
+        id,
+        userId
+    );
+}
+
+module.exports = { listProposals, submitProposal,acceptProposal };
