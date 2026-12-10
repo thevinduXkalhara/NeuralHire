@@ -23,6 +23,7 @@ async function updateProgress(assignmentId, userId, progress) {
                   AND F.UserID = @UserID
                   AND U.IsActive = 1
                   AND A.CompletedAt IS NULL
+                  AND A.SubmittedAt IS NULL
                   AND PR.Status = 'Accepted'
                   AND P.Status = 'Assigned';
                 IF @@ROWCOUNT <> 1

@@ -1,5 +1,4 @@
 const express = require('express');
-
 const router = express.Router();
 
 const assignmentsController = require('./assignments.controller');
@@ -10,13 +9,9 @@ const { requireApiAuth } =
 const { requireApiRole } =
     require('../../middleware/role.middleware');
 
-
-// Require authentication for all assignment APIs
-
 router.use(requireApiAuth);
 
-
-// Retrieve assignments
+// Retrieve own assignments
 
 router.get(
     '/',
@@ -24,15 +19,11 @@ router.get(
     assignmentsController.getAssignments
 );
 
-
-// Retrieve own assignments
-
 router.get(
     '/my-assignments',
     requireApiRole('client', 'freelancer'),
     assignmentsController.getAssignments
 );
-
 
 // Retrieve individual assignment
 
@@ -42,7 +33,6 @@ router.get(
     assignmentsController.getAssignment
 );
 
-
 // Complete assignment
 
 router.patch(
@@ -51,14 +41,12 @@ router.patch(
     assignmentsController.completeAssignment
 );
 
-
-// Existing status endpoint
+// Update assignment status
 
 router.patch(
     '/:id/status',
     requireApiRole('client'),
     assignmentsController.updateStatus
 );
-
 
 module.exports = router;

@@ -101,8 +101,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const completed = isCompleted(a);
             const progress = progressOf(a);
-            const status = completed ? 'Completed' : isActive(a) && progress === 100
-                ? 'Ready for Approval' : isActive(a) && progress > 0
+            const status = completed ? 'Completed' : a.SubmittedAt ? 'Awaiting Approval' : a.RevisionFeedback ? 'Revision Requested' : isActive(a) && progress === 100
+                ? 'Ready for Delivery' : isActive(a) && progress > 0
                 ? 'In Progress' : (a.Status || a.ProjectStatus || 'Assigned');
             const badge = element('span', status,
                 'status ' + (completed ? 'completed' : isActive(a) ? 'in-progress' : 'pending'));
@@ -124,26 +124,16 @@ document.addEventListener('DOMContentLoaded', () => {
                 card.append(bar);
             }
 
-            // Reaching 100% does not complete the project; the owner confirms it.
-            if (isClient && !completed && progress === 100 && statusKey(a.ProjectStatus || a.Status) === 'assigned') {
-                const button = element('button', 'Mark as Completed', 'primary-btn');
-                button.type = 'button';
-                button.style.marginTop = '12px';
-                button.addEventListener('click', async () => {
-                    if (!window.confirm('Confirm that you have accepted the completed work?')) return;
-                    button.disabled = true;
-                    try {
-                        await request(`/api/assignments/${encodeURIComponent(a.AssignmentID)}/complete`, {
-                            method: 'PATCH'
-                        });
-                        await refresh();
-                        message('assignmentMessage', 'Assignment completed successfully.');
-                    } catch (err) {
-                        message('assignmentMessage', err.message, true);
-                        button.disabled = false;
+            if (a.RevisionFeedback && !completed) card.append(element('p', `Revision feedback: ${a.RevisionFeedback}`));
+            if (a.SubmittedAt && a.DeliveryLink) {
+                try {
+                    const url = new URL(a.DeliveryLink);
+                    if (url.protocol === 'https:' && !url.username && !url.password) {
+                        const link = element('a', 'View submitted work', 'nh-approval-attachment');
+                        link.href = url.href; link.target = '_blank'; link.rel = 'noopener noreferrer';
+                        card.append(link);
                     }
-                });
-                card.append(button);
+                } catch { /* Invalid legacy link: do not render a clickable URL. */ }
             }
             list.append(card);
         }
@@ -164,7 +154,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const body = $('paymentRecordsBody');
         body.replaceChildren();
 
-        if (!state.payments.length) paymentRowMessage('No payment records yet.');
+        
 
         for (const p of state.payments) {
             const row = element('tr');
@@ -184,6 +174,17 @@ document.addEventListener('DOMContentLoaded', () => {
             );
             body.append(row);
         }
+        if (state.assignmentsReady) {
+            for (const a of state.assignments.filter(isCompleted)) {
+                if (state.payments.some(p => String(p.AssignmentID) === String(a.AssignmentID))) continue;
+                const row = element('tr');
+                const cell = element('td');
+                cell.append(element('span', 'Pending — not recorded', 'status pending'));
+                row.append(element('td', '—'), element('td', a.ProjectTitle || '—'), element('td', money(a.AgreedAmount)), cell);
+                body.append(row);
+            }
+        }
+        if (!body.rows.length) paymentRowMessage('No payment records yet.');
         const total = state.payments
             .filter(p => ['completed', 'paid'].includes(statusKey(p.PaymentStatus)))
             .reduce((sum, p) => sum + Number(p.Amount), 0);
@@ -236,9 +237,14 @@ document.addEventListener('DOMContentLoaded', () => {
         $('currentPaymentStatus').textContent = existing ? existing.PaymentStatus : 'Pending';
         $('currentPaymentStatus').dataset.state = existing ? 'recorded' : 'pending';
         $('paymentAmount').value = a ? Number(a.AgreedAmount).toFixed(2) : '';
-        $('paymentMethod').value = existing ? existing.PaymentMethod || '' : a ? 'Simulated' : '';
-        $('paymentDate').value = existing ? String(existing.PaymentDate || '').slice(0, 10) : '';
+        const now = new Date();
+        const today = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0,10);
+        $('paymentDate').max = today;
+        $('paymentMethod').value = existing ? existing.DemoPaymentMethod || 'Simulated' : '';
+        $('paymentDate').value = existing ? String(existing.PaymentDate || '').slice(0, 10) : eligible ? today : '';
         $('paymentReference').value = existing ? existing.TransactionReference || '' : '';
+        $('paymentReceiptLink').value = existing ? existing.ReceiptLink || '' : '';
+        for (const id of ['paymentMethod','paymentDate','paymentReference','paymentReceiptLink']) $(id).disabled = !eligible;
         $('recordPaymentBtn').disabled = !eligible;
     }
 
@@ -246,7 +252,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const select = $('reviewProject');
         const a = state.assignments.find(a => String(a.AssignmentID) === select.value);
         const reviewed = a && state.reviews.some(r =>
-            String(r.AssignmentID) === select.value && String(r.ReviewerID) === userId);
+            (String(r.AssignmentID) === select.value || (r.AssignmentID == null && String(r.ProjectID) === String(a.ProjectID))) && String(r.ReviewerID) === userId);
         $('submitReviewBtn').disabled =
             !(state.assignmentsReady && state.reviewsReady && a && isCompleted(a) && !reviewed);
     }
@@ -254,23 +260,53 @@ document.addEventListener('DOMContentLoaded', () => {
     function updateProgressSelection() {
         if (isClient) return;
         const a = state.assignments.find(a => String(a.AssignmentID) === $('assignmentId').value);
-        const eligible = state.assignmentsReady && a && isActive(a) && progressOf(a) !== null &&
+        const eligible = state.assignmentsReady && a && isActive(a) && !a.SubmittedAt && progressOf(a) !== null &&
             statusKey(a.ProjectStatus || a.Status) === 'assigned';
         $('progress').disabled = !eligible;
         $('progress').value = eligible ? progressOf(a) : '';
         $('saveProgressBtn').disabled = !eligible;
     }
 
+    function updateDeliverySelection() {
+        if (isClient) return;
+        const a = state.assignments.find(a => String(a.AssignmentID) === $('deliveryAssignment').value);
+        const eligible = state.assignmentsReady && a && isActive(a) && !a.SubmittedAt && progressOf(a) === 100;
+        $('submitWorkBtn').disabled = !eligible;
+        $('deliveryLink').disabled = $('completionNotes').disabled = !eligible;
+        $('revisionFeedbackContainer').hidden = !a?.RevisionFeedback;
+        $('revisionFeedbackContainer').textContent = a?.RevisionFeedback ? `Revision requested: ${a.RevisionFeedback}` : '';
+    }
+    function updateApprovalSelection() {
+        if (!isClient) return;
+        const a = state.assignments.find(a => String(a.AssignmentID) === $('approvalAssignment').value);
+        const eligible = state.assignmentsReady && a && !isCompleted(a) && Boolean(a.SubmittedAt);
+        $('approvalDetails').hidden = !eligible;
+        $('approvalFeedback').disabled = $('requestRevisionBtn').disabled = $('approveProjectBtn').disabled = !eligible;
+        $('approvalFeedback').value = '';
+        $('approvalProjectName').textContent = eligible ? a.ProjectTitle : '';
+        $('approvalCompletionNotes').textContent = eligible ? a.CompletionNotes : '';
+        $('approvalDeliveryLink').removeAttribute('href');
+        if (eligible) {
+            try { const url = new URL(a.DeliveryLink); if (url.protocol === 'https:' && !url.username && !url.password) $('approvalDeliveryLink').href = url.href; } catch {}
+        }
+    }
+
     function updateForms() {
         if (!isClient) {
-            const active = state.assignments.filter(a => isActive(a) && progressOf(a) !== null &&
+            const active = state.assignments.filter(a => isActive(a) && !a.SubmittedAt && progressOf(a) !== null &&
                 statusKey(a.ProjectStatus || a.Status) === 'assigned');
             fillSelect($('assignmentId'), active,
                 active.length ? 'Choose an assignment' : 'No active assignments available', state.assignmentsReady);
             updateProgressSelection();
+            const deliverable = active.filter(a => progressOf(a) === 100);
+            fillSelect($('deliveryAssignment'), deliverable, deliverable.length ? 'Select a project assignment' : 'No projects ready for delivery', state.assignmentsReady);
+            updateDeliverySelection();
         }
         const completed = state.assignments.filter(isCompleted);
         if (isClient) {
+            const submitted = state.assignments.filter(a => !isCompleted(a) && a.SubmittedAt);
+            fillSelect($('approvalAssignment'), submitted, submitted.length ? 'Select a submitted project' : 'No work awaiting approval', state.assignmentsReady);
+            updateApprovalSelection();
             const ready = state.assignmentsReady && state.paymentsReady;
             fillSelect($('paymentAssignment'), ready ? completed : [],
                 !ready ? 'Payment data unavailable' : completed.length ? 'Select a completed project' : 'No completed projects',
@@ -279,7 +315,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         const unreviewed = completed.filter(a => !state.reviews.some(r =>
-            String(r.AssignmentID) === String(a.AssignmentID) && String(r.ReviewerID) === userId));
+            (String(r.AssignmentID) === String(a.AssignmentID) || (r.AssignmentID == null && String(r.ProjectID) === String(a.ProjectID))) && String(r.ReviewerID) === userId));
         const ready = state.assignmentsReady && state.reviewsReady;
         fillSelect($('reviewProject'), ready ? unreviewed : [],
             !ready ? 'Review data unavailable' : unreviewed.length ? 'Select a completed project' : 'No completed projects awaiting your review',
@@ -291,7 +327,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // stop assignments from appearing.
     async function refresh() {
         state.assignmentsReady = state.paymentsReady = state.reviewsReady = false;
-        if (isClient) $('recordPaymentBtn').disabled = true;
+        if (isClient) { $('recordPaymentBtn').disabled = true; $('approveProjectBtn').disabled = $('requestRevisionBtn').disabled = true; } else { $('submitWorkBtn').disabled = true; }
         $('submitReviewBtn').disabled = true;
         if (!isClient) $('saveProgressBtn').disabled = true;
 
@@ -311,7 +347,6 @@ document.addEventListener('DOMContentLoaded', () => {
             (async () => {
                 try {
                     state.payments = await readList('/api/payments/my-payments');
-                    renderPayments();
                     state.paymentsReady = true;
                 } catch (err) {
                     state.payments = [];
@@ -331,10 +366,29 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             })()
         ]);
+        if (state.paymentsReady) renderPayments();
         updateForms();
     }
 
     if (isClient) {
+        $('approvalAssignment').addEventListener('change', updateApprovalSelection);
+        async function approveOrRevise(revise) {
+            const id = $('approvalAssignment').value;
+            const feedback = $('approvalFeedback').value.trim();
+            if (!id) return;
+            if (revise && !feedback) { message('approvalMessage', 'Enter revision feedback.', true); return; }
+            if (!revise && !window.confirm('Approve the submitted work and complete this project?')) return;
+            $('approveProjectBtn').disabled = $('requestRevisionBtn').disabled = true;
+            try {
+                await request(`/api/assignments/${encodeURIComponent(id)}/${revise ? 'revision' : 'complete'}`, {
+                    method: 'PATCH', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ feedback })
+                });
+                await refresh();
+                message('approvalMessage', revise ? 'Revision requested.' : 'Project approved. You can now record payment.');
+            } catch (err) { message('approvalMessage', err.message, true); updateApprovalSelection(); }
+        }
+        $('approveProjectBtn').addEventListener('click', () => approveOrRevise(false));
+        $('requestRevisionBtn').addEventListener('click', () => approveOrRevise(true));
         $('paymentAssignment').addEventListener('change', updatePaymentSelection);
         $('paymentRecordForm').addEventListener('submit', async event => {
             event.preventDefault();
@@ -346,18 +400,34 @@ document.addEventListener('DOMContentLoaded', () => {
                 await request('/api/payments', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ assignmentId })
+                    body: JSON.stringify({ assignmentId, paymentMethod: $('paymentMethod').value, paymentDate: $('paymentDate').value, transactionReference: $('paymentReference').value.trim(), receiptLink: $('paymentReceiptLink').value.trim() })
                 });
                 await refresh();
                 message('paymentRecordMessage', 'Simulated payment recorded successfully.');
             } catch (err) {
                 message('paymentRecordMessage', err.message, true);
-                updatePaymentSelection();
+                $('recordPaymentBtn').disabled = false;
             }
         });
     }
 
     if (!isClient) {
+        $('deliveryAssignment').addEventListener('change', updateDeliverySelection);
+        $('workSubmissionForm').addEventListener('submit', async event => {
+            event.preventDefault();
+            if ($('submitWorkBtn').disabled) return;
+            const id = $('deliveryAssignment').value;
+            $('submitWorkBtn').disabled = true;
+            try {
+                await request(`/api/assignments/${encodeURIComponent(id)}/delivery`, {
+                    method: 'POST', headers: {'Content-Type':'application/json'},
+                    body: JSON.stringify({ deliveryLink: $('deliveryLink').value.trim(), completionNotes: $('completionNotes').value.trim() })
+                });
+                $('workSubmissionForm').reset();
+                await refresh();
+                message('workSubmissionMessage', 'Work submitted successfully. Awaiting client approval.');
+            } catch (err) { message('workSubmissionMessage', err.message, true); updateDeliverySelection(); }
+        });
         $('assignmentId').addEventListener('change', updateProgressSelection);
         $('assignmentForm').addEventListener('submit', async event => {
             event.preventDefault();
@@ -378,7 +448,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
                 await refresh();
                 message('nhProgressMessage', progress === 100
-                    ? 'Progress saved. Ready for client approval.' : `Progress saved: ${progress}%.`);
+                    ? 'Progress saved. Submit completed work below.' : `Progress saved: ${progress}%.`);
             } catch (err) {
                 message('nhProgressMessage', err.message, true);
                 updateProgressSelection();

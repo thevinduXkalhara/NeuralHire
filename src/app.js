@@ -207,6 +207,12 @@ if (
     );
 
 // API routes
+// Project delivery API
+
+const deliveryRoutes = require('./modules/assignments/delivery.routes');
+
+app.use('/api/assignments', deliveryRoutes);
+
 const progressRoutes =require('./modules/assignments/progress.routes');
 app.use('/api/assignments', progressRoutes);
 

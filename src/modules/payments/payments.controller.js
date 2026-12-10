@@ -1,107 +1,19 @@
-const paymentsService = require('./payments.service');
-
-
-// Create payment
-
-async function createPayment(req, res) {
-
+const service = require('./payments.service');
+async function createPayment(req,res) {
     try {
-
-        const userId = req.session.user.UserID;
-
-        const payment =
-            await paymentsService.createPayment(
-                userId,
-                req.body
-            );
-
-        return res.status(201).json({
-
-            success: true,
-
-            message: 'Simulated payment recorded successfully.',
-
-            data: payment
-
-        });
-
+        const data = await service.createPayment(req.session.user.UserID, req.body);
+        res.status(201).json({ success:true, message:'Simulated payment recorded.', data });
     } catch (err) {
-
-        if (err.statusCode === 400) {
-
-            return res.status(400).json({
-                success: false,
-                error: err.message
-            });
-        }
-
-        if (err.number === 50020) {
-
-            return res.status(404).json({
-                success: false,
-                error: 'Assignment unavailable.'
-            });
-        }
-
-        if (err.number === 50021) {
-
-            return res.status(409).json({
-                success: false,
-                error: 'Payment already exists.'
-            });
-        }
-
-        console.error(err);
-
-        return res.status(500).json({
-            success: false,
-            error: 'Payment operation failed.'
-        });
+        const status = err.statusCode === 400 || err.number === 50022 ? 400 : err.number === 50020 ? 404 : [50021,50023,2601,2627].includes(err.number) ? 409 : 500;
+        if (status === 500) console.error(err);
+        res.status(status).json({ success:false, error: status === 500 ? 'Payment operation failed.' : status === 409 ? 'Payment or reference already exists.' : err.message });
     }
 }
-
-
-// Retrieve payment history
-
-async function getMyPayments(req, res) {
-
+async function getMyPayments(req,res) {
     try {
-
         const user = req.session.user;
-
-        const role = user.RoleName
-            .trim()
-            .toLowerCase();
-
-        const payments =
-            await paymentsService.listMyPayments(
-                user.UserID,
-                role
-            );
-
-        return res.status(200).json({
-
-            success: true,
-
-            count: payments.length,
-
-            data: payments
-
-        });
-
-    } catch (err) {
-
-        console.error(err);
-
-        return res.status(500).json({
-            success: false,
-            error: 'Unable to retrieve payments.'
-        });
-    }
+        const data = await service.listMyPayments(user.UserID, String(user.RoleName).trim().toLowerCase());
+        res.json({ success:true, count:data.length, data });
+    } catch(err) { console.error(err); res.status(500).json({ success:false, error:'Unable to retrieve payments.' }); }
 }
-
-
-module.exports = {
-    createPayment,
-    getMyPayments
-};
+module.exports = { createPayment, getMyPayments };
