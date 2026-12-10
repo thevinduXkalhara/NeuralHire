@@ -1,9 +1,45 @@
 const express = require('express');
+
 const router = express.Router();
+
 const reviewsController = require('./reviews.controller');
 
-router.get('/', reviewsController.getReviews);
-router.get('/user/:userId', reviewsController.getUserReviews);
-router.post('/', reviewsController.addReview);
+const { requireApiAuth } =
+    require('../../middleware/auth.middleware');
+
+const { requireApiRole } =
+    require('../../middleware/role.middleware');
+
+
+// Protect review endpoints
+
+router.use(requireApiAuth);
+
+router.use(requireApiRole('client', 'freelancer'));
+
+
+// Retrieve personal reviews
+
+router.get(
+    '/',
+    reviewsController.getMyReviews
+);
+
+
+// Management page endpoint
+
+router.get(
+    '/my-reviews',
+    reviewsController.getMyReviews
+);
+
+
+// Submit review
+
+router.post(
+    '/',
+    reviewsController.addReview
+);
+
 
 module.exports = router;

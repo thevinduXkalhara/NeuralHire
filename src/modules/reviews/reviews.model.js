@@ -1,70 +1,189 @@
 const { sql, poolPromise } = require('../../config/database');
 
-async function getAllReviews() {
-    const pool = await poolPromise;
-    const result = await pool.request().query(`
-        SELECT 
-            r.ReviewID,
-            r.ProjectID,
-            r.ReviewerID,
-            r.RevieweeID,
-            r.Rating,
-            r.Comment,
-            r.CreatedAt,
-            p.Title AS ProjectTitle,
-            ru.FullName AS ReviewerName,
-            ee.FullName AS RevieweeName
-        FROM dbo.Reviews r
-        JOIN dbo.Projects p ON r.ProjectID = p.ProjectID
-        JOIN dbo.Users ru ON r.ReviewerID = ru.UserID
-        JOIN dbo.Users ee ON r.RevieweeID = ee.UserID
-        ORDER BY r.CreatedAt DESC
-    `);
-    return result.recordset;
-}
 
-async function getReviewsByUser(userId) {
+const reviewKey = 'ProjectID';
+
+const assignmentBased = reviewKey === 'AssignmentID';
+
+const reviewJoin = assignmentBased
+    ? 'r.AssignmentID = a.AssignmentID'
+    : 'r.ProjectID = pr.ProjectID';
+
+const keyValue = assignmentBased
+    ? '@AssignmentID'
+    : '@ProjectID';
+
+
+// Retrieve reviews sent and received by a user
+
+async function getMyReviews(userId) {
+
     const pool = await poolPromise;
+
     const result = await pool.request()
         .input('UserID', sql.Int, userId)
+
         .query(`
-            SELECT 
-                r.ReviewID,
-                r.ProjectID,
-                r.ReviewerID,
-                r.RevieweeID,
-                r.Rating,
-                r.Comment,
-                r.CreatedAt,
+            SELECT
+                r.*,
+                ${assignmentBased
+                    ? 'p.ProjectID'
+                    : 'a.AssignmentID'},
                 p.Title AS ProjectTitle,
-                ru.FullName AS ReviewerName
+                ru.FullName AS ReviewerName,
+                eu.FullName AS RevieweeName
+
             FROM dbo.Reviews r
-            JOIN dbo.Projects p ON r.ProjectID = p.ProjectID
-            JOIN dbo.Users ru ON r.ReviewerID = ru.UserID
-            WHERE r.RevieweeID = @UserID
-            ORDER BY r.CreatedAt DESC
+
+            JOIN dbo.Assignments a
+            JOIN dbo.Proposals pr
+                ON a.ProposalID = pr.ProposalID
+                ON ${reviewJoin}
+
+            JOIN dbo.Projects p
+                ON pr.ProjectID = p.ProjectID
+
+            JOIN dbo.Users ru
+                ON r.ReviewerID = ru.UserID
+
+            JOIN dbo.Users eu
+                ON r.RevieweeID = eu.UserID
+
+            WHERE r.ReviewerID = @UserID
+               OR r.RevieweeID = @UserID
+
+            ORDER BY r.ReviewID DESC
         `);
+
     return result.recordset;
 }
 
-async function createReview({ projectId, reviewerId, revieweeId, rating, comment }) {
+
+// Create review
+
+async function createReview({
+    assignmentId,
+    reviewerId,
+    role,
+    rating,
+    comment
+}) {
+
     const pool = await poolPromise;
+
     const result = await pool.request()
-        .input('ProjectID', sql.Int, projectId)
+
+        .input('AssignmentID', sql.Int, assignmentId)
         .input('ReviewerID', sql.Int, reviewerId)
-        .input('RevieweeID', sql.Int, revieweeId)
+        .input('Role', sql.NVarChar(30), role)
         .input('Rating', sql.Int, rating)
-        .input('Comment', sql.NVarChar(1000), comment || '')
+        .input('Comment', sql.NVarChar(1000), comment)
+
         .query(`
-            INSERT INTO dbo.Reviews (ProjectID, ReviewerID, RevieweeID, Rating, Comment)
-            OUTPUT INSERTED.*
-            VALUES (@ProjectID, @ReviewerID, @RevieweeID, @Rating, @Comment)
+            SET XACT_ABORT ON;
+            SET NOCOUNT ON;
+
+            BEGIN TRY
+
+                BEGIN TRANSACTION;
+
+                DECLARE @ProjectID INT;
+                DECLARE @RevieweeID INT;
+
+                SELECT
+                    @ProjectID = p.ProjectID,
+
+                    @RevieweeID = CASE
+
+                        WHEN @Role = 'client'
+                             AND c.UserID = @ReviewerID
+                            THEN f.UserID
+
+                        WHEN @Role = 'freelancer'
+                             AND f.UserID = @ReviewerID
+                            THEN c.UserID
+
+                    END
+
+                FROM dbo.Assignments a
+                    WITH (UPDLOCK, HOLDLOCK)
+
+                JOIN dbo.Proposals pr
+                    ON a.ProposalID = pr.ProposalID
+
+                JOIN dbo.Projects p
+                    ON pr.ProjectID = p.ProjectID
+
+                JOIN dbo.Clients c
+                    ON p.ClientID = c.ClientID
+
+                JOIN dbo.Freelancers f
+                    ON pr.FreelancerID = f.FreelancerID
+
+                JOIN dbo.Users u
+                    ON u.UserID = @ReviewerID
+
+                WHERE a.AssignmentID = @AssignmentID
+                AND a.CompletedAt IS NOT NULL
+                AND pr.Status = 'Accepted'
+                AND u.IsActive = 1;
+
+                IF @RevieweeID IS NULL
+                    OR @RevieweeID = @ReviewerID
+
+                    THROW 50040, 'Review not permitted.', 1;
+
+
+                IF EXISTS (
+                    SELECT 1
+                    FROM dbo.Reviews
+                    WHERE ${reviewKey} = ${keyValue}
+                    AND ReviewerID = @ReviewerID
+                )
+
+                    THROW 50041, 'Review already submitted.', 1;
+
+
+                INSERT INTO dbo.Reviews (
+                    ${reviewKey},
+                    ReviewerID,
+                    RevieweeID,
+                    Rating,
+                    Comment
+                )
+
+                VALUES (
+                    ${keyValue},
+                    @ReviewerID,
+                    @RevieweeID,
+                    @Rating,
+                    @Comment
+                );
+
+                COMMIT TRANSACTION;
+
+                SELECT *
+                FROM dbo.Reviews
+                WHERE ${reviewKey} = ${keyValue}
+                AND ReviewerID = @ReviewerID;
+
+            END TRY
+
+            BEGIN CATCH
+
+                IF @@TRANCOUNT > 0
+                    ROLLBACK TRANSACTION;
+
+                THROW;
+
+            END CATCH
         `);
+
     return result.recordset[0];
 }
 
+
 module.exports = {
-    getAllReviews,
-    getReviewsByUser,
+    getMyReviews,
     createReview
 };
