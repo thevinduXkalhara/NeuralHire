@@ -17,6 +17,7 @@ async function getMyAssignments(userId, role, assignmentId = null) {
             SELECT
                 A.AssignmentID,
                 A.ProposalID,
+                A.ProgressPercent,
                 PR.ProjectID,
                 PR.FreelancerID,
                 A.AgreedAmount,
@@ -127,6 +128,7 @@ async function completeAssignment(assignmentId, userId) {
                 AND C.UserID = @UserID
                 AND U.IsActive = 1
                 AND A.CompletedAt IS NULL
+                AND A.ProgressPercent = 100
                 AND PR.Status = 'Accepted'
                 AND P.Status = 'Assigned';
 

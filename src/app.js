@@ -188,9 +188,7 @@ if (
         });
     });
 
-    app.get('/management', (req, res) => {
-        res.render('management/index');
-    });
+  
 
     app.get('/services', (req, res) => {
         res.render('services/index');
@@ -201,8 +199,16 @@ if (
     });
 }
 
+ app.get('/management',requireAuth,
+    requireRole('client', 'freelancer'),
+    (req, res) => {
+        res.render('management/index');
+    }
+    );
 
 // API routes
+const progressRoutes =require('./modules/assignments/progress.routes');
+app.use('/api/assignments', progressRoutes);
 
 const skillsRoutes = require('./modules/skills/skills.routes');
 app.use('/api/skills', skillsRoutes);
@@ -223,18 +229,20 @@ app.use('/api/proposals', proposalsRoutes);
 //assignments proposal route
 const assignmentsRoutes = require('./modules/assignments/assignments.routes');
 app.use('/api/assignments', assignmentsRoutes);
+
 //review path
 const reviewsRoutes = require('./modules/reviews/reviews.routes');
 app.use('/api/reviews', reviewsRoutes);
+
 //comp path
 const complaintsRoutes = require('./modules/complaints/complaints.routes');
 app.use('/api/complaints', complaintsRoutes);
+
 //admin routh
 const adminRoutes = require('./modules/admin/admin.routes');
 app.use('/api/admin', adminRoutes);
 
 // Payments API
-
 const paymentsRoutes =require('./modules/payments/payments.routes');
 app.use('/api/payments', paymentsRoutes);
 
