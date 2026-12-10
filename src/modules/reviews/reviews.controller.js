@@ -87,6 +87,15 @@ async function addReview(req, res) {
             });
         }
 
+        if (err.number === 50042) {
+
+        return res.status(409).json({
+        success: false,
+        error: 'Full payment is required before submitting a review.'
+        });
+
+        }
+
         console.error(err);
 
         return res.status(500).json({

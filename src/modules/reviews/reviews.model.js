@@ -1,17 +1,23 @@
 const { sql, poolPromise } = require('../../config/database');
 
 
-const reviewKey = 'ProjectID';
+// Read the actual database schema instead of assuming a review foreign key.
+async function getReviewSchema(pool) {
+    const { recordset } = await pool.request().query(`
+        SELECT
+            COL_LENGTH('dbo.Reviews', 'AssignmentID') AS AssignmentKey,
+            COL_LENGTH('dbo.Reviews', 'ProjectID') AS ProjectKey;
+    `);
 
-const assignmentBased = reviewKey === 'AssignmentID';
-
-const reviewJoin = assignmentBased
-    ? 'r.AssignmentID = a.AssignmentID'
-    : 'r.ProjectID = pr.ProjectID';
-
-const keyValue = assignmentBased
-    ? '@AssignmentID'
-    : '@ProjectID';
+    const schema = recordset[0];
+    if (schema?.AssignmentKey != null) {
+        return { reviewKey: 'AssignmentID', keyValue: '@AssignmentID' };
+    }
+    if (schema?.ProjectKey != null) {
+        return { reviewKey: 'ProjectID', keyValue: '@ProjectID' };
+    }
+    throw new Error('dbo.Reviews has no visible AssignmentID or ProjectID column. Check database schema and permissions.');
+}
 
 
 // Retrieve reviews sent and received by a user
@@ -20,38 +26,38 @@ async function getMyReviews(userId) {
 
     const pool = await poolPromise;
 
+    const { reviewKey } = await getReviewSchema(pool);
+    // These SQL fragments are selected only from fixed developer-defined strings.
+    const assignmentBased = reviewKey === 'AssignmentID';
+
     const result = await pool.request()
         .input('UserID', sql.Int, userId)
-
         .query(`
             SELECT
                 r.*,
-                ${assignmentBased
-                    ? 'p.ProjectID'
-                    : 'a.AssignmentID'},
+                ${assignmentBased ? 'p.ProjectID' : 'a.AssignmentID'},
                 p.Title AS ProjectTitle,
                 ru.FullName AS ReviewerName,
                 eu.FullName AS RevieweeName
-
             FROM dbo.Reviews r
-
-            JOIN dbo.Assignments a
-            JOIN dbo.Proposals pr
-                ON a.ProposalID = pr.ProposalID
-                ON ${reviewJoin}
-
-            JOIN dbo.Projects p
-                ON pr.ProjectID = p.ProjectID
-
-            JOIN dbo.Users ru
-                ON r.ReviewerID = ru.UserID
-
-            JOIN dbo.Users eu
-                ON r.RevieweeID = eu.UserID
-
+            ${assignmentBased ? `
+                JOIN dbo.Assignments a ON r.AssignmentID = a.AssignmentID
+                JOIN dbo.Proposals pr ON a.ProposalID = pr.ProposalID
+                JOIN dbo.Projects p ON pr.ProjectID = p.ProjectID
+            ` : `
+                JOIN dbo.Projects p ON r.ProjectID = p.ProjectID
+                OUTER APPLY (
+                    SELECT TOP (1) a1.AssignmentID
+                    FROM dbo.Assignments a1
+                    JOIN dbo.Proposals pr1 ON a1.ProposalID = pr1.ProposalID
+                    WHERE pr1.ProjectID = p.ProjectID
+                    ORDER BY a1.AssignmentID DESC
+                ) a
+            `}
+            JOIN dbo.Users ru ON r.ReviewerID = ru.UserID
+            JOIN dbo.Users eu ON r.RevieweeID = eu.UserID
             WHERE r.ReviewerID = @UserID
                OR r.RevieweeID = @UserID
-
             ORDER BY r.ReviewID DESC
         `);
 
@@ -70,6 +76,8 @@ async function createReview({
 }) {
 
     const pool = await poolPromise;
+
+    const { reviewKey, keyValue } = await getReviewSchema(pool);
 
     const result = await pool.request()
 
@@ -132,6 +140,25 @@ async function createReview({
                     OR @RevieweeID = @ReviewerID
 
                     THROW 50040, 'Review not permitted.', 1;
+
+                -- NEW: Check full payment
+
+                    IF EXISTS (
+                        SELECT 1
+                        FROM dbo.Assignments A
+                        WHERE A.AssignmentID = @AssignmentID
+                        AND A.AgreedAmount > (
+                            SELECT ISNULL(SUM(P.Amount), 0)
+                            FROM dbo.Payments P
+                            WHERE P.AssignmentID = A.AssignmentID
+                            AND P.PaymentStatus = 'Completed'
+                        )
+                    )
+                    BEGIN
+                        THROW 50042,
+                        'Full payment is required before submitting a review.',
+                        1;
+                    END;    
 
 
                 IF EXISTS (
