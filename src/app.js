@@ -203,6 +203,7 @@ if (
 
 
 // API routes
+
 const skillsRoutes = require('./modules/skills/skills.routes');
 app.use('/api/skills', skillsRoutes);
 
@@ -231,5 +232,10 @@ app.use('/api/complaints', complaintsRoutes);
 //admin routh
 const adminRoutes = require('./modules/admin/admin.routes');
 app.use('/api/admin', adminRoutes);
+
+// Payments API
+
+const paymentsRoutes =require('./modules/payments/payments.routes');
+app.use('/api/payments', paymentsRoutes);
 
 module.exports = app;

@@ -1,109 +1,173 @@
 const { sql, poolPromise } = require('../../config/database');
 
-async function getAllAssignments() {
+
+// Retrieve assignments belonging to the logged-in user
+
+async function getMyAssignments(userId, role, assignmentId = null) {
+
     const pool = await poolPromise;
-    const result = await pool.request().query(`
-        SELECT 
-            a.AssignmentID,
-            a.ProjectID,
-            a.FreelancerID,
-            a.ProposalID,
-            a.AssignedDate,
-            a.Status,
-            p.Title AS ProjectTitle,
-            p.Budget AS ProjectBudget,
-            p.Deadline,
-            p.Status AS ProjectStatus,
-            c.UserID AS ClientUserID,
-            cu.FullName AS ClientName,
-            f.UserID AS FreelancerUserID,
-            fu.FullName AS FreelancerName
-        FROM dbo.Assignments a
-        JOIN dbo.Projects p ON a.ProjectID = p.ProjectID
-        JOIN dbo.Clients c ON p.ClientID = c.ClientID
-        JOIN dbo.Users cu ON c.UserID = cu.UserID
-        JOIN dbo.Freelancers f ON a.FreelancerID = f.FreelancerID
-        JOIN dbo.Users fu ON f.UserID = fu.UserID
-        ORDER BY a.AssignedDate DESC
-    `);
+
+    const result = await pool.request()
+
+        .input('UserID', sql.Int, userId)
+        .input('Role', sql.NVarChar(30), role)
+        .input('AssignmentID', sql.Int, assignmentId)
+
+        .query(`
+            SELECT
+                A.AssignmentID,
+                A.ProposalID,
+                PR.ProjectID,
+                PR.FreelancerID,
+                A.AgreedAmount,
+                A.AssignedAt,
+                A.AssignedAt AS AssignedDate,
+                A.CompletedAt,
+
+                P.Title AS ProjectTitle,
+                P.Description,
+                P.Budget AS ProjectBudget,
+                P.Deadline,
+                P.Status AS ProjectStatus,
+
+                CASE
+                    WHEN A.CompletedAt IS NOT NULL
+                        THEN 'Completed'
+                    ELSE P.Status
+                END AS Status,
+
+                C.UserID AS ClientUserID,
+                CU.FullName AS ClientName,
+
+                F.UserID AS FreelancerUserID,
+                FU.FullName AS FreelancerName
+
+            FROM dbo.Assignments A
+
+            JOIN dbo.Proposals PR
+                ON A.ProposalID = PR.ProposalID
+
+            JOIN dbo.Projects P
+                ON PR.ProjectID = P.ProjectID
+
+            JOIN dbo.Clients C
+                ON P.ClientID = C.ClientID
+
+            JOIN dbo.Freelancers F
+                ON PR.FreelancerID = F.FreelancerID
+
+            JOIN dbo.Users CU
+                ON C.UserID = CU.UserID
+
+            JOIN dbo.Users FU
+                ON F.UserID = FU.UserID
+
+            WHERE (
+                (@Role = 'client'
+                    AND C.UserID = @UserID
+                    AND CU.IsActive = 1)
+
+                OR
+
+                (@Role = 'freelancer'
+                    AND F.UserID = @UserID
+                    AND FU.IsActive = 1)
+            )
+
+            AND (
+                @AssignmentID IS NULL
+                OR A.AssignmentID = @AssignmentID
+            )
+
+            ORDER BY A.AssignedAt DESC
+        `);
+
     return result.recordset;
 }
 
-async function getAssignmentById(assignmentId) {
+
+// Complete an assignment
+
+async function completeAssignment(assignmentId, userId) {
+
     const pool = await poolPromise;
+
     const result = await pool.request()
+
         .input('AssignmentID', sql.Int, assignmentId)
+        .input('UserID', sql.Int, userId)
+
         .query(`
-            SELECT 
-                a.AssignmentID,
-                a.ProjectID,
-                a.FreelancerID,
-                a.ProposalID,
-                a.AssignedDate,
-                a.Status,
-                p.Title AS ProjectTitle,
-                p.Budget AS ProjectBudget,
-                p.Deadline,
-                p.Status AS ProjectStatus,
-                c.UserID AS ClientUserID,
-                cu.FullName AS ClientName,
-                f.UserID AS FreelancerUserID,
-                fu.FullName AS FreelancerName
-            FROM dbo.Assignments a
-            JOIN dbo.Projects p ON a.ProjectID = p.ProjectID
-            JOIN dbo.Clients c ON p.ClientID = c.ClientID
-            JOIN dbo.Users cu ON c.UserID = cu.UserID
-            JOIN dbo.Freelancers f ON a.FreelancerID = f.FreelancerID
-            JOIN dbo.Users fu ON f.UserID = fu.UserID
-            WHERE a.AssignmentID = @AssignmentID
-        `);
-    return result.recordset[0] || null;
-}
+            SET XACT_ABORT ON;
+            SET NOCOUNT ON;
 
-async function updateAssignmentStatus(assignmentId, status) {
-    const pool = await poolPromise;
-    const transaction = new sql.Transaction(pool);
+            BEGIN TRY
 
-    try {
-        await transaction.begin();
+                BEGIN TRANSACTION;
 
-        const updated = await new sql.Request(transaction)
-            .input('AssignmentID', sql.Int, assignmentId)
-            .input('Status', sql.NVarChar(50), status)
-            .query(`
+                DECLARE @ProjectID INT;
+
+                SELECT @ProjectID = P.ProjectID
+
+                FROM dbo.Assignments A WITH (UPDLOCK, HOLDLOCK)
+
+                JOIN dbo.Proposals PR
+                    ON A.ProposalID = PR.ProposalID
+
+                JOIN dbo.Projects P
+                    ON PR.ProjectID = P.ProjectID
+
+                JOIN dbo.Clients C
+                    ON P.ClientID = C.ClientID
+
+                JOIN dbo.Users U
+                    ON C.UserID = U.UserID
+
+                WHERE A.AssignmentID = @AssignmentID
+                AND C.UserID = @UserID
+                AND U.IsActive = 1
+                AND A.CompletedAt IS NULL
+                AND PR.Status = 'Accepted'
+                AND P.Status = 'Assigned';
+
+                IF @ProjectID IS NULL
+                    THROW 50030, 'Assignment unavailable.', 1;
+
                 UPDATE dbo.Assignments
-                SET Status = @Status
-                OUTPUT INSERTED.*
-                WHERE AssignmentID = @AssignmentID
-            `);
+                SET CompletedAt = SYSDATETIME()
+                WHERE AssignmentID = @AssignmentID;
 
-        const assignment = updated.recordset[0];
-        if (!assignment) {
-            await transaction.rollback();
-            return null;
-        }
+                UPDATE dbo.Projects
+                SET Status = 'Completed'
+                WHERE ProjectID = @ProjectID
+                AND Status = 'Assigned';
 
-        // Sync project status when an assignment is marked Completed
-        if (status.toLowerCase() === 'completed') {
-            await new sql.Request(transaction)
-                .input('ProjectID', sql.Int, assignment.ProjectID)
-                .query(`
-                    UPDATE dbo.Projects
-                    SET Status = 'Completed'
-                    WHERE ProjectID = @ProjectID
-                `);
-        }
+                IF @@ROWCOUNT <> 1
+                    THROW 50030, 'Assignment unavailable.', 1;
 
-        await transaction.commit();
-        return assignment;
-    } catch (err) {
-        await transaction.rollback();
-        throw err;
-    }
+                COMMIT TRANSACTION;
+
+                SELECT *
+                FROM dbo.Assignments
+                WHERE AssignmentID = @AssignmentID;
+
+            END TRY
+
+            BEGIN CATCH
+
+                IF @@TRANCOUNT > 0
+                    ROLLBACK TRANSACTION;
+
+                THROW;
+
+            END CATCH
+        `);
+
+    return result.recordset[0];
 }
+
 
 module.exports = {
-    getAllAssignments,
-    getAssignmentById,
-    updateAssignmentStatus
+    getMyAssignments,
+    completeAssignment
 };
