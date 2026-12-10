@@ -199,12 +199,15 @@ if (
     });
 }
 
- app.get('/management',requireAuth,
-    requireRole('client', 'freelancer'),
+ app.get('/management',
+    requireAuth,
+    requireRole('client', 'freelancer', 'admin', 'administrator', 'manager'),
     (req, res) => {
         res.render('management/index');
     }
-    );
+);
+
+
 
 // API routes
 // Project delivery API
