@@ -218,3 +218,15 @@ const proposalsRoutes = require('./modules/proposals/proposals.routes');
 app.use('/api/proposals', proposalsRoutes);
 
 module.exports = app;
+//assignments proposal route
+const assignmentsRoutes = require('./modules/assignments/assignments.routes');
+app.use('/api/assignments', assignmentsRoutes);
+//review path
+const reviewsRoutes = require('./modules/reviews/reviews.routes');
+app.use('/api/reviews', reviewsRoutes);
+//comp path
+const complaintsRoutes = require('./modules/complaints/complaints.routes');
+app.use('/api/complaints', complaintsRoutes);
+//admin routh
+const adminRoutes = require('./modules/admin/admin.routes');
+app.use('/api/admin', adminRoutes);
