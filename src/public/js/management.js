@@ -26,6 +26,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const statusKey = value => String(value || '').trim().toLowerCase();
     const isCompleted = a => Boolean(a.CompletedAt);
+    // Only successful payments count toward review eligibility.
+    const cents = value => Math.round(Number(value) * 100);
+    function isFullyPaid(a) {
+        const agreed = cents(a.AgreedAmount);
+        if (!Number.isSafeInteger(agreed) || agreed <= 0) return false;
+        const paid = state.payments
+            .filter(p => String(p.AssignmentID) === String(a.AssignmentID)
+                && statusKey(p.PaymentStatus) === 'completed')
+            .reduce((sum, p) => sum + cents(p.Amount), 0);
+        return Number.isSafeInteger(paid) && paid >= agreed;
+    }
     const progressOf = a => {
         if (isCompleted(a)) return 100;
         if (a.ProgressPercent == null) return null;
@@ -254,7 +265,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const reviewed = a && state.reviews.some(r =>
             (String(r.AssignmentID) === select.value || (r.AssignmentID == null && String(r.ProjectID) === String(a.ProjectID))) && String(r.ReviewerID) === userId);
         $('submitReviewBtn').disabled =
-            !(state.assignmentsReady && state.reviewsReady && a && isCompleted(a) && !reviewed);
+            !(state.assignmentsReady && state.paymentsReady && state.reviewsReady && a && isCompleted(a) && isFullyPaid(a) && !reviewed);
     }
 
     function updateProgressSelection() {
@@ -314,11 +325,11 @@ document.addEventListener('DOMContentLoaded', () => {
             updatePaymentSelection();
         }
 
-        const unreviewed = completed.filter(a => !state.reviews.some(r =>
+        const unreviewed = completed.filter(a => isFullyPaid(a) && !state.reviews.some(r =>
             (String(r.AssignmentID) === String(a.AssignmentID) || (r.AssignmentID == null && String(r.ProjectID) === String(a.ProjectID))) && String(r.ReviewerID) === userId));
-        const ready = state.assignmentsReady && state.reviewsReady;
+        const ready = state.assignmentsReady && state.paymentsReady && state.reviewsReady;
         fillSelect($('reviewProject'), ready ? unreviewed : [],
-            !ready ? 'Review data unavailable' : unreviewed.length ? 'Select a completed project' : 'No completed projects awaiting your review',
+            !ready ? 'Review data unavailable — check assignments, payments and reviews' : unreviewed.length ? 'Select a fully paid project' : 'No fully paid projects awaiting your review',
             ready);
         updateReviewSelection();
     }
