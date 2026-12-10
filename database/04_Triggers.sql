@@ -32,3 +32,29 @@ BEGIN
     END;
 END;
 GO
+
+
+-- //update profilestatus
+USE NeuralHire;
+GO
+
+CREATE OR ALTER TRIGGER dbo.trg_UpdateProjectStatus
+ON dbo.Assignments
+AFTER INSERT
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    UPDATE P
+    SET P.Status = 'Assigned'
+    FROM dbo.Projects P
+
+    INNER JOIN dbo.Proposals PR
+        ON P.ProjectID = PR.ProjectID
+
+    INNER JOIN inserted I
+        ON PR.ProposalID = I.ProposalID
+
+    WHERE P.Status = 'Open';
+END;
+GO
